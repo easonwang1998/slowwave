@@ -10,58 +10,48 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <meta name="description" content="慢波 SlowWave — 個人美股持倉、穿透式真實槓桿、選擇權模擬與 30 秒早安速報" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23000000'/%3E%3Cpath d='M7 19.5c3.2-5 6.3-5 9.5 0s6.3 5 12.5-2' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M7 24.5c3.5-3.2 7-3.2 10.5 0s6.5 3.2 11.5-1.2' fill='none' stroke='%232997FF' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23000000'/%3E%3Cpath d='M7 19.5c3.2-5 6.3-5 9.5 0s6.3 5 12.5-2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M7 24.5c3.5-3.2 7-3.2 10.5 0s6.5 3.2 11.5-1.2' fill='none' stroke='%23A1A1A6' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E" />
   <title>慢波 SlowWave｜個人美股持倉與波動脈絡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Apple Design Language Tokens (Binary Rhythm + Single Blue Accent) */
+      /* Strict Monochrome Apple System + Red/Green Strictly for Financial Gains/Losses */
       --bg-black: #000000;
-      --bg-dark-surface: #161617;
-      --bg-dark-elev: #1D1D1F;
-      --border-dark: rgba(255, 255, 255, 0.12);
-      --border-dark-strong: rgba(255, 255, 255, 0.22);
+      --bg-dark-surface: #141415;
+      --bg-dark-elev: #1E1E20;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --border-dark-strong: rgba(255, 255, 255, 0.28);
       --ink-dark: #F5F5F7;
       --ink-dark-2: #D2D2D7;
-      --ink-dark-muted: #86868B;
+      --ink-dark-muted: #98989D;
 
       --canvas: #F5F5F7;
       --surface: #FFFFFF;
-      --surface-hover: #FAFAFC;
+      --surface-subtle: #F2F2F5;
       --ink-pure: #000000;
       --ink: #1D1D1F;
       --ink-2: #424245;
       --ink-muted: #6E6E73;
-      --border: #DADADC;
+      --border: #D8D8DC;
       --border-soft: rgba(0, 0, 0, 0.08);
-      --border-strong: #C6C6C8;
+      --border-strong: #B8B8BE;
 
-      /* Single Blue Accent Family */
-      --blue: #0071E3;
-      --blue-hover: #0077ED;
-      --blue-link: #0066CC;
-      --blue-dark: #2997FF;
-      --blue-tint: rgba(0, 113, 227, 0.09);
-
-      /* Apple HIG Financial Semantic Colors */
-      --pos: #1E7E34;
-      --pos-bg: #EBF7EE;
+      /* ONLY Hue on the entire site: Financial Up / Down */
+      --pos: #18793A;
+      --pos-bg: #EBF6EF;
       --pos-dark: #30D158;
       --neg: #D70015;
       --neg-bg: #FDECEE;
       --neg-dark: #FF453A;
-      --warn: #B25E09;
-      --warn-bg: #FEF4E6;
-      --warn-dark: #FF9F0A;
       --neu-bg: #EBEBF0;
 
-      /* Apple Geometry & Spacing */
-      --r-sm: 4px;
-      --r-md: 8px;
-      --r-lg: 12px;
-      --r-xl: 18px;
+      /* Geometry */
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+      --r-xl: 20px;
       --r-full: 999px;
 
       --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
@@ -87,26 +77,26 @@
     button, input, select { font-family: inherit; color: inherit; }
     button { cursor: pointer; }
     button:focus:not(:focus-visible), .holding-card:focus:not(:focus-visible) { outline: none; }
-    button:focus-visible, .holding-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    button:focus-visible, .holding-card:focus-visible { outline: 2px solid var(--ink-pure); outline-offset: 2px; }
     .tabular { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
-    /* ===== Sticky Translucent Apple Global Navigation Bar ===== */
+    /* ===== Sticky Frosted Monochrome Apple Navbar ===== */
     .apple-nav {
       position: sticky;
       top: 0;
       z-index: 80;
       width: 100%;
-      background: rgba(251, 251, 253, 0.82);
+      background: rgba(251, 251, 253, 0.86);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .apple-nav-inner {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
-      height: 52px;
+      height: 56px;
       padding: 0 24px;
       display: flex;
       align-items: center;
@@ -114,17 +104,12 @@
       gap: 16px;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       background: var(--bg-black);
       display: flex;
       align-items: center;
@@ -132,44 +117,18 @@
       flex-shrink: 0;
     }
 
-    .brand-title-row {
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-      white-space: nowrap;
-    }
+    .brand-title-row { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+    .brand-name { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-pure); line-height: 1; }
+    .brand-en { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
 
-    .brand-name {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink-pure);
-      line-height: 1;
-    }
-
-    .brand-en {
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--ink-muted);
-    }
-
-    /* Desktop Top Navigation Tabs (Thin Apple Chrome) */
-    .desktop-nav {
-      display: flex;
-      align-items: stretch;
-      height: 52px;
-      gap: 28px;
-    }
+    .desktop-nav { display: flex; align-items: stretch; height: 56px; gap: 32px; }
 
     .nav-tab-btn {
       position: relative;
       border: none;
       background: transparent;
       color: var(--ink-muted);
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 500;
       padding: 0 2px;
       display: inline-flex;
@@ -179,56 +138,37 @@
     }
 
     .nav-tab-btn:hover { color: var(--ink-pure); }
-
-    .nav-tab-btn.is-active {
-      color: var(--ink-pure);
-      font-weight: 600;
-    }
-
+    .nav-tab-btn.is-active { color: var(--ink-pure); font-weight: 700; }
     .nav-tab-btn.is-active::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
+      left: 0; right: 0; bottom: 0;
+      height: 2.5px;
       background: var(--ink-pure);
       border-radius: 2px 2px 0 0;
     }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .sync-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--ink-muted);
       padding-right: 4px;
       white-space: nowrap;
     }
 
-    .sync-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--pos);
-      flex-shrink: 0;
-    }
+    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-pure); flex-shrink: 0; }
 
-    /* Apple iOS Segmented Currency Control */
     .ccy-switch {
       display: inline-flex;
       align-items: center;
-      background: rgba(118, 118, 128, 0.12);
+      background: #E8E8ED;
       border-radius: var(--r-full);
-      padding: 2px;
+      padding: 3px;
       gap: 2px;
     }
 
@@ -237,8 +177,8 @@
       background: transparent;
       color: var(--ink-2);
       border-radius: var(--r-full);
-      padding: 4px 10px;
-      font-size: 12px;
+      padding: 4px 12px;
+      font-size: 13px;
       font-weight: 600;
       transition: all 0.16s ease;
       white-space: nowrap;
@@ -257,127 +197,44 @@
       background: transparent;
       border: 1px solid var(--border);
       border-radius: var(--r-full);
-      padding: 4px 11px;
-      font-size: 12px;
+      padding: 5px 12px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--ink-2);
       transition: all 0.16s ease;
       white-space: nowrap;
     }
 
-    .privacy-btn:hover {
-      border-color: var(--ink-muted);
-      color: var(--ink-pure);
-      background: rgba(0, 0, 0, 0.03);
-    }
+    .privacy-btn:hover { border-color: var(--ink); color: var(--ink-pure); }
+    .privacy-btn.is-active { background: var(--ink-pure); color: #FFFFFF; border-color: var(--ink-pure); }
 
-    .privacy-btn.is-active {
-      background: var(--ink-pure);
-      color: #FFFFFF;
-      border-color: var(--ink-pure);
-    }
+    /* ===== App Shell & Alternating Monochrome Section Bands ===== */
+    .app-shell { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
+    .main-stage { flex: 1; width: 100%; }
 
-    /* ===== App Shell & Binary Alternating Section Bands ===== */
-    .app-shell {
-      width: 100%;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    .band-dark { width: 100%; background: var(--bg-black); color: var(--ink-dark); }
+    .band-light { width: 100%; background: var(--canvas); color: var(--ink); }
+    .band-white { width: 100%; background: var(--surface); color: var(--ink); border-top: 1px solid #E5E5EA; border-bottom: 1px solid #E5E5EA; }
 
-    .main-stage {
-      flex: 1;
-      width: 100%;
-    }
+    .band-inner { max-width: 1260px; margin: 0 auto; padding: 48px 24px 54px; }
+    .band-dark .band-inner { padding: 44px 24px 50px; }
+    .band-compact .band-inner { padding: 36px 24px 38px; }
 
-    .band-dark {
-      width: 100%;
-      background: var(--bg-black);
-      color: var(--ink-dark);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .band-dark::before {
-      content: "";
-      position: absolute;
-      top: -180px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 900px;
-      height: 360px;
-      background: radial-gradient(ellipse at center, rgba(41, 151, 255, 0.085) 0%, rgba(0, 0, 0, 0) 70%);
-      pointer-events: none;
-    }
-
-    .band-light {
-      width: 100%;
-      background: var(--canvas);
-      color: var(--ink);
-    }
-
-    .band-white {
-      width: 100%;
-      background: var(--surface);
-      color: var(--ink);
-      border-top: 1px solid #E5E5EA;
-      border-bottom: 1px solid #E5E5EA;
-    }
-
-    .band-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 44px 24px 50px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .band-dark .band-inner {
-      padding: 44px 24px 48px;
-    }
-
-    .band-compact .band-inner {
-      padding: 36px 24px 38px;
-    }
-
-    /* Semantic Colors scoped cleanly for Light vs Dark bands */
-    .text-pos { color: var(--pos); }
-    .text-neg { color: var(--neg); }
-    .text-warn { color: var(--warn); }
-    .text-blue { color: var(--blue); }
-    .text-muted { color: var(--ink-muted); }
-
-    .band-dark .text-pos { color: var(--pos-dark); }
-    .band-dark .text-neg { color: var(--neg-dark); }
-    .band-dark .text-warn { color: var(--warn-dark); }
-    .band-dark .text-blue { color: var(--blue-dark); }
-    .band-dark .text-muted { color: var(--ink-dark-muted); }
-
-    /* ===== Shared Apple Surfaces, Typography & Pills ===== */
+    /* ===== Shared Typography, Surfaces & Pills ===== */
     .band-header {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
       margin-bottom: 24px;
       flex-wrap: wrap;
     }
 
-    .band-eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--blue);
-      margin-bottom: 4px;
-    }
-
-    .band-dark .band-eyebrow { color: var(--blue-dark); }
-
     .band-h2 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(24px, 2.6vw, 32px);
-      font-weight: 600;
+      font-size: clamp(26px, 2.8vw, 34px);
+      font-weight: 700;
       letter-spacing: -0.028em;
       line-height: 1.15;
       color: var(--ink-pure);
@@ -385,79 +242,63 @@
 
     .band-dark .band-h2 { color: #FFFFFF; }
 
-    .band-sub {
-      margin: 6px 0 0;
-      font-size: 14.5px;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
-
-    .band-dark .band-sub { color: var(--ink-dark-muted); }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--r-xl);
     }
 
-    .pad-card { padding: 22px 24px; }
+    .pad-card { padding: 24px 26px; }
 
     .section-head {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
     .section-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 600;
+      font-size: 19px;
+      font-weight: 700;
       letter-spacing: -0.018em;
       color: var(--ink-pure);
-    }
-
-    .section-sub {
-      margin: 3px 0 0;
-      font-size: 12.5px;
-      color: var(--ink-muted);
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 4px 11px;
       border-radius: var(--r-full);
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .pill-pos { background: var(--pos-bg); color: var(--pos); }
     .pill-neg { background: var(--neg-bg); color: var(--neg); }
-    .pill-warn { background: var(--warn-bg); color: var(--warn); }
     .pill-neu { background: var(--neu-bg); color: var(--ink-2); }
-    .pill-blue { background: var(--blue-tint); color: var(--blue); }
-    .pill-dark { background: rgba(255, 255, 255, 0.10); color: var(--ink-dark-2); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .pill-ink { background: var(--ink-pure); color: #FFFFFF; }
+    .pill-dark { background: rgba(255, 255, 255, 0.12); color: var(--ink-dark); }
 
     /* ===== BAND 1: Deep Black Cinematic Portfolio Hero ===== */
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.16fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 36px;
       align-items: center;
     }
 
     .hero-eyebrow {
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 500;
       color: var(--ink-dark-muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -465,99 +306,78 @@
     }
 
     .hero-fx-tag {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--ink-dark-2);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 2px 9px;
+      background: var(--bg-dark-elev);
+      border: 1px solid var(--border-dark);
+      padding: 3px 10px;
       border-radius: var(--r-full);
     }
 
     .hero-value {
       font-family: var(--font-display);
-      font-size: clamp(36px, 4.6vw, 54px);
-      font-weight: 600;
-      letter-spacing: -0.038em;
+      font-size: clamp(42px, 5.2vw, 62px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
       line-height: 1.04;
       color: #FFFFFF;
-      margin: 0 0 18px;
+      margin: 0 0 22px;
     }
 
-    .hero-substats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-    }
+    .hero-substats { display: flex; flex-wrap: wrap; gap: 12px 14px; }
 
     .hero-stat-pill {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      align-items: baseline;
+      gap: 9px;
       background: var(--bg-dark-surface);
       border: 1px solid var(--border-dark);
       border-radius: var(--r-lg);
-      padding: 8px 13px;
-      font-size: 13px;
+      padding: 10px 16px;
+      font-size: 15px;
     }
 
-    .hero-stat-label { color: var(--ink-dark-muted); font-weight: 500; }
-    .hero-stat-num { font-weight: 600; color: #FFFFFF; }
+    .hero-stat-label { color: var(--ink-dark-muted); font-weight: 500; font-size: 13.5px; }
+    .hero-stat-num { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #FFFFFF; }
     .hero-stat-num.up { color: var(--pos-dark); }
     .hero-stat-num.down { color: var(--neg-dark); }
 
-    .hero-tiles {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .hero-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
     .hero-tile {
       background: var(--bg-dark-surface);
       border: 1px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 16px 18px;
+      border-radius: 16px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
-      transition: border-color 0.18s ease;
+      gap: 8px;
     }
-
-    .hero-tile:hover { border-color: var(--border-dark-strong); }
 
     .hero-tile.is-highlight {
-      background: linear-gradient(180deg, #1B222C 0%, #161617 100%);
-      border-color: rgba(41, 151, 255, 0.34);
+      background: var(--bg-dark-elev);
+      border-color: var(--border-dark-strong);
     }
 
-    .hero-tile-k {
-      font-size: 12px;
-      color: var(--ink-dark-muted);
-      font-weight: 500;
-    }
+    .hero-tile-k { font-size: 13.5px; color: var(--ink-dark-muted); font-weight: 500; }
 
     .hero-tile-v {
       font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
       color: #FFFFFF;
-      line-height: 1.12;
+      line-height: 1.08;
     }
 
-    .hero-tile.is-highlight .hero-tile-v { color: var(--blue-dark); }
+    .hero-tile-sub { font-size: 13.5px; color: var(--ink-dark-2); line-height: 1.35; }
 
-    .hero-tile-sub {
-      font-size: 11.5px;
-      color: var(--ink-dark-muted);
-      line-height: 1.38;
-    }
-
-    /* ===== BAND 2: Pale Neutral Holdings Configurator & Studio ===== */
+    /* ===== BAND 2: Pale Neutral Holdings & High-Clarity Studio ===== */
     .chip-row {
       display: inline-flex;
-      background: rgba(118, 118, 128, 0.10);
+      background: #E8E8ED;
       border-radius: var(--r-full);
       padding: 3px;
       gap: 2px;
@@ -569,106 +389,96 @@
       background: transparent;
       color: var(--ink-2);
       border-radius: var(--r-full);
-      padding: 6px 14px;
-      font-size: 12.5px;
+      padding: 7px 16px;
+      font-size: 14px;
       font-weight: 500;
       transition: all 0.16s ease;
     }
 
     .chip-btn:hover { color: var(--ink-pure); }
-
     .chip-btn.is-active {
       background: var(--surface);
       color: var(--ink-pure);
-      font-weight: 600;
+      font-weight: 700;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
     }
 
     .master-detail {
       display: grid;
-      grid-template-columns: minmax(320px, 385px) minmax(0, 1fr);
+      grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
       gap: 24px;
       align-items: start;
     }
 
-    .holding-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .holding-list { display: flex; flex-direction: column; gap: 14px; }
 
-    /* Apple Configurator Option Card */
+    /* Large, Scannable Monochrome Holding Card */
     .holding-card {
       width: 100%;
       text-align: left;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
-      position: relative;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
       cursor: pointer;
     }
 
-    .holding-card:hover {
-      border-color: #A1A1A6;
-    }
+    .holding-card:hover { border-color: #8E8E93; }
 
     .holding-card.is-selected {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 1px var(--blue);
-      background: var(--surface);
+      border-color: var(--ink-pure);
+      box-shadow: 0 0 0 1px var(--ink-pure);
     }
 
-    .hc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .hc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
     .hc-name {
       font-family: var(--font-display);
-      font-size: 15.5px;
-      font-weight: 600;
+      font-size: 19px;
+      font-weight: 700;
       color: var(--ink-pure);
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .hc-lev-chip {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 7px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 9px;
       border-radius: 6px;
-      background: var(--canvas);
-      color: var(--ink-2);
-      border: 1px solid var(--border-soft);
+      background: var(--neu-bg);
+      color: var(--ink-pure);
     }
 
     .holding-card.is-selected .hc-lev-chip {
-      background: var(--blue-tint);
-      color: var(--blue);
-      border-color: transparent;
+      background: var(--ink-pure);
+      color: #FFFFFF;
     }
 
-    .hc-type { font-size: 12px; color: var(--ink-muted); margin-top: 3px; font-weight: 400; }
+    .hc-mid { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .hc-price-wrap { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .hc-price { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink-pure); line-height: 1; }
+    .hc-chg { font-size: 14.5px; font-weight: 700; }
 
-    .hc-mid { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-    .hc-price-wrap { display: flex; align-items: center; gap: 7px; }
-    .hc-price { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink-pure); }
     .hc-pnl-wrap { text-align: right; }
-    .hc-pnl { font-size: 15px; font-weight: 600; }
-    .hc-pnl-pct { font-size: 12px; font-weight: 500; }
+    .hc-pnl { font-family: var(--font-display); font-size: 23px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
+    .hc-pnl-pct { font-size: 14px; font-weight: 600; margin-top: 3px; }
 
     .hc-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
+      gap: 10px;
+      padding-top: 12px;
       border-top: 1px solid #ECECEF;
-      font-size: 11.5px;
+      font-size: 13.5px;
       color: var(--ink-muted);
       flex-wrap: wrap;
     }
@@ -680,133 +490,128 @@
       background: var(--surface);
       color: var(--ink);
       border-radius: var(--r-full);
-      padding: 3px 10px;
-      font-size: 11.5px;
-      font-weight: 500;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 600;
       transition: all 0.14s ease;
     }
 
-    .mini-act-btn:hover { background: var(--canvas); border-color: #A1A1A6; }
-    .mini-act-btn.buy { color: var(--blue); border-color: rgba(0, 113, 227, 0.35); }
-    .mini-act-btn.buy:hover { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
-    .mini-act-btn.sell:hover { background: var(--neg-bg); color: var(--neg); border-color: rgba(215, 0, 21, 0.25); }
+    .mini-act-btn:hover { background: var(--ink-pure); color: #FFFFFF; border-color: var(--ink-pure); }
 
-    /* ===== Right Contextual Studio ===== */
-    .studio-card {
-      padding: 26px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    /* ===== Right Contextual Studio (Big Clear Metrics) ===== */
+    .studio-card { padding: 28px 30px; display: flex; flex-direction: column; gap: 22px; }
 
     .studio-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
-      padding-bottom: 18px;
+      padding-bottom: 20px;
       border-bottom: 1px solid #E8E8ED;
     }
 
     .studio-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
+      font-size: clamp(24px, 2.4vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.028em;
       color: var(--ink-pure);
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .studio-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 14px;
-      margin-top: 6px;
-      font-size: 13px;
-      color: var(--ink-muted);
+      gap: 8px 16px;
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-2);
     }
 
     .studio-pnl-box { text-align: right; }
     .studio-pnl-val {
       font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      font-size: clamp(28px, 2.8vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      line-height: 1.05;
     }
-    .studio-pnl-sub { font-size: 12px; color: var(--ink-muted); margin-top: 3px; }
+    .studio-pnl-sub { font-size: 14.5px; font-weight: 500; color: var(--ink-muted); margin-top: 5px; }
 
-    .studio-trade-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .studio-trade-bar { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
 
     .trade-pill-btn {
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--ink);
+      color: var(--ink-pure);
       border-radius: var(--r-full);
-      padding: 6px 15px;
-      font-size: 12.5px;
-      font-weight: 500;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 600;
       transition: all 0.16s ease;
     }
 
     .trade-pill-btn.buy {
-      background: var(--blue);
+      background: var(--ink-pure);
       color: #FFFFFF;
-      border-color: var(--blue);
-      font-weight: 600;
+      border-color: var(--ink-pure);
     }
-    .trade-pill-btn.buy:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+    .trade-pill-btn.buy:hover { background: #333336; }
 
-    .trade-pill-btn.sell {
-      background: var(--canvas);
-      color: var(--ink);
-      border-color: var(--border);
-    }
-    .trade-pill-btn.sell:hover { background: #E8E8ED; }
+    .trade-pill-btn.sell { background: var(--canvas); color: var(--ink-pure); border-color: var(--border); }
+    .trade-pill-btn.sell:hover { background: #E4E4E9; }
 
-    .trade-pill-btn.link-style {
-      border: none;
-      background: transparent;
-      color: var(--blue-link);
-      padding: 6px 6px;
-    }
-    .trade-pill-btn.link-style:hover { text-decoration: underline; }
+    .trade-pill-btn.link-style { border: none; background: transparent; color: var(--ink-muted); padding: 8px 8px; }
+    .trade-pill-btn.link-style:hover { color: var(--ink-pure); text-decoration: underline; }
 
-    /* Leverage & Exposure Strip */
+    /* Big, High-Contrast 4-Metric Leverage & Exposure Strip */
     .lev-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
       background: var(--canvas);
-      border-radius: var(--r-lg);
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 18px 20px;
     }
 
-    .lev-cell-k { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
-    .lev-cell-v { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--ink-pure); margin-top: 3px; letter-spacing: -0.015em; }
-    .lev-cell-v.text-blue { color: var(--blue); }
-    .lev-cell-s { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+    .lev-cell-k { font-size: 13px; color: var(--ink-muted); font-weight: 600; }
+    .lev-cell-v {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-pure);
+      margin-top: 5px;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .lev-cell-s { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
 
-    .diagnosis-strip {
+    /* Clean Monochrome Summary Callout */
+    .insight-box {
       background: var(--canvas);
-      border-radius: var(--r-lg);
-      padding: 13px 16px;
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .insight-row {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      font-size: 13.5px;
-      color: var(--ink-2);
-      line-height: 1.58;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.6;
     }
 
-    .diagnosis-strip.is-warn { background: var(--warn-bg); color: #6E3B06; }
-
-    .diagnosis-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 9px;
+    .insight-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
       border-radius: var(--r-full);
       background: var(--ink-pure);
       color: #FFFFFF;
@@ -814,36 +619,26 @@
       margin-top: 2px;
     }
 
-    .diagnosis-strip.is-warn .diagnosis-tag {
-      background: var(--warn);
-      color: #FFFFFF;
+    .insight-tag.is-light {
+      background: #E2E2E7;
+      color: var(--ink-pure);
     }
 
-    .reason-box {
-      background: var(--canvas);
-      border-radius: var(--r-lg);
-      padding: 14px 16px;
-    }
-
-    .reason-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
-    .reason-label { font-size: 12.5px; font-weight: 600; color: var(--ink-pure); }
-    .reason-text { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
-
-    .studio-split-2 { display: grid; grid-template-columns: minmax(220px, 0.86fr) minmax(0, 1.34fr); gap: 16px; align-items: stretch; }
+    .studio-split-2 { display: grid; grid-template-columns: minmax(240px, 0.88fr) minmax(0, 1.32fr); gap: 18px; align-items: stretch; }
 
     .inset-panel {
       background: var(--canvas);
-      border-radius: 14px;
-      padding: 16px 18px;
+      border-radius: 16px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .panel-kicker {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 700;
       color: var(--ink-pure);
       display: flex;
       align-items: center;
@@ -853,56 +648,55 @@
     }
     .panel-kicker span, .panel-kicker button { white-space: nowrap; }
 
-    .plain-greeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .pg-item { background: var(--surface); border: 1px solid #E5E5EA; border-radius: 10px; padding: 10px 12px; }
-    .pg-title { font-size: 11px; font-weight: 500; color: var(--ink-muted); margin-bottom: 2px; }
-    .pg-val { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--ink-pure); }
-    .pg-desc { font-size: 10.5px; color: var(--ink-muted); margin-top: 2px; line-height: 1.35; }
+    .plain-greeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pg-item { background: var(--surface); border: 1px solid #E5E5EA; border-radius: 12px; padding: 13px 14px; }
+    .pg-title { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); margin-bottom: 4px; }
+    .pg-val { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--ink-pure); letter-spacing: -0.02em; line-height: 1.15; }
+    .pg-desc { font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; line-height: 1.35; }
 
     .slider-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
       background: var(--surface);
       border: 1px solid #E5E5EA;
       border-radius: var(--r-lg);
-      padding: 12px 14px;
+      padding: 14px 16px;
     }
 
-    .slider-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-2); }
+    .slider-field { display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--ink-2); }
     .slider-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
-    input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; height: 4px; }
-    .band-dark input[type="range"] { accent-color: var(--blue-dark); }
+    input[type="range"] { width: 100%; accent-color: var(--ink-pure); cursor: pointer; height: 4px; }
+    .band-dark input[type="range"] { accent-color: #FFFFFF; }
 
     .reset-link {
       border: none;
       background: transparent;
-      color: var(--blue-link);
-      font-size: 12px;
-      font-weight: 500;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 600;
       padding: 2px 6px;
       border-radius: 6px;
     }
-    .reset-link:hover { text-decoration: underline; }
+    .reset-link:hover { color: var(--ink-pure); text-decoration: underline; }
 
-    .cost-bar-bg { position: relative; height: 10px; border-radius: var(--r-full); background: #E5E5EA; margin: 12px 0 6px; }
+    .cost-bar-bg { position: relative; height: 12px; border-radius: var(--r-full); background: #E2E2E7; margin: 14px 0 8px; }
     .cost-bar-fill { position: absolute; top: 0; bottom: 0; border-radius: var(--r-full); }
-    .cost-marker { position: absolute; top: -5px; width: 2.5px; height: 20px; border-radius: 2px; background: var(--ink-pure); transform: translateX(-50%); }
+    .cost-marker { position: absolute; top: -5px; width: 3px; height: 22px; border-radius: 2px; background: var(--ink-pure); transform: translateX(-50%); }
 
-    .sentiment-gauges-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .gauge-box { background: var(--canvas); border-radius: 14px; padding: 14px 16px 10px; text-align: center; }
-    .gauge-title { font-size: 13px; font-weight: 600; color: var(--ink-pure); margin-bottom: 2px; }
-    .gauge-sub { font-size: 11px; color: var(--ink-muted); margin-bottom: 4px; }
+    .sentiment-gauges-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .gauge-box { background: var(--canvas); border-radius: 16px; padding: 16px 18px 12px; text-align: center; }
+    .gauge-title { font-size: 15px; font-weight: 700; color: var(--ink-pure); margin-bottom: 4px; }
 
-    .points-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .point-box { background: var(--canvas); border-radius: 12px; padding: 14px 16px; }
-    .point-box-h { font-size: 12.5px; font-weight: 600; margin: 0 0 8px; }
-    .point-list { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+    .points-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .point-box { background: var(--canvas); border-radius: 14px; padding: 16px 18px; }
+    .point-box-h { font-size: 14.5px; font-weight: 700; margin: 0 0 9px; }
+    .point-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
 
     /* ===== BAND 3: Pure White Portfolio Look-Through Tracker ===== */
     .seg-tabs {
       display: inline-flex;
-      background: #EBEBF0;
+      background: #E8E8ED;
       border-radius: var(--r-full);
       padding: 3px;
       gap: 2px;
@@ -914,191 +708,161 @@
       background: transparent;
       color: var(--ink-2);
       border-radius: var(--r-full);
-      padding: 6px 15px;
-      font-size: 12.5px;
+      padding: 7px 16px;
+      font-size: 14px;
       font-weight: 500;
       transition: all 0.16s ease;
     }
 
     .seg-tab:hover { color: var(--ink-pure); }
-
     .seg-tab.is-active {
       background: var(--surface);
       color: var(--ink-pure);
-      font-weight: 600;
+      font-weight: 700;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
     }
 
-    .lt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .lt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
 
     .lt-card {
       background: var(--canvas);
       border: 1px solid #E5E5EA;
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: 18px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .dual-bar-row { display: flex; flex-direction: column; gap: 9px; }
-    .bar-line-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
-    .bar-track { height: 7px; border-radius: var(--r-full); background: #E2E2E7; overflow: hidden; }
+    .dual-bar-row { display: flex; flex-direction: column; gap: 12px; }
+    .bar-line-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--ink-2); margin-bottom: 5px; }
+    .bar-line-pct { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--ink-pure); }
+    .bar-track { height: 9px; border-radius: var(--r-full); background: #E2E2E7; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: var(--r-full); transition: width 0.3s ease; }
 
-    .lev-table-wrap { overflow-x: auto; border: 1px solid #E5E5EA; border-radius: 14px; }
-    .lev-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    .lev-table-wrap { overflow-x: auto; border: 1px solid #E5E5EA; border-radius: 16px; }
+    .lev-table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
     .lev-table th {
       color: var(--ink-muted);
       font-weight: 600;
-      padding: 12px 14px;
+      padding: 14px 16px;
       background: var(--canvas);
       border-bottom: 1px solid #E5E5EA;
       white-space: nowrap;
-      font-size: 12px;
+      font-size: 13.5px;
     }
     .lev-table td {
-      padding: 13px 14px;
+      padding: 15px 16px;
       border-bottom: 1px solid #ECECEF;
       white-space: nowrap;
-      color: var(--ink);
+      color: var(--ink-pure);
     }
     .lev-table tr:last-child td { border-bottom: none; }
 
     .timeline-track { position: relative; display: flex; flex-direction: column; gap: 10px; padding-left: 18px; margin-top: 6px; }
     .timeline-track::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1.5px; background: #D2D2D7; }
-    .tl-item { position: relative; background: var(--surface); border: 1px solid #E5E5EA; border-radius: 12px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .tl-dot { position: absolute; left: -17px; top: 50%; transform: translateY(-50%); width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--canvas); background: var(--blue); }
-    .tl-dot.warn { background: var(--warn); }
+    .tl-item { position: relative; background: var(--surface); border: 1px solid #E5E5EA; border-radius: 12px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tl-dot { position: absolute; left: -17px; top: 50%; transform: translateY(-50%); width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--canvas); background: var(--ink-pure); }
     .tl-dot.neg { background: var(--neg); }
 
     /* ===== BAND 4: Deep Black Cinematic Stress Test Lab ===== */
-    .preset-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .preset-btn {
       border: 1px solid var(--border-dark-strong);
       background: var(--bg-dark-surface);
       color: var(--ink-dark-2);
       border-radius: var(--r-full);
-      padding: 7px 14px;
-      font-size: 12.5px;
-      font-weight: 500;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
       transition: all 0.16s ease;
     }
 
-    .preset-btn:hover { background: var(--bg-dark-elev); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.35); }
+    .preset-btn:hover { background: var(--bg-dark-elev); color: #FFFFFF; }
+    .preset-btn.is-active { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
 
-    .preset-btn.is-active {
-      background: var(--blue);
-      color: #FFFFFF;
-      border-color: var(--blue);
-      font-weight: 600;
-    }
-
-    .stress-body {
-      display: grid;
-      grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.38fr);
-      gap: 20px;
-      align-items: stretch;
-    }
+    .stress-body { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.4fr); gap: 20px; align-items: stretch; }
 
     .stress-controls {
       background: var(--bg-dark-surface);
       border: 1px solid var(--border-dark);
       border-radius: 16px;
-      padding: 20px 22px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      justify-content: center;
+      gap: 22px;
     }
 
-    .stress-controls .slider-field { color: var(--ink-dark-2); }
+    .stress-controls .slider-field { color: var(--ink-dark-2); font-size: 14.5px; }
 
     .stress-result-grid { display: flex; flex-direction: column; gap: 14px; }
-    .stress-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .stress-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
     .stress-kpi {
       background: var(--bg-dark-surface);
       border: 1px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 15px 17px;
+      border-radius: 16px;
+      padding: 18px 20px;
     }
 
-    .stress-kpi.is-hero {
-      background: var(--bg-dark-elev);
-      border-color: var(--border-dark-strong);
-    }
+    .stress-kpi.is-hero { background: var(--bg-dark-elev); border-color: var(--border-dark-strong); }
+    .stress-kpi-k { font-size: 13.5px; color: var(--ink-dark-muted); font-weight: 500; margin-bottom: 6px; }
+    .stress-kpi-v { font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.028em; color: #FFFFFF; line-height: 1.1; }
 
-    .stress-kpi-k { font-size: 12px; color: var(--ink-dark-muted); font-weight: 500; margin-bottom: 5px; }
-    .stress-kpi-v { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.025em; color: #FFFFFF; }
-
-    .stress-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+    .stress-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
 
     .stress-mini {
       border: 1px solid var(--border-dark);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 14px 16px;
       background: var(--bg-dark-surface);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
-    /* ===== VIEW 2: Apple Newsroom 30-Second Morning Briefing ===== */
-    .brief-hero-top {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
+    /* ===== VIEW 2: Monochrome Newsroom 30-Second Morning Briefing ===== */
+    .brief-hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
 
     .select-pill {
-      background: var(--bg-dark-surface);
+      background: var(--bg-dark-elev);
       border: 1px solid var(--border-dark-strong);
       border-radius: var(--r-full);
-      padding: 6px 14px;
-      font-size: 12.5px;
-      font-weight: 500;
+      padding: 7px 16px;
+      font-size: 14px;
+      font-weight: 600;
       color: #FFFFFF;
       outline: none;
     }
 
     .select-pill option { background: #1D1D1F; color: #FFFFFF; }
 
-    .tldr-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .tldr-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
     .tldr-item {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
       background: var(--bg-dark-surface);
       border: 1px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 16px 18px;
-      font-size: 14px;
+      border-radius: 16px;
+      padding: 20px 22px;
+      font-size: 16px;
       font-weight: 500;
       color: var(--ink-dark);
-      line-height: 1.62;
+      line-height: 1.6;
     }
 
     .tldr-num {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: var(--blue);
-      color: #FFFFFF;
-      font-size: 12px;
+      background: #FFFFFF;
+      color: #000000;
+      font-size: 14px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -1108,105 +872,80 @@
 
     .letter-layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr); gap: 22px; align-items: start; }
     .briefing-stack { display: flex; flex-direction: column; gap: 16px; }
-    .brief-card { padding: 22px 26px; }
-    .brief-card-h {
-      margin: 0 0 12px;
-      font-family: var(--font-display);
-      font-size: 16.5px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--ink-pure);
-    }
-    .brief-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 9px; font-size: 14.5px; color: var(--ink-2); line-height: 1.72; }
+    .brief-card { padding: 24px 28px; }
+    .brief-card-h { margin: 0 0 12px; font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-pure); }
+    .brief-ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; color: var(--ink); line-height: 1.72; }
     .brief-ul.is-numbered { list-style: none; padding-left: 0; }
 
     .macro-side { display: flex; flex-direction: column; gap: 16px; }
-    .macro-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
-    .macro-pill { background: var(--canvas); border-radius: 12px; padding: 11px 12px; }
+    .macro-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .macro-pill { background: var(--canvas); border-radius: 14px; padding: 13px 14px; }
 
     /* ===== VIEW 3: Trade Ledger & Manage ===== */
     .manage-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .form-field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
 
     .form-input {
       background: var(--surface);
       border: 1px solid #D2D2D7;
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
+      padding: 11px 13px;
+      font-size: 15px;
       color: var(--ink-pure);
       outline: none;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .form-input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.20);
-    }
+    .form-input:focus { border-color: var(--ink-pure); box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.10); }
 
     .btn-primary {
       border: none;
       border-radius: var(--r-full);
-      background: var(--blue);
+      background: var(--ink-pure);
       color: #FFFFFF;
-      padding: 10px 22px;
-      font-size: 13.5px;
+      padding: 11px 24px;
+      font-size: 14.5px;
       font-weight: 600;
       transition: background-color 0.16s ease;
     }
-    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-primary:hover { background: #333336; }
 
     .btn-ghost {
       border: 1px solid var(--border);
       border-radius: var(--r-full);
       background: var(--surface);
-      color: var(--ink);
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 500;
+      color: var(--ink-pure);
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
       transition: all 0.15s ease;
     }
-    .btn-ghost:hover { background: var(--canvas); border-color: #A1A1A6; }
+    .btn-ghost:hover { background: var(--canvas); border-color: var(--ink); }
 
     .btn-del {
       border: none;
       border-radius: var(--r-full);
       background: var(--neg-bg);
       color: var(--neg);
-      padding: 4px 11px;
-      font-size: 11.5px;
+      padding: 5px 12px;
+      font-size: 13px;
       font-weight: 600;
     }
     .btn-del:hover { background: #F9D7DB; }
 
-    .manage-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #ECECEF; flex-wrap: wrap; }
+    .manage-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; border-bottom: 1px solid #ECECEF; flex-wrap: wrap; }
     .manage-row:last-child { border-bottom: none; }
 
-    /* ===== Quiet Apple Footer ===== */
-    .apple-footer {
-      width: 100%;
-      background: var(--canvas);
-      border-top: 1px solid #E5E5EA;
-      padding: 18px 24px;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-    .apple-footer-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    /* ===== Quiet Footer ===== */
+    .apple-footer { width: 100%; background: var(--canvas); border-top: 1px solid #E5E5EA; padding: 18px 24px; font-size: 12.5px; color: var(--ink-muted); }
+    .apple-footer-inner { max-width: 1260px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-    /* ===== Trade Modal (Apple Sheet) ===== */
+    /* ===== Trade Modal ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(0, 0, 0, 0.50);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 120;
@@ -1218,40 +957,21 @@
 
     .modal-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: var(--surface);
       border: 1px solid rgba(0, 0, 0, 0.08);
       border-radius: var(--r-xl);
-      padding: 24px 24px 22px;
+      padding: 26px 26px 24px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 16px;
     }
 
     .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .modal-close {
-      border: none;
-      background: #EBEBF0;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 16px;
-      color: var(--ink-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .modal-close { border: none; background: #EBEBF0; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; color: var(--ink); display: flex; align-items: center; justify-content: center; }
     .modal-close:hover { background: #DCDCE2; }
-
-    .modal-preview {
-      background: var(--canvas);
-      border-radius: var(--r-lg);
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: var(--ink-2);
-      line-height: 1.58;
-    }
+    .modal-preview { background: var(--canvas); border-radius: var(--r-lg); padding: 14px 16px; font-size: 14px; color: var(--ink); line-height: 1.6; }
 
     /* Toast */
     .toast {
@@ -1259,24 +979,31 @@
       bottom: 84px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(29, 29, 31, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.92);
       color: #FFFFFF;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: var(--r-full);
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       z-index: 140;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
       white-space: nowrap;
     }
 
-    /* Native iOS Translucent Bottom Tab Bar (Mobile only) */
+    /* Native iOS Translucent Bottom Tab Bar (Mobile only, Monochrome Active) */
     .mobile-dock { display: none; }
+
+    /* Semantic Colors Placed LAST so they always win cleanly on both light & dark bands */
+    .text-pos { color: var(--pos); }
+    .text-neg { color: var(--neg); }
+    .text-muted { color: var(--ink-muted); }
+    .band-dark .text-pos { color: var(--pos-dark); }
+    .band-dark .text-neg { color: var(--neg-dark); }
+    .band-dark .text-muted { color: var(--ink-dark-muted); }
 
     /* ===== Responsive Breakpoints ===== */
     @media (max-width: 1120px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
       .master-detail { grid-template-columns: 1fr; }
       .letter-layout { grid-template-columns: 1fr; }
       .stress-body { grid-template-columns: 1fr; }
@@ -1286,18 +1013,16 @@
     @media (max-width: 900px) {
       .desktop-nav { display: none; }
       .sync-chip { display: none; }
-      .apple-nav-inner { padding: 0 14px; height: 50px; }
+      .apple-nav-inner { padding: 0 14px; height: 52px; }
       .band-inner, .band-dark .band-inner, .band-compact .band-inner { padding: 28px 16px 34px; }
-      .app-shell { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+      .app-shell { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
       .apple-footer { padding: 16px 16px 20px; }
 
       .mobile-dock {
         display: flex;
         position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(251, 251, 253, 0.88);
+        left: 0; right: 0; bottom: 0;
+        background: rgba(251, 251, 253, 0.90);
         backdrop-filter: saturate(180%) blur(20px);
         -webkit-backdrop-filter: saturate(180%) blur(20px);
         border-top: 1px solid rgba(0, 0, 0, 0.10);
@@ -1318,31 +1043,32 @@
         align-items: center;
         justify-content: center;
         gap: 3px;
-        font-size: 10.5px;
+        font-size: 11px;
         font-weight: 500;
         min-height: 44px;
       }
 
-      .dock-btn.is-active {
-        color: var(--blue);
-        font-weight: 600;
-      }
+      .dock-btn.is-active { color: var(--ink-pure); font-weight: 700; }
 
-      .hero-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      .hero-tile { padding: 13px 12px; }
-      .hero-tile-v { font-size: 20px; }
-      .hero-tile-sub { font-size: 10.5px; }
-      .studio-card, .pad-card, .brief-card { padding: 18px 16px; }
+      .hero-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .hero-tile { padding: 15px 14px; }
+      .hero-tile-v { font-size: 25px; }
+      .hero-tile-sub { font-size: 12px; }
+      .studio-card, .pad-card, .brief-card { padding: 20px 16px; }
+      .holding-card { padding: 17px 16px; }
+      .hc-price { font-size: 22px; }
+      .hc-pnl { font-size: 20px; }
+      .lev-cell-v { font-size: 20px; }
       .studio-split-2, .sentiment-gauges-2, .points-grid-2, .manage-grid, .slider-grid, .stress-kpis, .plain-greeks, .form-grid, .lt-grid {
         grid-template-columns: 1fr;
       }
-      .lev-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .privacy-btn { padding: 4px 9px; font-size: 11.5px; }
-      .ccy-btn { padding: 4px 8px; font-size: 11.5px; }
+      .lev-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 16px; }
+      .privacy-btn { padding: 5px 10px; font-size: 12px; }
+      .ccy-btn { padding: 4px 9px; font-size: 12px; }
       .brand-en { display: none; }
     }
 
-    /* ===== AES-256 Passcode Gate (Apple Style) ===== */
+    /* ===== AES-256 Passcode Gate (Monochrome Apple Style) ===== */
     body.is-locked .app-shell,
     body.is-locked .mobile-dock {
       display: none !important;
@@ -1365,17 +1091,17 @@
       width: 100%;
       max-width: 400px;
       background: #FFFFFF;
-      border: 1px solid #DADADC;
-      border-radius: 18px;
+      border: 1px solid #D8D8DC;
+      border-radius: 20px;
       padding: 36px 30px 30px;
-      box-shadow: 0 18px 48px -24px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 18px 48px -24px rgba(0, 0, 0, 0.12);
       text-align: center;
     }
 
     .lock-logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 13px;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
       background: #000000;
       display: flex;
       align-items: center;
@@ -1386,23 +1112,22 @@
     .lock-title {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang TC", "Noto Sans TC", sans-serif;
-      font-size: 24px;
-      font-weight: 600;
+      font-size: 26px;
+      font-weight: 700;
       letter-spacing: -0.025em;
       color: #000000;
     }
 
     .lock-en {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.04em;
       color: #6E6E73;
       margin-top: 3px;
     }
 
     .lock-sub {
       margin: 14px 0 22px;
-      font-size: 13.5px;
+      font-size: 14px;
       color: #6E6E73;
       line-height: 1.6;
     }
@@ -1412,18 +1137,18 @@
       background: #FFFFFF;
       border: 1px solid #D2D2D7;
       border-radius: 10px;
-      padding: 12px 15px;
+      padding: 13px 16px;
       font-size: 16px;
       text-align: center;
       letter-spacing: 0.08em;
-      color: #1D1D1F;
+      color: #000000;
       outline: none;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .lock-input:focus {
-      border-color: #0071E3;
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.20);
+      border-color: #000000;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.10);
     }
 
     .lock-remember {
@@ -1431,47 +1156,47 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin: 14px 0 18px;
-      font-size: 12.5px;
+      margin: 15px 0 18px;
+      font-size: 13.5px;
       color: #424245;
       cursor: pointer;
       user-select: none;
     }
 
     .lock-remember input {
-      width: 15px;
-      height: 15px;
-      accent-color: #0071E3;
+      width: 16px;
+      height: 16px;
+      accent-color: #000000;
     }
 
     .lock-btn {
       width: 100%;
       border: none;
       border-radius: 999px;
-      background: #0071E3;
+      background: #000000;
       color: #FFFFFF;
-      padding: 12px 20px;
-      font-size: 14.5px;
+      padding: 13px 20px;
+      font-size: 15.5px;
       font-weight: 600;
       transition: background-color 0.16s ease;
     }
 
-    .lock-btn:hover { background: #0077ED; }
+    .lock-btn:hover { background: #333336; }
     .lock-btn:disabled { opacity: 0.6; cursor: wait; }
 
     .lock-err {
       margin-top: 12px;
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 600;
       color: #D70015;
-      min-height: 18px;
+      min-height: 20px;
     }
 
     .lock-foot {
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid #ECECEF;
-      font-size: 11.5px;
+      font-size: 12px;
       color: #86868B;
     }
 
@@ -1484,35 +1209,35 @@
     <div class="lock-card">
       <div class="lock-logo" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <path d="M3.5 15.5c3-5.2 6.2-5.2 9.4 0s6.6 5.2 11.6-2.2" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M3.5 21c3.4-3.3 6.8-3.3 10.2 0s6.2 3.3 10.8-1.4" stroke="#2997FF" stroke-width="1.9" stroke-linecap="round" />
+          <path d="M3.5 15.5c3-5.2 6.2-5.2 9.4 0s6.6 5.2 11.6-2.2" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M3.5 21c3.4-3.3 6.8-3.3 10.2 0s6.2 3.3 10.8-1.4" stroke="#A1A1A6" stroke-width="1.9" stroke-linecap="round" />
         </svg>
       </div>
       <h1 class="lock-title">慢波</h1>
       <div class="lock-en">SlowWave</div>
-      <p class="lock-sub">您的個人美股持倉與選擇權脈絡已透過 AES-256 加密保護，請輸入專屬解鎖密碼以檢視最新內容。</p>
+      <p class="lock-sub">個人持倉已透過 AES-256 加密保護，請輸入密碼檢視。</p>
       <form id="sw-unlock-form" autocomplete="on">
         <input id="sw-pass-input" class="lock-input" type="password" inputmode="text" placeholder="請輸入解鎖密碼" autocomplete="current-password" required />
         <label class="lock-remember">
           <input id="sw-remember-chk" type="checkbox" checked />
-          <span>在這台裝置記住密碼，下次點開自動解鎖</span>
+          <span>在這台裝置記住密碼</span>
         </label>
-        <button id="sw-unlock-btn" class="lock-btn" type="submit">解鎖進入慢波</button>
+        <button id="sw-unlock-btn" class="lock-btn" type="submit">解鎖進入</button>
         <div id="sw-lock-err" class="lock-err"></div>
       </form>
-      <div class="lock-foot tabular">資料加密同步時間：<span id="sw-enc-time">--</span></div>
+      <div class="lock-foot tabular">更新時間：<span id="sw-enc-time">--</span></div>
     </div>
   </div>
 
   <div class="app-shell">
-    <!-- Sticky Translucent Apple Global Navigation Bar -->
+    <!-- Sticky Frosted Monochrome Apple Global Navigation Bar -->
     <header class="apple-nav">
       <div class="apple-nav-inner">
         <div class="brand-group">
           <div class="brand-mark" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 28 28" fill="none">
-              <path d="M3.5 15.5c3-5.2 6.2-5.2 9.4 0s6.6 5.2 11.6-2.2" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
-              <path d="M3.5 21c3.4-3.3 6.8-3.3 10.2 0s6.2 3.3 10.8-1.4" stroke="#2997FF" stroke-width="1.9" stroke-linecap="round" />
+            <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+              <path d="M3.5 15.5c3-5.2 6.2-5.2 9.4 0s6.6 5.2 11.6-2.2" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M3.5 21c3.4-3.3 6.8-3.3 10.2 0s6.2 3.3 10.8-1.4" stroke="#A1A1A6" stroke-width="1.9" stroke-linecap="round" />
             </svg>
           </div>
           <div class="brand-title-row">
@@ -1539,7 +1264,7 @@
           </div>
 
           <button id="btn-privacy" class="privacy-btn" type="button" aria-pressed="false">
-            <svg id="privacy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="privacy-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
               <circle cx="12" cy="12" r="3" />
             </svg>
@@ -1551,16 +1276,16 @@
 
     <!-- Main Stage -->
     <main class="main-stage">
-      <!-- ==================== VIEW 1: 我的持倉（黑白交替節奏） ==================== -->
+      <!-- ==================== VIEW 1: 我的持倉（黑白灰極簡＋紅綠漲跌） ==================== -->
       <section id="view-portfolio">
-        <!-- BAND 1: Deep Black Cinematic Portfolio Hero -->
+        <!-- BAND 1: Deep Black Portfolio Hero -->
         <div class="band-dark">
           <div class="band-inner">
             <div class="hero-grid">
               <div>
                 <div class="hero-eyebrow">
-                  <span>我的投資組合總淨值</span>
-                  <span id="hero-fx-tag" class="hero-fx-tag tabular">美元計價</span>
+                  <span>投資組合總淨值</span>
+                  <span id="hero-fx-tag" class="hero-fx-tag tabular">USD</span>
                 </div>
                 <div id="hero-total-value" class="hero-value tabular">--</div>
                 <div class="hero-substats">
@@ -1583,21 +1308,21 @@
                 <div class="hero-tile is-highlight">
                   <span class="hero-tile-k">全組合真實槓桿</span>
                   <span id="hero-leverage" class="hero-tile-v tabular">--</span>
-                  <span id="hero-exposure-sub" class="hero-tile-sub tabular">穿透曝險 --</span>
+                  <span id="hero-exposure-sub" class="hero-tile-sub tabular">曝險 --</span>
                 </div>
                 <div class="hero-tile">
-                  <span class="hero-tile-k">市場恐慌 VIX</span>
+                  <span class="hero-tile-k">恐慌指數 VIX</span>
                   <span id="hero-vix" class="hero-tile-v tabular">--</span>
                   <span id="hero-vix-sub" class="hero-tile-sub">載入中</span>
                 </div>
                 <div class="hero-tile">
                   <span class="hero-tile-k">每日時間流逝</span>
                   <span id="hero-theta" class="hero-tile-v tabular">--</span>
-                  <span class="hero-tile-sub">全選擇權 Theta 合計</span>
+                  <span class="hero-tile-sub">選擇權 Theta</span>
                 </div>
                 <div class="hero-tile">
                   <span class="hero-tile-k">今日健檢</span>
-                  <span id="hero-health-title" class="hero-tile-v" style="font-size:18px;">--</span>
+                  <span id="hero-health-title" class="hero-tile-v" style="font-size:22px;">--</span>
                   <span id="hero-health-sub" class="hero-tile-sub">--</span>
                 </div>
               </div>
@@ -1605,15 +1330,11 @@
           </div>
         </div>
 
-        <!-- BAND 2: Pale Neutral Holdings Configurator & Studio -->
+        <!-- BAND 2: Pale Neutral Holdings & Studio -->
         <div class="band-light">
           <div class="band-inner">
             <div class="band-header">
-              <div>
-                <div class="band-eyebrow">持倉工作台</div>
-                <h2 class="band-h2">我的持倉與即時診斷</h2>
-                <p class="band-sub">點選任一部位檢視右側深潛分析，或直接點選買入、賣出即時調整庫存</p>
-              </div>
+              <h2 class="band-h2">我的持倉</h2>
               <div id="holding-filters" class="chip-row"></div>
             </div>
 
@@ -1624,34 +1345,26 @@
           </div>
         </div>
 
-        <!-- BAND 3: Pure White Look-Through Portfolio Tracker -->
+        <!-- BAND 3: Pure White Portfolio Look-Through -->
         <div class="band-white">
           <div class="band-inner">
             <div class="band-header">
-              <div>
-                <div class="band-eyebrow">穿透式風控</div>
-                <h2 class="band-h2">完整 Portfolio 透視</h2>
-                <p class="band-sub">自動穿透 2x / 3x 槓桿 ETF 內建倍數與選擇權 Delta 槓桿，看清真正曝險集中在哪裡</p>
-              </div>
+              <h2 class="band-h2">Portfolio 透視</h2>
               <div class="seg-tabs" id="tracker-tabs" role="tablist">
-                <button class="seg-tab is-active" data-tracker="lookthrough" type="button">底層證券透視</button>
-                <button class="seg-tab" data-tracker="leverage" type="button">各部位槓桿明細</button>
-                <button class="seg-tab" data-tracker="timeline" type="button">資產結構與事件</button>
+                <button class="seg-tab is-active" data-tracker="lookthrough" type="button">底層證券</button>
+                <button class="seg-tab" data-tracker="leverage" type="button">槓桿明細</button>
+                <button class="seg-tab" data-tracker="timeline" type="button">資產與事件</button>
               </div>
             </div>
             <div id="tracker-body"></div>
           </div>
         </div>
 
-        <!-- BAND 4: Deep Black Cinematic Interactive Stress Test -->
+        <!-- BAND 4: Deep Black Stress Test -->
         <div class="band-dark">
           <div class="band-inner">
             <div class="band-header">
-              <div>
-                <div class="band-eyebrow">情境模擬實驗室</div>
-                <h2 class="band-h2">全組合情境壓力測試</h2>
-                <p class="band-sub">假設底層美股大漲或急跌，同步重算股票與所有選擇權合計損益</p>
-              </div>
+              <h2 class="band-h2">情境壓力測試</h2>
               <div class="preset-row" id="stress-presets">
                 <button class="preset-btn" data-spot="-10" data-iv="15" type="button">急跌 -10%</button>
                 <button class="preset-btn" data-spot="-5" data-iv="5" type="button">回檔 -5%</button>
@@ -1665,27 +1378,24 @@
               <div class="stress-controls">
                 <label class="slider-field">
                   <div class="slider-label-row">
-                    <span>假設持倉標的同步漲跌幅</span>
-                    <strong id="stress-spot-lbl" class="tabular" style="font-size:15px;color:#FFFFFF;">0%</strong>
+                    <span>標的同步漲跌幅</span>
+                    <strong id="stress-spot-lbl" class="tabular" style="font-size:20px;color:#FFFFFF;">0%</strong>
                   </div>
                   <input id="stress-spot" type="range" min="-20" max="20" step="1" value="0" />
                 </label>
                 <label class="slider-field">
                   <div class="slider-label-row">
-                    <span>假設選擇權隱含波動率 (IV) 變化</span>
-                    <strong id="stress-iv-lbl" class="tabular" style="font-size:15px;color:#FFFFFF;">0 個百分點</strong>
+                    <span>選擇權 IV 變化</span>
+                    <strong id="stress-iv-lbl" class="tabular" style="font-size:20px;color:#FFFFFF;">0%</strong>
                   </div>
                   <input id="stress-iv" type="range" min="-30" max="30" step="5" value="0" />
                 </label>
-                <p style="margin:0;font-size:12px;color:var(--ink-dark-muted);line-height:1.55;">
-                  選擇權以 Black-Scholes 即時重算股價與波動率變化，股票與期貨以線性變動計入；會自動依您選擇的 USD 或台幣計價。
-                </p>
               </div>
 
               <div class="stress-result-grid">
                 <div class="stress-kpis">
                   <div class="stress-kpi is-hero">
-                    <div class="stress-kpi-k">情境下損益增減</div>
+                    <div class="stress-kpi-k">情境損益增減</div>
                     <div id="stress-delta-val" class="stress-kpi-v tabular">$0</div>
                   </div>
                   <div class="stress-kpi">
@@ -1693,7 +1403,7 @@
                     <div id="stress-new-mv" class="stress-kpi-v tabular">--</div>
                   </div>
                   <div class="stress-kpi">
-                    <div class="stress-kpi-k">模擬後累積未實現</div>
+                    <div class="stress-kpi-k">模擬後未實現</div>
                     <div id="stress-new-pnl" class="stress-kpi-v tabular">--</div>
                   </div>
                 </div>
@@ -1704,17 +1414,16 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: 30 秒早安速報（Apple Newsroom 節奏） ==================== -->
+      <!-- ==================== VIEW 2: 30 秒早安速報 ==================== -->
       <section id="view-letter" class="hidden">
-        <!-- Top Deep Black Keynote TL;DR Band -->
         <div class="band-dark">
           <div class="band-inner">
             <div class="brief-hero-top">
               <div>
-                <div id="letter-kicker" class="band-eyebrow">30 秒早安速報</div>
+                <div id="letter-kicker" style="font-size:14px;color:var(--ink-dark-muted);margin-bottom:6px;font-weight:500;">30 秒早安速報</div>
                 <h2 id="letter-title" class="band-h2">載入中</h2>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                 <span id="letter-ctx-pill" class="pill pill-dark">跨日脈絡</span>
                 <select id="letter-date-select" class="select-pill tabular" aria-label="選擇早報日期"></select>
               </div>
@@ -1723,64 +1432,54 @@
           </div>
         </div>
 
-        <!-- Main Pale Neutral Editorial Details Band -->
         <div class="band-light">
           <div class="band-inner">
             <div class="letter-layout">
               <div class="briefing-stack">
                 <div id="letter-cards" class="briefing-stack"></div>
 
-                <div class="card brief-card" style="background:var(--surface);">
-                  <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:5px;">跨日脈絡記憶（明早 06:30 自動延續追蹤）</div>
-                  <div id="letter-memory" style="font-size:13.5px;color:var(--ink-2);line-height:1.68;"></div>
+                <div class="card brief-card">
+                  <div style="font-size:14px;font-weight:700;color:var(--ink-pure);margin-bottom:6px;">跨日追蹤記憶</div>
+                  <div id="letter-memory" style="font-size:15px;color:var(--ink-2);line-height:1.68;"></div>
                 </div>
               </div>
 
               <aside class="macro-side">
                 <div class="card pad-card">
                   <div class="section-head">
-                    <div>
-                      <h3 class="section-title">昨晚大盤快速掃描</h3>
-                      <p class="section-sub">先看溫度，再決定今天怎麼應對</p>
-                    </div>
+                    <h3 class="section-title">昨晚大盤</h3>
                   </div>
                   <div class="macro-metrics tabular">
                     <div class="macro-pill">
-                      <div style="font-size:11px;color:var(--ink-muted);font-weight:500;">VIX 恐慌</div>
-                      <div id="macro-vix" style="font-size:17px;font-weight:600;margin-top:2px;color:var(--ink-pure);">--</div>
+                      <div style="font-size:13px;color:var(--ink-muted);font-weight:600;">VIX</div>
+                      <div id="macro-vix" style="font-size:22px;font-weight:700;margin-top:4px;color:var(--ink-pure);">--</div>
                     </div>
                     <div class="macro-pill">
-                      <div style="font-size:11px;color:var(--ink-muted);font-weight:500;">SPY 標普</div>
-                      <div id="macro-spy" style="font-size:14px;font-weight:600;margin-top:2px;color:var(--ink-pure);">--</div>
+                      <div style="font-size:13px;color:var(--ink-muted);font-weight:600;">SPY</div>
+                      <div id="macro-spy" style="font-size:17px;font-weight:700;margin-top:4px;color:var(--ink-pure);">--</div>
                     </div>
                     <div class="macro-pill">
-                      <div style="font-size:11px;color:var(--ink-muted);font-weight:500;">QQQ 那指</div>
-                      <div id="macro-qqq" style="font-size:14px;font-weight:600;margin-top:2px;color:var(--ink-pure);">--</div>
+                      <div style="font-size:13px;color:var(--ink-muted);font-weight:600;">QQQ</div>
+                      <div id="macro-qqq" style="font-size:17px;font-weight:700;margin-top:4px;color:var(--ink-pure);">--</div>
                     </div>
                   </div>
-                  <div class="reason-box">
-                    <div class="reason-label" style="margin-bottom:4px;">一句話看昨晚為什麼動</div>
-                    <p id="macro-reason" class="reason-text">--</p>
+                  <div class="insight-box">
+                    <p id="macro-reason" style="margin:0;font-size:15px;color:var(--ink);line-height:1.6;">--</p>
                   </div>
                 </div>
 
                 <div class="card pad-card">
                   <div class="section-head">
-                    <div>
-                      <h3 class="section-title">大盤散戶 vs 媒體情緒</h3>
-                      <p class="section-sub">看大家在怕什麼、在嗨什麼</p>
-                    </div>
+                    <h3 class="section-title">大盤散戶 vs 媒體</h3>
                   </div>
-                  <div id="macro-divergence" class="diagnosis-strip is-warn hidden" style="margin-bottom:12px;font-size:12.5px;padding:10px 12px;"></div>
-                  <div class="sentiment-gauges-2" style="margin-bottom:12px;">
+                  <div id="macro-divergence" class="insight-box hidden" style="margin-bottom:14px;"></div>
+                  <div class="sentiment-gauges-2" style="margin-bottom:14px;">
                     <div class="gauge-box">
                       <div class="gauge-title">社群散戶</div>
-                      <div class="gauge-sub">Reddit / Stocktwits</div>
                       <div id="macro-gauge-retail"></div>
                     </div>
                     <div class="gauge-box">
                       <div class="gauge-title">財經媒體</div>
-                      <div class="gauge-sub">MarketWatch / Yahoo</div>
                       <div id="macro-gauge-media"></div>
                     </div>
                   </div>
@@ -1796,9 +1495,7 @@
       <section id="view-manage" class="hidden">
         <div class="band-dark band-compact">
           <div class="band-inner">
-            <div class="band-eyebrow">庫存與帳本</div>
             <h2 class="band-h2">交易紀錄與部位管理</h2>
-            <p class="band-sub">自由新建部位、買入加碼、賣出減碼或校正均價，所有槓桿與曝險將即時同步重算</p>
           </div>
         </div>
 
@@ -1807,65 +1504,62 @@
             <div class="manage-grid">
               <div class="card pad-card">
                 <div class="section-head">
-                  <div>
-                    <h3 class="section-title">新建一筆持倉部位</h3>
-                    <p class="section-sub">支援美股股票、槓桿 ETF（自動辨識倍數）、選擇權與期貨</p>
-                  </div>
+                  <h3 class="section-title">新增持倉</h3>
                 </div>
                 <form id="add-pos-form" class="form-grid">
                   <label class="form-field">
                     <span>資產類別</span>
                     <select id="f-type" class="form-input">
-                      <option value="STOCK">美股股票 / ETF</option>
+                      <option value="STOCK">美股 / ETF</option>
                       <option value="OPTION">美股選擇權</option>
                       <option value="FUTURE">美股期貨</option>
                     </select>
                   </label>
                   <label class="form-field">
                     <span>標的代號</span>
-                    <input id="f-sym" class="form-input" type="text" placeholder="例如 AAPL、SPY、QQQ" required />
+                    <input id="f-sym" class="form-input" type="text" placeholder="例如 QLD、SOXL" required />
                   </label>
                   <label class="form-field">
-                    <span>股數 / 口數（負數為空方或賣方）</span>
+                    <span>股數 / 口數</span>
                     <input id="f-qty" class="form-input" type="number" step="any" value="100" required />
                   </label>
                   <label class="form-field">
-                    <span>平均成本價（美元）</span>
+                    <span>平均成本（USD）</span>
                     <input id="f-cost" class="form-input" type="number" step="any" value="70" required />
                   </label>
                   <label class="form-field">
-                    <span>目前試算現價（美元）</span>
+                    <span>試算現價（USD）</span>
                     <input id="f-last" class="form-input" type="number" step="any" value="72" required />
                   </label>
                   <label class="form-field">
-                    <span>ETF 內建槓桿倍數（一般個股填 1）</span>
+                    <span>ETF 內建槓桿</span>
                     <input id="f-lev" class="form-input" type="number" step="0.5" value="1" />
                   </label>
                   <label class="form-field opt-only hidden">
                     <span>買權 / 賣權</span>
                     <select id="f-right" class="form-input">
-                      <option value="CALL">CALL（買權）</option>
-                      <option value="PUT">PUT（賣權）</option>
+                      <option value="CALL">CALL</option>
+                      <option value="PUT">PUT</option>
                     </select>
                   </label>
                   <label class="form-field opt-only hidden">
-                    <span>履約價（Strike）</span>
+                    <span>履約價</span>
                     <input id="f-strike" class="form-input" type="number" step="any" value="80" />
                   </label>
                   <label class="form-field opt-only hidden">
-                    <span>到期日（Expiration）</span>
+                    <span>到期日</span>
                     <input id="f-exp" class="form-input" type="date" value="2027-04-16" />
                   </label>
                   <label class="form-field opt-only hidden">
-                    <span>標的現價（美元）</span>
+                    <span>標的現價（USD）</span>
                     <input id="f-und" class="form-input" type="number" step="any" value="68" />
                   </label>
                   <label class="form-field opt-only hidden">
                     <span>隱含波動率 IV（%）</span>
                     <input id="f-iv" class="form-input" type="number" step="any" value="55" />
                   </label>
-                  <div style="grid-column:1 / -1;display:flex;align-items:center;justify-content:flex-end;margin-top:6px;">
-                    <button class="btn-primary" type="submit">加入投資組合</button>
+                  <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;margin-top:6px;">
+                    <button class="btn-primary" type="submit">加入組合</button>
                   </div>
                 </form>
               </div>
@@ -1873,13 +1567,10 @@
               <div style="display:flex;flex-direction:column;gap:18px;">
                 <div class="card pad-card">
                   <div class="section-head">
-                    <div>
-                      <h3 class="section-title">目前庫存管理</h3>
-                      <p class="section-sub">買賣調整後可一鍵複製指令傳給 Antigravity 同步雲端排程</p>
-                    </div>
+                    <h3 class="section-title">目前庫存</h3>
                     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                       <button id="btn-copy-sync" class="btn-ghost" type="button">複製同步指令</button>
-                      <button id="btn-restore-cloud" class="reset-link" type="button">還原雲端最新</button>
+                      <button id="btn-restore-cloud" class="reset-link" type="button">還原雲端</button>
                     </div>
                   </div>
                   <div id="manage-list"></div>
@@ -1887,11 +1578,8 @@
 
                 <div class="card pad-card">
                   <div class="section-head">
-                    <div>
-                      <h3 class="section-title">買賣交易紀錄與已實現損益</h3>
-                      <p class="section-sub">紀錄您在手機上每次加碼、減碼與平倉的歷史明細</p>
-                    </div>
-                    <button id="btn-clear-trades" class="reset-link" type="button">清空本機紀錄</button>
+                    <h3 class="section-title">交易紀錄</h3>
+                    <button id="btn-clear-trades" class="reset-link" type="button">清空紀錄</button>
                   </div>
                   <div id="trade-ledger"></div>
                 </div>
@@ -1904,8 +1592,8 @@
 
     <footer class="apple-footer">
       <div class="apple-footer-inner">
-        <span>慢波 SlowWave · 個人美股與選擇權追蹤空間</span>
-        <span>報價、匯率與選擇權模型試算僅供個人投資筆記參考</span>
+        <span>慢波 SlowWave</span>
+        <span>報價與模型試算僅供個人參考</span>
       </div>
     </footer>
   </div>
@@ -1913,33 +1601,33 @@
   <!-- Native iOS Translucent Bottom Tab Bar (Mobile) -->
   <nav class="mobile-dock" aria-label="手機底部導覽">
     <button class="dock-btn is-active" data-nav="portfolio" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="7" height="9" rx="2" /><rect x="14" y="3" width="7" height="5" rx="2" />
         <rect x="14" y="12" width="7" height="9" rx="2" /><rect x="3" y="16" width="7" height="5" rx="2" />
       </svg>
       <span>我的持倉</span>
     </button>
     <button class="dock-btn" data-nav="letter" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
       </svg>
       <span>早安速報</span>
     </button>
     <button class="dock-btn" data-nav="manage" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 5v14M5 12h14" />
       </svg>
       <span>交易管理</span>
     </button>
   </nav>
 
-  <!-- Buy / Sell / Edit Transaction Modal -->
+  <!-- Buy / Sell / Edit Modal -->
   <div id="sw-trade-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="調整持倉交易">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h3 id="tm-title" style="margin:0;font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:-0.02em;color:var(--ink-pure);">調整庫存</h3>
-          <div id="tm-sub" style="font-size:12px;color:var(--ink-muted);margin-top:3px;" class="tabular"></div>
+          <h3 id="tm-title" style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:700;letter-spacing:-0.02em;color:var(--ink-pure);">調整庫存</h3>
+          <div id="tm-sub" style="font-size:13.5px;color:var(--ink-muted);margin-top:4px;" class="tabular"></div>
         </div>
         <button id="tm-close" class="modal-close" type="button" aria-label="關閉">×</button>
       </div>
@@ -1950,23 +1638,23 @@
         <button class="seg-tab" data-tmode="EDIT" type="button" style="flex:1;">直接校正</button>
       </div>
 
-      <form id="tm-form" style="display:flex;flex-direction:column;gap:12px;">
+      <form id="tm-form" style="display:flex;flex-direction:column;gap:14px;">
         <label class="form-field">
           <span id="tm-qty-lbl">買入股數 / 口數</span>
           <input id="tm-qty" class="form-input tabular" type="number" step="any" min="0" required />
         </label>
         <label class="form-field">
-          <span id="tm-price-lbl">本次成交均價（美元）</span>
+          <span id="tm-price-lbl">成交均價（USD）</span>
           <input id="tm-price" class="form-input tabular" type="number" step="any" min="0" required />
         </label>
         <label id="tm-lev-wrap" class="form-field hidden">
-          <span>內建槓桿倍數（例如 QLD=2, SOXL=3, 一般個股=1）</span>
+          <span>內建槓桿倍數</span>
           <input id="tm-lev" class="form-input tabular" type="number" step="0.5" />
         </label>
 
-        <div id="tm-preview" class="modal-preview tabular">請輸入數量與成交價以預覽結果</div>
+        <div id="tm-preview" class="modal-preview tabular">輸入數量與成交價預覽結果</div>
 
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px;">
           <button id="tm-cancel" class="btn-ghost" type="button">取消</button>
           <button id="tm-submit" class="btn-primary" type="submit">確認套用</button>
         </div>
@@ -1979,7 +1667,7 @@
   <script>
     /*__LIVE_PAYLOAD_START__*/
     let LIVE_PAYLOAD = { version: '', snapshot: {}, positions: [], sentiments: [], move_reasons: {}, reports: [] };
-    const ENCRYPTED_BLOB = {"v": 1, "iter": 200000, "salt": "ytZRBY0ww2WWksvlJgdU1A==", "iv": "PusyuGfNucbZEz4w", "ct": "645ymlVMk60ODoXsQqcfJ2jmTIqRAokUlEqWNWmschGB75ggwpNaP5wNaMNEuw8CsA8XxH80FWglwC7FTUZz767L75ga3rf9yD/YtunBl4UNQe3S6Bo96T8/7FDK+QuCwlZ1OzpeXczlNti27Ew+LMRJ55rIMwcY/kF23wAeyTfmezI7skhUvFdml4TCbelWzmJcUYrkqEY7CYeZQvTVuIwzsOL97Tg0Ik1jZiz1S9zOGK4Hoo7xqGd3FYUUp8iUH3tpe7f/rpZ9+IFgPIHQ97d+7dWr5AMo5ksnjnm6BbOZ05iKdXG8BXYDnP3aFpjPKIp/ZPm2W6iUPUSBUPpxIaMwKBza6QYHxYTVzsGtJqcYVCNQjasflXTEwwa10/C5iMB/Y4My8oNvHdXk1/Xj5D+/Cxlp2Iwj6VrObSIsGINulfljX6nuuZuLsd9aTi0cJuJJfFyqeXhDLFtXn1g045WEqWTQ36cLlw8aAItCTuhV0fbvMvSEqCoFz2aiZBfMb2Qncz59l+CWOJz1ctF7qEh+snGNOGHj8U5dwYz+754w7W0l1MOGaHOQw0GHQkrXbae3EJics9GmgO2PAwpv+rggQRzn574HyPyDdx3/98ygEh7qCcWTkiNdtzNDdtYwK7Yb3QvZIdtlzUY6rpwd9zaA4NsjRWJZji2I/a/zlUc38OnHzHcKawGs4cLDYd6zl8IvJvYl/60vEhBP1zZmG1i6VncRGNRRbmL3NtXx+Q4BMpazGl3zP61h5QfUx/P9WaxF206OJ+pc7f7hU9OPnZ6Av19HhBSXSVxaRSoHzXY/TCbhVdwYOt5Xfx55IDD8XAFT+9ZguwucAKQsCqFqESZB1wnM6CIsjYWWpQ5Ny/6i6+quVDXwwjwjXWAMma170biOXYydHQrQOr7u5xsp6T0m3rOQaBRI6X/DaJidwp8Y5M8t5ZZZf7yg0FG+mR22uaaH1lbCGCaQ8vbqhTr5UlLPaLcvP/ay9V3z9SH4kUThZPZHuxYXtlfnjBVLw7xxszOF3TsMvATa+7le58dQef5xtnG2kTEr69hYpsEtOLmux0k2zMv4Fr+ebej2Y4C2Vu0zFAZ6dKjP8vo6aPm/Jlz1xIUVx9uHuB6AxWUgpx45cqXXIuvkc2XGAGt24y+eRUfaUIiWOEz6rAqUWypAdIOYHmiD7k6gzohG2ubIchhtT+xKJZFwb7buvgosKzyVxCbACXy8NV5DyiCGJLE6lDizEp3aVy1mvo+ObE/VBktshCggn8E8fUHTntAmMYPqIzHCmTO2vwjaFZ0ICIt1ZrT1QDmMywjZOsBJ7bd6oTx1QcR/C5f+ZvByo0izQm66dXcg7brD/XqPFSwCbievGkrv65k9q//4axQKEcOSuZUzBqDrt2cx6ntPsxmaKtSFtkG5NFGRNLCJJYAFOTly1O+iWG84FR11GXllqLYduF/0QVN6TN5Ef4m0MflvF41JgZWJBWVOgz4Hw9lrd6MsoMqhnix+Q1KpQWGFlDIW+DPBZe2UGqKK+5PvY67ttePEFIKXbTMVh/rbakuUbBrYq62RToki7AY7cZmFNr+FB6hU4M7DwvDLNBN7x1NwXTVcSYHclsJ/csY4rJra7bVcSWwio/zGEul4aZ3klzjYdGYETSd/7U2NrsHwglFOGCW1hDRKlPelFoirtt3ujJGYKsoPysl65gPjqHHLEtDPL1HPmvdaZknCJ8BTARp5otKmn0JzA9/sB0BZowwusMZTJpWYiIKAMHLpggM/e0/PJ6LFGk5m7uuhgDEFqp2+Fz4/14B91mjnOd9Gg5yBlAza0qgTpHGjOHh1/yqphheiNlm3uCjgK3gbjerp1x0ZN31M8uoOSkDhqO8SKVTVcMF/WmbMGVRxUhtyFzDvzwKY34BWqllj94c0Y4pRFAk2v6OtyFpvgx3o3U+BfDeZ/IyBSLNQrdF5YVGwbpU8Wa43ZxPZ/cYb+9gRlCBY37Ibf96F6ov53LFaH6B2lH8pm/AkgrR4zu0XJt2/AZ9jqFFL+EskacHRMzcoy7Idreh9wRefepRpQ/cG2LePY/9adjj5KjCfBp8h4jSYGGgyWak5o4sGnh4KRaDcuuIt6smQsAVF30dSvev/OveeHFw55eTxt5AXNFmnxmHEiKdr7wcFfsBSHoTzWKMocXGb0RjNVu6B6rR/RISytgh0sG4CQ9lRzcyZrM6ys/N6uTgI2xXm2nAW25u88FN57FJBY5N7gmN3w+xsjvvtjuFzIae3g9f0B/3f3yuBXLydEHE5Bd8elZaaFLWmGNz9F/ghIT/7QgnVBS7Ex8loGx+by7vQXN7ueewmzZatZnqdLEKFoDu3g7XouK8TAcjdNAr8s9K2bCGuQdheVBqTr/BPboMU3Hxpm+xPBK0hhmoVfrp9yukkNdg0CLckqaP3XcNIkObkXfYp5+uu55yX8Rc8DzgO0aSOdtKHoMvPGYWz1tRhftlzmnykj0UZic7Wt1cvCH9//JXriGlaM6lnVWhnkGkPqiEO4mnaexI27jhDc/khSiM8FQsYoCHOr32saeQZEOna2W+rVyoPJLkJqvWEIhEUaPQ+TfK8ZSbUQhBgTOvR5LSIXnTu/y8rwuB9uyL01or+0DN8Cxe5dyMq2TDBgnTMkLitWGqOHYsln4S3vLvhDcx4CLxpMgT81d8ZLx1JEU0K1QQW2M2MVUNUBhCOyfAcwjsKDoWhStpatrDtfMym+LiBccZQExwFiIf83vP87gxLzoEwsNIRVPr+Nouhdqd77eBxOmfnDFGlYx171W6jdly4WMFP+IKibggpZBVtk+3BmbPBxroo5ws7SPVaYbfvDYX4p80l+CNZjs7P3fkhZQpLFeo2qbjbbl0DrRvW/DhYfn+fQg+W3Ci7zArRKGYFD1j15WmANu8gJ2fHdPDzi8dxsDUZ6RkRVbJxBE46kESegB7X7DfPxDkDB77AYaqYYf6FUOC2aVTRPqRVDkM/mi2WZsNTKdwVb6HAh/vGBjM+E56osiHz7JvGHKzAbHbT7yPgY9K4I/uMmCCrziFAXN3Uz64K1YolACVBVnWupfPs1LCpmHVkNTXo2p97OO5iIU92up83mJVj8VNrApu9if7cb9NWhY7Qdbkiow37ZPfOiDBWMG6Bxrd/NMQGwsesz9P1FcWiedR9BmeTIWYAjCpjGH6K6JZw71ECH0Jz9Bn1IXJn1NQZuJEDsyM5OWBSLLRNMLJq4CFVk8zYgVhkftKpSIePcvGPtlvurXFdoye5n/p9UYW9Ms9mDDdU0xTcWy4XrasjDOLLjgnsDHpjA5RpL2uKAAl8Z6r1TsBu4RscKGCplfIm5ScYsrsVX7rVUaSxjTnwVly7UD2tOsKCVW7IL02pcDykPFqwenIoR/kwfBYKpfDildVqBK1x/ZxgzzquNrHDN8RmLaIRoCnCQBV+NAGDDyoOVANA0FxCyoyDoq2fUjsT+ggm80qqvk+1SbLa9R8NkZDpBxV61dbYgVqpxe4ToKFl/SwJ8P+Rv084EfaPfMrBpIgezBkn0zwW5djnI5wy+cqFpq21TVJ+DAVWzRnI6WvwVDATGHZEgAC7VYF8vHOSod2m2Rzgp7qlO1OglYO+ucJ/XExB885uOVLK5hPZHTos+rej0AQ+A0pR2Q9K1OWOrdfJP9tCuLLzKuCVXSoWt4JK7gpNo6pr5fWuBF7h0jlwwcX7wxq8wp/xY9pBFYpgzbiGDPpH0ByOA4wlB5U7gnMNlpTex5lluVB58zTV/S4IB740mj8IyoVAA7bqH4vFb6MrB2bSKmE/1YVaicBy5hFockvbxB4fYgZ05+R34dJeKiThc1zGmyWmBR338hs6WechQWxVQ26iUNsrZ51e28il15ZT+7Dwq6AqzYFHVnatIruOFFhE6ngsooCz/pbkw/gIZRWbtrXw854pPrjOyihdm+bIdpdXApP80kUkCgA640FqHZ4x54sIQqDa9FpYGWa5V3t2sAn46negyTcWyFzpuxHUfGxG+Qa/CJRX4ccNjzIvlcLINI9FJCEJ2ywbF9mo41aUVvC4k+3YMVGI5x/WDHsLSyW2JrB67HDcZP8B6lAJmg0+cUWlEyZPXT5TRZt/cVE+4JywSJc1z5sCBoCS3kSQOG6A889O3TD5256KSliXYdrDZ9CLE1MKukhfX6r6FSmsWLHGeUz7uYtKDnkD2WjLa3DVIt0pMbRVWoVJykPIhmINzAXK/ZYarMH884gvyW+FVk39jBHqJ5w1tPs1LOS6Ei/akmCssKgocuvzXVQNEb7JVlO+X/95wXy60ZPc0MgzCWtY//lcJux4P2aOi/DNJt6aGzZ+nPsUCrw23Nz8s8xcAGiLKpXVEyeyAtNtWDh+Q8jOTaf162mcQV2uLwVTWclebGAbQPdzdGrGp5z0fTOvYV8Nc1YP+w9/uTsErqHYx0RXrHVfw+hdf/DqG6G/NZCWMVIi94InHEsl6Rhf/bR1pud7ZKtc/O/451J0SeadcRu6sAJLEtDwkNQkDdsfmixsc+VAbTB17MRhy1AaHVVjtlpxlC9MRGAt/RIKf4SALXs7I7s1FgpDvSBZD3wqcXhPXlvMp6bROfcuD5FAFJUGcbgDfSAFW0Tp4z2iZx80d4balNNI6hIZzKJ4HInQ3bA3Zv8kNsXRMSPS5GjiZPe5OJD7vnIJjGxpi2nL4xdFVL5EIV8V3ZNBQGZVgLpvan7FIOgiAwUz0CrDq3z2CqFYL/9HITZVailRDRarCBHKePJf9ZZlfcE4n0nujaimOGqa12BMgawb6Z0JiF/WMTq7AvPaWw+FYBMEzkhP8VJH7MqitoET2kh1IdcWcZET6eN3M3g52FO+hlesUHv4Ha/3ak4NlN9K9NFpiOT3mxGCTlDURktcN30euktgCrnenut40J+MIlx3fRNl20ymnfCWMWNJb8ZSuEuRvrCYp3jM/IW3xu84QCAL9TZ3agWNfZW12+gsGZXPLzLO/ay0z+Z0Dt4pzcUWAq3BX+sDjNrRUqXCvNyX1D8xZ7uNZ8JBtx0kDvnM6Swx+SIlTmh/nVWQJ/rFyD1hoRojwRmJ8bqadxDSOztZdVlboJ3no0bgEKRUZofa+FyyvnAIfpx3fJejPeJmP4ZRDa99CEGcygeOFVfpvpFkMwrKCa/xkeslHJLD/AIrTJT7WBgxL42YX43dlUbh6f071IB5eGfoiY3IrKOdMyDfLDJ9LO5DkoBdCRTsaaGpskdSyzibgRgo1Gfea8PZ8t6EfaVXZEShfuNTbzpxnqrJpqb7D5eB5e7M1WeyKD49Pj/Nw7AA1akXxCBIFUFWMVDD6S3xdebFUUtjN/3+BhooldnaPZJlBQkgDuSoOG2v9JvzVGYTFSaXrXXsl0ppSfIhjut2rO+HE76WFKqThLoN/uLq+4XGntt5JiZJUr/HdYQDcDjZl5cI+ELS+ma5AKpXd8lLYWx+H8ahf4wDal6SfVCatI89qPd/kQF30DXXofk81IVKZlvx/36AAabQi04FQ/IXAAJR2K/d/XtLZ46QYNyqUkpWVQ4qUlJYKp5KqZwDZOQhp2GDHDHaiANdUZ58tCvUWWTfoitgH/SyRILOWwMnQjT5Ga7+zxuLEdGo2Tax3hXUzuTFxvOtjexPQSAGXhLKbrMp6+VCNXTKwkGWpu2vrBGYWbBeD3mX044aMRITbzI3eoj3SPpMTCZgsSetC26UjvCeVWGIp1EWEyd7dTqVtPFsrUPGWW4xVOJ6t+cZRD9JOEERxGwWijNBCvmx6vFHHUCKp9IHqX3FxgpgtORzkg531lzvSxcC4eQC7W4U71TaPdrLGq18igvFTuf/g9wD36/Oi193JbCzJyI9mB74/acaJnev85TnZLyhAC2EitXaWo/r5EJ+IbQylHQRRUKaKEVV5M4cKnI2BEoD6YmdRfQxypGb/rh+uUlvGhDbMUJ0XRdCW4AU7cUcGWNWLnbNorr3W2tjoTWKRHlGvBs7i0jirpIm5HBFaU0WIUM3kgHEzgUd1/alSRR6gwt/MjBi14zIecbTigQm1LkI8nZEYQo2L+qLk/cir4zqQIGiPyjpmYV5jK+3riK7h1CyvamJ5flHZpWT7dJhcQOq/kyI4tCMV5gym1tTotyccEgTsIHjb55x975SvbmAjt9l3zMHNvHMu5NSSYC+6OVyqi15p4Ui/WD8GBTV+hrtmKjP7gAK1Rf2qjxcP+y0X4kOcPCdoNMSI3flrPuwiTkx1Bf5UW2jI36AOp4C0Cuf1ZtQ3yqGDRmUzVp9frE6+u/Org7gX/7Ct4dUN+2y5C25Hd0SmlOFeG6rAhc/ZhhU4tkx/MPmBL2Pp2RA0QnsByKE3qouGFI9ukggsGiXOFVUhP+ZOZ3TbeRijyN9DdZ9tqY4bNA5Hv4hPjqq8KV0dOHe/bgqyytr3mdKBIApbniz7WFfpy2emm2Jr9jiBXyeuwE6Kjsu8wfoUfliRNX5CkY9O/pmLptz1+zbuv/dCTuJLW+VV3+DqHwPtRKQpGW8mu4whyudqFj9e1D6fZFX0ohfupS5GViPi441c9kQGshKZ0gciSpb1Ztmpz22Ab7C1/+SoFxaP9Z+uyQL4fzWSldSfe80occ6qUZ+7r2+ZjJjy90762vVDjFfrQFyXKBwkm3+jxO4fabf4CzTNoNfvTxjtsqz16u7557wdbD89KUPGUWKlYdMhlprk48urTMqZmOWcmM2R6qolL+wcU7mWodzpp+CJegLodLIB/Wtx0O4JY1LxHpLgi8dmFThXApkzatInQKb0bKaDudlR1r7gu3zb6UWSIybVTiNawm47XpwEERkH54E2K4KhrW0ibXyb3e32fQ5jPhaOr2Hxm/3YXMoxn2TbQayk1ZZirdSzv/JOpG1/X7l31ZxDj8ybafV/z8zeTLJxkMVmPgHK1xmy+nhAJgugrF5Io2wn2rOmanR44in4jZQKdx+AzxKc+AG3egeL5KqhchAJk1C643R7hrA/kQ/atNDZLI+hD2dN1KL0/I9d9nuBIKMLqQ+SfaRyJ4NcTBtw8kruf86LTR7earTiE1AqFxJE9/jwHLAsZH5O5wO16SF6vjSOq8WFamp/FpVmbL6kdGSVDppNmanPmkmsL9p0phMCsREtMlG0+erzy3tYiCUy44EU3ilev1lPh5ED9ZTKEBjqzZDTpRqKZkYs+0IUSEgEpw02bU1YWvLuJpIyhD9K9OVB98dlYCCru3+HulTxIi3wjsRFxWzC24eoXtCf77EfHSVw/JssEUG3BhzvBRlOjdHHF2YUICQJ4cB1i5QX3i7J7tOEvbOMNn3DV2JaU5qHkyfwIj61wxS6vx49DHS06p4g4iieJ1NdouaipbfvDMMofBcKd1PN+Lj/5tMjdxeFvtoZCjv3b1E7zaUtE9xZkB321Ptrrp8OTRzXPSyMuJ6Ncez6P/I9DtshZdVtzMu9lsaAx6djnlvutMnqMBiFssJC2OT10XZj4O8bbgmCK1sgrSPio6n395lVOveDO7cn7qDU0rBjARhari9voi5eu3ibxlPwZwd4IT1GaLqqmdFTZi/Zyt234ifcWLtvs7i3+XMVHG02B2D5vJcEnC/oTAO/Li0bp7VB1FXze6gCNAGWdNrQaPycNykCOW8hWJve8rB+TyXnDhSln7e2qmKK8t2IUJf/F48YosshcDnGXlsqLgOirQXvaotVoi8TnIlVLd+OlE78f3K8xERpBHUYoR8AbDvhM+CqwvrfuF/53Ra1GcjYNxTaXplv1J855ymIHcjwTQCkvkMVIrK0XcM6sD8SB2IwCLdcKi0a/cf5jybpJkE5ov82sFHGQLhnpD7TmRxM2+VNIfwiWLKMoTUZww7YS83SBw73isrf1L0vT0Mog3pnQH2VRU24c0poreaESmg8W+diH5gFc5BzeZbPc12+t0u5UWysDgZQx0XgcL8i5iwXrNQJJyp+s35PrcHlDGC/E9D6b4b/ps0SDu9yuqHr4YLlUjkSOu/wQQe3tePxc4DrHzi44XLc5nWw30IXW2BzWVuRbuulhlUiGPa7KhD8ujqPsOjzbDN1+iF61JFlQTMPq3FNJD5eXCoz0lchLDv1hVlZW/hP/p//RkFGbSRT7dwWdG7X3zyR+/yLzSlEjPnbbC1NbFQ+aS/bFQNsDGg5DM=", "updated": "2026-12-15 16:19:08"};
+    const ENCRYPTED_BLOB = {"v": 1, "iter": 200000, "salt": "7IPtM/j9Gg/KqEY9Xd9I2A==", "iv": "1qB18biG5L/JOPWI", "ct": "4NRJOkfeeKd0PGW8x+FbfmsXzy0PuzxWnn2YqaaAfGolPtHQHIMsSHLVq9eltPY4GWMohM8KPPYutV5Jg6Ib8z5VyrrA3yAGin/ej/o7jiZF316lXyUhFTRGkWoKfUEGJI5GzErInYqthNEX7XBabsZ+SGGoa0SP9NmQt9ii48gMTkKabAjh+Baf1F59z9V6G+mdNOu1uWA1beqpCw+OwgOHXD6pkTlj1+OaXyR6lxB4b4sFdfy94lvNy7gDo87ry/t5arcuPuuXSRyhc87LG/C/30de13UyhNA0+ckqdVS07S+zMtlHply+qrA/mBMjOCfOyIKgBJM/hvRwudym6VWrpvxufooff/IR8ovi4T/aGlqoEunkZWgljhPT4Zjxu4nWspTKngWGKszB6U5FoBqbw54VkXq7N611R8pnk+mRdDUxQHvs96/HQrH2xAzjiEG4k4vOMOL3TkL5yyiD3TeasxA29YHsy6JtFghS5XqP5UKCiZjoYFoW6Wn8r8Y5H5BwButUfiXpn7AdZmwD6Q79KnQpRnubjBqz/WT9xbYm+FYGsSFqbiZx2nIp32rrNafCLKpKgRV0x1JqMVDJG76tCJsJC1RY/oCPkhgIODCrTb8ZNBa9O7eonBtTOnURNC7tpzikJXzlc1vde/RA96avlF1y5Gcpzo2tOExSx3OQizuWfSdeHYH98iZSRMW4uKnTywrn24HwZVdnQ/YO/rNRdZnOrTMnb7nJ6LTL1sLK4g7oxSDMO02IfGfQdCMkhzyLDJGBBHFLM5xDc25e7oRcd6XtI4lZCj/9FZNKqAZg4eJptwyW4x2jhlWmRUj1QtCxlv/Ja9Es2BvNHYp/kDDqyOIM4VID+i/3xfyCrB8hiwE5TGuQ/sJPlKhYrezTc2hTLXQ/+5b4EA9+WwZA8b5v2elA4SfGJN9wcH0hjKjsJxHzGpji3Kh3b+kUUf/z5+ZTY4fAFySqSANjNwtLicW/xs3a2d/YWNBSe2iRx8BwEfrJ2ZjUZ/OgzqcjHGQR5W5G+l5QcI6ZAxLYoKyKCVykRUnq8d9T24wAQRi9RPmKd3oy2h86si0RnOqQVk5L7inIOzKXIkcZImV7Kuv0oKp61zrYuS7T6Mg3qWlTmVsO22LdX4XIFxQ31R4tOfWM8irYJ3w1L/AhSWCCqyHcxcRWnm7Zm5mvwkSt1eOSr+asJz23v16DeYTp53pVx9sBqsrorwZSaQuNctfrUpcYCARZXeFagivLEMAf+COmvi5flyWSpO1vzv7b8yvlWyuuUigTeqgnCXmWwqCFVAgeVSnL1luXf81NSwj3x7D74T3S2p+3zGu4X0mo4N970lzyaeBXBwa2bKOnjFIavcyvTFBQeXK/oNrIA0qd/VZE7oNeaXWJ4mNrkafckgnO9xy9/hU24xd1mA+78XAE+9lul2+XO4k7TVKQzE0/xbzUx7Pbr89Ijy83xkHrYNFNGOqiyRJoFZDR3H9txGQlztS0VJO3wKnDLA62SOWcQvSbBgAsowdYIRUT0wZAzFw93pPGomTtZ6llz2LZcWyEAfLI+Xu4ehlwgcj5uLt6LZIOoEdCWBj7eR4l3Ng9lAc849h7mE9lSopPy1kIJl8dLpMa0kGEFGbdhlQbiScdE7dAmQMOSIIKMiiykK5npUVAdTe6UPfAIMxkLFmBTKOFVomCTCk9dPP+K19vMl3H3dzdrypukzja24jEEI0+Vc6CjgUUjPCTGq6IoIQPbG/Kd1DWtyrkKxyXMy0pUzMFQ0J2CN3I0X2v+dhycBGbskscNzb25tOVQVTfgMHp14DXstjxhap835g0dgLa6Z4vsvIcPaGSUv/6/N4uDULywHzL0e5VTt7bG5nsoC/M8+SiiD1SgQhW2tsW1lkexKa0PFtaNRQ0WtY6WTqPEv5+4n/Uq52o5QN5aXjoAaWdqglahn5jQJv3rI+cmFXPQIphHGWBeptrD/xn88MncSmwfoPb2bg592qVDaQC3sI9YOTVs515EE9B45sgokwWYzXN2SFeTGza/5wSY8Hvp5nM7SVshmCVCeMZeBtemL1zg56ZOD8q+HE8IF9ABjc+sdMC/wKaV36pgEVtkRKHApwvf3cJhIYhheWpjFx4ivj22VAgBTLF4LpE8KwvJ2hIbwTVVndoXtlUp0UES0kIeTRVAs6zkiwKLvxOZ7iO13A3nXTlMMuL7auHupzLahMLvj8KiM4omqm2XGdlcq+iXDLrXftb257ZCL2LyScVGAWFmkXi2pO/ZdMAxwCBOANElfV2FNhojEjtU9YYSl+LrN9EtyQcmDjTM3kaNnclvDAoUScL52+rUg9YdaI5iNcYoSrDIePmCmW8xE7ABJ+5moHDO1m8Sunk5I9DANQPegqnkwlrdOqTmhL9Os+nZBB/eiRT+rZYa99oww3tFsFl9z0fWytYm3U8/5W59MXBBwhaWBpJoBhW6GHzjkUWtMkjl1/Dz3u94Q5eoAxYGuP91ujFGUf+yj66Qj1tZKKFlB+05rC26G6VriH1wYlM0OD4S0Z9UZh4sSVyPHg9QlF9zLVfXW+V5cZDvbRgYWaJmfZOBfvgBWkqpG4WcFisYHdf/8nianwHKM7zk1Y+o3ufW30x+YhGloUMCdJCbjCqCglD4YUNzT4TG534EDFBOpcbQZ9t+TV24uOyQlL9XJY2byP6ayXpW1BA8YbF6nVXgvSh59GGDi++fhIuAmEIK22oLNruRyOwYZgz7g1QP6U42epJitb1WX5Cfg8RlX18XoMHB7eeMf9qWu0H6E7vH4fOUn0PgC2jnPlSe1Czv5B1C8wm+uZ9y+6C80J4rYxJc2Ss1EvOWVG2+FzT3Mk06Vz20tG4KLwDV1L8HhtUvgXq1d4k7h5m0lY897obZL/uYWmlUBn/RfX/NrdOhHIGIKz75YKZv/pRosMFzebHJNURDF4TIH3PYiw5CtzXo10aHh4vhCRlfc72ilEOSyE9PlFusw4VKLv7Fo6KAyuYZECpsrdUD56ZT4Pzwv6UXsdCmyUh2SdqEgkETbluHiCbGTg18fHcUpU2H6kZPNFMuXiB2wdOrLu9sJuQNlFzegsUDlvDuyt8guwKgeO3m0tTWfUSnYsmu6m+m6jKuv4t0jLH6KsMmKk/oQL0P9CDNp772yIViLoT8VBfbLfL0vEDJRDIehNdyWA+LULnjiX8jgOdVmVa8ltCvqPlGdCMkbDYVLDzW6Ru8P3bfnoB6mZrAv0lD7xAyxiSlfehV2mfAz2GiVLdRkcyhes7AkO7TRJTFHs1RQzfAjOii9kZBcQqjJjmlpMYZaqOPpEzrSxRSwCbfqrXtQMflFLAFfRATBNO02TqDvy5Ka7QKT4OhXJjp6R4Ipa2TeGnX3IA4NA+KvE7OQ73hEDWnjBNh22URGb2WDYgROO9K73xDYUH2zVSrk9bwR/ddJ0McVqg6rJembubxOnIfJW+eMbjeHlLt3NEu0cecIzhbhhO4Ga4pJIgFoIu8sPmUK1hdcddaqmM1bjdR8pJZ3mLzY3V+/jQfkVE2nugc76KQtNc7c6t4zOvlZmA906/HHF/vmzDIbrfqJRYAVhV4+IbgB0m6viTTZbOYQx4V0XSnoYg7Ob6y3v//JsW/zZ1tg4FVLor58rketf9T9P2YxOUbl+ARbNcjEAgg5NeVmptrDfPNmBQoZ0xVRbL8ZJloukBSj60zvTEkoUGOQ0B6UaOwfnH+5ZlMrQONmSz1q9lOnv1tDx1qN+v5p4eu6fR7ZsP/01mkGQVOY16ZDLeTngvGWB0Gl6G0vDWimhMkPVlmsad9ZAAgnjGebnUgQDSJjDeu7Yxk3x6tA8nxLQk+nrJ0oMzy8qNhDcFjE30qrnsApj6TIXE+yLBUc8x8/jV3d/NnXlbOEVsd3PVARUYCrPkQ3lIgQehEDLWXp/anda3J3JNemapUlKHkkwhY0blv4zvIJCqnAvH72XwiJcmax2a1TEU7xZoaZF7MOWowtN9k416TnYdCEc/ArQzPYsIKnAys35RbZ1PAD+YJuVeqfjPQi+ELcUmq2liGlMJSolKdULwV8eM1xKdsnec8bEwSqP0UBAdhPH31uWY1jTJfnmgAca0Y4/SIdw6Cfxg3DXtz4SjeZ7fGCalu2Njttg573qnEiD1LkUOl/vcS2ny1UuVElCAjTVXleZ0Vd8vT7cgoAjkTwjxEhwey++VGDGFOhE1yV91YAyy2DAIGDnm/gNQ8y4ETwY48jqMqi4vpCHebAbcOnVxDiLo1Yr/KHBrCNFusaE6Q08xzVYbWPL4wObiVCDKgT2mgFIGx8GYzXtrrFQUkz9nWThGVfgJgUKEvU0GcfO6oi4clsAfkPhLKbpWDL+JK1Bpj5DLyayOkFKd2jZdPdUO2aGzqDB5K2LWDLUTl46b/LFG5CYYiSvg6D9jJD8AlbL9+p0dCk1BgCchqqERduwzKdpfKRVtiIWSd0XlwLMX4quE3wnQ6Le6DgPEHpmKv6GOPmZd+ZAY9H11MXhEigy2ESYKT0g6eQLA61icvR1Yo0/SyHw5LGJyMDmITNxQqdVGwjA6mDagv6eKeu65IVsK6Mxr0+lJXsoy4U0CQI7mZdJC5tG5FPqZKMSfUjdMrlYl9eQwDbcz1WVIgCST/t8rmdOUDEFhYa61yCfQ66aTzSz0jlju+Qt8bGPBOgwU7AwaBjkeYqCoFYpNgzcAmWOmiu5T/79Aos6N3JXa3u2DITR6bYUZ7T0z/yA+EolUKhI4usKTHtBZVigzklKYi2K2bXhyOVHWmS57nnggJ8MIa9TvGVBkSN6NQwFS0T5+n8FStO0olUYNBTRVFu3LZeYH9jcxiJ2KxbSOk99rsanqx3P77FXDJnqjGbXngFAQAQoHATb0lxtj41VaYud4EgVarNtfC2sYP9/oUnU35wILF22mxoYtFU297xES86Ws5rxX+B5gDgMiIs4zBP/Xcf9r+mqB/Lx3dDAOdxHTHtIMgJI3cqsTvrmGMR2JYvEQXf6tQqpO77/M4vAZeQ5mvu39mZTV7l/Z9hiKWriMMlrK9k0XGzObSuYnnfyvmpNUUeJ0RvboBcTNBPrXu/hzeq/g3MxuB50fcYJMmDeJdLc6kICRWQ2iHizEIDaME4/lx740DEdm9J/jGL69OWHIHg1MD3PvFrqn89UdCKWjjwTmhR2WhK03slhYC2RZzTZZUtkH6EcWpEWNY+V8hpgKiroh7s3FsRweG6Oo3NdQjau2xq+fMVF/e6qc4Fa6Z5fHUrhdv3tSKPPq7gk5b/B8kVGiZhj5MKfD9fe1rwSf+9QDQgn3TSq2kKbWYr8nNE6ofN7WHKUgCTfbald6xURbkOZFB5g5nb4+qbgZz8btwtVfG8ygISR0ZGO2eGf/Yz2mKsgIn1oz8iEF0FbpfM+gareEeOTZ0hMzQib0MCJrUfA2q3nsbodO0ZyMdUOumh2B5rDU1dGGbUMw9UphHN/U98kFUNgoQu/L3EEZaJ3+LVlxzKrkH0PJD4DxJl+M8Ywx2d+nEpQYpuQwyjHLDTsveXNxiyRKlvYtTijgPgsD0g/JMENu7kPP8eWnRev2NFMcXYw9PpG/azGmUMRL47FHiRC5r4C7Z7oyRXhM3p08fKfhsv17O1sqeZ9ASTNZm46X8PD5uL5r7sAnZeEJDmvmZQOJ1uaZNrqwzfwCzJetTtAYOivyVfM1EIA+P8kmtw7YOMYBpAQvZb6XMpipsO87Ypvg+hpDfUeNfCYZGWQRiPAUN/64UnYpQOq9HxgHVDWMTTpi2tsiAkJniBCbzG7OV0AkKkpB0a+2RkIW0BOcoM+Ys/9p26mIOy1UTxA3+msQH61ERdTY8jWkYfTXfzfN6o31jK5GwpaPm1Q8K+4AsisStGqaWiSHkU6TqnfhIZjBWqzTcYd0ADuYLG8Xefm/kFph0XhZs8eVIvCVcEHZmk87OyKNufmEEFvijnAYpvz6SefAi+ltkGxI3u5KbopJBK1Mgv5dDCwXt0xlTS+AFQTK7dmk5kmi2jeLJyQoapbqQ09qAp6f+D5d41b7Z9bM2horMGt5Mgxr1U6ZGgqfN0CBkeeMAShzAtkOuII/ZlC3nYiyZVDDgkTBmf6f/rR7f0yZ4RCxz3hu3FhsuALb1vcyVXiXP3lnr+9RE7A3koRF696zT1uE3SOEFlDsaSBuuw17i6lXA9j+ldEsa1W+RWKISiysbcK/lXp6xGx5uCmCu6KcYMWMe4afyz3vsfX92YIjTZVK1B0HBtzcr5qK2j4jqK/WpcaskI/L0bMRv0/7zF8yOJyJE0uzikoPcn9RS3hoewNBPsTCFEIaUCIfIaaNTq9F/aipzHUJBaTdTvDrx9BBTc356TTfhBf4V6ynUgQVoYR34c4S5A2YSsI1RX+loLXYUDMFCZaSdkB5d8qEa0AbQLNg/FFHheY1tEkxHHUyTC37pS0zXsFDIGe6RFPmfsbfacVXNjlVh3IaJLcNemOWbqp5JBJadykbuRa3IJ7OFE80xJQiHKRVJsokqzJuybjxyewdGbackBd7GGz7+2Z9t1cL5CdXMHvOQjYMtcWxXuOzpJ4lFg/zaRpO07hDrVQbhadlWp5fNQE2luAU6wDEp9kVehz4rx8D/Z3VmDK7QFSRU+4KR90UlJ6q6PP2rpsimYK/oy7GD7sqtQL21BAx4Y5rZWqjnKBBDa37SfMCIOq5diqpM4W0XIWvdjn5iOaxGb7+09922tiNiuVf5YLecgj3zSBpGRqpBLaTz+pIRYUKTD9oV3vgLrXm2FZoIrZ20TcWC0HjXOkWf4tRbdDAcBeZ1asei32jj6KOP0fAwwuE/QpgDtkkDbVstxpRTKm6MjPkKlm2a9OxG8cvRPDj2tQ4msXVBeW2Gd1CXfUF6IYm1A0k0+0Jdfwls9IijpuaaRIVB6jfGtDxOjs/pmpsZ/hUPcZYqnILTKw0bYDhQd6FXkAhG7ak2Ny2GGaYxd1UaXxC23fxW+vg7wR5oHCXapRSCUi3svsj+fFQZRD6wt4JBretpemlEgSMbhGv7fpZKMRdmyIX6H6kbpkKe4Q6z+MUD1wjYtjU6edytNHe3D/sBBtOrkS1HWUVKTf7430fy25cHUab/WZyxLC/BrGd+oNpjK/06Fm7EUHnOONfdLjzVXoFsEF8tNpvFjB/gdmEh0UjWj6TR8r6cFAfi4hQ0nszD4h6i4Veic2jsPf1R/jQcuB9TFPmkwWg6nwKBA5RBomZOXNtSTMTfUrw66468ibc97GEQ7TpiDqYJRL1bnO5da7blaKHsjej6FcBiom5p098efkPfOIxayLCQV8Jy+SUmb71aYfY7JEH4hi/b55wOEq+12wovHhkClJ74bJ0an9HvogK5io9kaqWdB6TXM3ENZ/82IvSQoXPzNDzWNpXJ7e8yMnj2h0LYeRPlReuEuwesvoYatW7Fou7/HYqK94zgaSquGB1cEsvQQdt7u/clOm/aOCTH7i6AoSZET+XOO1HR/O6uA4M7Fo3HG2/FB093WtdHNtdSg+lCgbZUEhD+s9eYtPH+BTjfuY7lAVX12o1cQkwTQX+FfKURVv1rlxT/nbgu8nMudwbxUoIQgt7ZdEwvLJxroONLUhDb+zTxzEoce6PKmCNGXxvs1pxG0arQCXq2gc20kQctvqtE9HleO+uF94Q+syyW/DQjSSJYfgdUF1NUGw/b0NrbuNEl8kkY3FQ4OizW+orK48w/uD3E5KTDhmKIVjZkhsu/WRDUuJmcKaE4Fxvj7LLRP5BeOD1puaUyG1J+BMGoN5Vv1WO7CqyIMAvwHupcCPKuMRexjUrC8gZrXPKKm8W6m7vjHbdisNQk2CqFBrSDYyiR4DSb2Pmz8hp7EiM539FTvRIy2pjtdedS2Rz/nchaOGgFnVy+R2XLFbF68PjAvoTDuGE3LpYExPoxQdzKyIvi627Z45yUbugvWQoAu7vy8H1mX8wdRXoIg3HIlKG/US6gfKjoJkvH0CUDnbCWsXt/06ZA0eHf2nsEnlnfi2bcYbS4P88ZfkiHadzx+3tFVfkWJn7IJNOFOXAMWDmmtmgaPCa3PjhYlAVmJLbCXS2VghCh2rGbmK4B1ZayJ0LzzNh3KUtNMwUF9bBtjXbJNQNg/hJVpOSoPuxcdHIFx7V7IOUZ4dZKj4jKMA=", "updated": "2026-12-15 16:32:51"};
     /*__LIVE_PAYLOAD_END__*/
 
     const STORAGE_POS_KEY = "slowwave_positions_v3";
@@ -2017,7 +1705,7 @@
       ES: { leverage: 1, underlying: "SPY", name: "標普 500 (SPY)", sector: "美股大盤" }
     };
 
-    const ALLOC_COLORS = ["#0071E3", "#1D1D1F", "#0099E5", "#6E6E73", "#1E7E34", "#B25E09"];
+    const ALLOC_COLORS = ["#000000", "#3A3A3C", "#636366", "#8E8E93", "#48484A", "#1C1C1E"];
 
     let positions = [];
     let trades = [];
@@ -2103,7 +1791,6 @@
       window.__swToastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
     }
 
-    // ===== Formatting & Currency Helpers =====
     function escHtml(s) {
       return String(s == null ? "" : s)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -2151,13 +1838,21 @@
       return `${dir} ${qStr} ${unit}`;
     }
 
+    function fmtQtyShort(p) {
+      const unit = p.asset_type === "STOCK" ? "股" : "口";
+      if (privacyMode) return `••• ${unit}`;
+      const absQ = Math.abs(p.quantity);
+      const qStr = Number.isInteger(absQ) ? absQ.toLocaleString("en-US") : absQ.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      return `${qStr} ${unit}`;
+    }
+
     function shortTitleOf(p) {
       if (p.asset_type === "OPTION") {
         const expShort = (p.expiration || "").slice(2, 7).replace("-", "/");
         return `${p.symbol} ${expShort} ${p.strike}${(p.option_right || "CALL")[0]}`;
       }
       if (p.asset_type === "FUTURE") return `${p.symbol} 期貨`;
-      return `${p.symbol} 美股現貨`;
+      return `${p.symbol} 現貨`;
     }
 
     function fullTitleOf(p) {
@@ -2351,17 +2046,7 @@
       return (LIVE_PAYLOAD.move_reasons || {})[(sym || "").toUpperCase()] || null;
     }
 
-    function getHoldingStatusBadge(p, a) {
-      if (p.days_to_earnings != null && p.days_to_earnings <= 7) return { text: `${p.days_to_earnings}日後財報`, cls: "pill-neg" };
-      if (p.asset_type === "OPTION" && p.dte != null && p.dte < 14) return { text: `剩${p.dte}天到期`, cls: "pill-neg" };
-      const s = getSentimentForSymbol(p.symbol);
-      if (s && Math.abs((s.retail || 0) - (s.media || 0)) >= 0.5) return { text: "輿情背離", cls: "pill-warn" };
-      if (a.pnl > 0) return { text: "獲利中", cls: "pill-pos" };
-      if ((p.change_pct || 0) <= -2) return { text: "隨大盤回檔", cls: "pill-neg" };
-      return { text: "安全持有", cls: "pill-blue" };
-    }
-
-    // ===== Zero-Overlap Apple-Palette Crisp SVG Visuals =====
+    // ===== High-Legibility Monochrome + Red/Green SVG Visuals =====
     function drawSemiGaugeSVG(valueNorm, displayText, subText, leftLbl, rightLbl, accentColor) {
       const v = Math.max(0, Math.min(1, valueNorm));
       const cx = 110, cy = 96, r = 70;
@@ -2372,16 +2057,16 @@
       const arcEndY = cy - r * Math.sin(angleRad);
 
       return `
-        <svg viewBox="0 0 220 156" style="width:100%;max-width:224px;height:auto;display:block;margin:0 auto;">
-          <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="#E5E5EA" stroke-width="12" stroke-linecap="round" />
-          <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}" fill="none" stroke="${accentColor}" stroke-width="12" stroke-linecap="round" />
-          <line x1="${cx}" y1="${cy}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="#1D1D1F" stroke-width="2.8" stroke-linecap="round" />
-          <circle cx="${cx}" cy="${cy}" r="5.2" fill="#1D1D1F" />
-          <circle cx="${cx}" cy="${cy}" r="2.1" fill="#FFFFFF" />
-          <text x="${cx - r}" y="${cy + 18}" text-anchor="middle" font-size="10.5" fill="#6E6E73" font-weight="500">${escHtml(leftLbl)}</text>
-          <text x="${cx + r}" y="${cy + 18}" text-anchor="middle" font-size="10.5" fill="#6E6E73" font-weight="500">${escHtml(rightLbl)}</text>
-          <text x="${cx}" y="133" text-anchor="middle" font-size="22" font-weight="600" fill="#1D1D1F" class="tabular">${escHtml(displayText)}</text>
-          <text x="${cx}" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="${accentColor}">${escHtml(subText)}</text>
+        <svg viewBox="0 0 220 164" style="width:100%;max-width:230px;height:auto;display:block;margin:0 auto;">
+          <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="#E2E2E7" stroke-width="13" stroke-linecap="round" />
+          <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}" fill="none" stroke="${accentColor}" stroke-width="13" stroke-linecap="round" />
+          <line x1="${cx}" y1="${cy}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="#000000" stroke-width="3" stroke-linecap="round" />
+          <circle cx="${cx}" cy="${cy}" r="5.5" fill="#000000" />
+          <circle cx="${cx}" cy="${cy}" r="2.2" fill="#FFFFFF" />
+          <text x="${cx - r}" y="${cy + 20}" text-anchor="middle" font-size="11.5" fill="#6E6E73" font-weight="600">${escHtml(leftLbl)}</text>
+          <text x="${cx + r}" y="${cy + 20}" text-anchor="middle" font-size="11.5" fill="#6E6E73" font-weight="600">${escHtml(rightLbl)}</text>
+          <text x="${cx}" y="138" text-anchor="middle" font-size="26" font-weight="700" fill="#000000" class="tabular">${escHtml(displayText)}</text>
+          <text x="${cx}" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="${accentColor}">${escHtml(subText)}</text>
         </svg>
       `;
     }
@@ -2415,7 +2100,7 @@
       const yPad = Math.max((yMax - yMin) * 0.14, 100);
       yMin -= yPad * 0.6; yMax += yPad;
 
-      const W = 580, H = 256, padL = 74, padR = 22, padT = 36, padB = 38;
+      const W = 580, H = 264, padL = 78, padR = 22, padT = 38, padB = 40;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const xOf = s => padL + ((s - sMin) / (sMax - sMin)) * plotW;
       const yOf = y => padT + ((yMax - y) / (yMax - yMin)) * plotH;
@@ -2436,33 +2121,33 @@
       const placedY = [];
       const yLabelsSvg = rawYTicks.map(tk => {
         const yy = yOf(tk.v);
-        if (placedY.some(py => Math.abs(py - yy) < 22)) return "";
+        if (placedY.some(py => Math.abs(py - yy) < 24)) return "";
         placedY.push(yy);
-        return `<text x="${padL - 9}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#6E6E73" class="tabular">${escHtml(tk.label)}</text>`;
+        return `<text x="${padL - 10}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="#6E6E73" font-weight="600" class="tabular">${escHtml(tk.label)}</text>`;
       }).join("");
 
       const xTicks = [0, 0.25, 0.5, 0.75, 1].map(f => {
         const s = sMin + (sMax - sMin) * f;
-        return `<text x="${xOf(s).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#6E6E73" class="tabular">$${s.toFixed(0)}</text>`;
+        return `<text x="${xOf(s).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="#6E6E73" font-weight="600" class="tabular">$${s.toFixed(0)}</text>`;
       }).join("");
 
       const xSpot = xOf(simSpot), xBe = xOf(be);
-      const spotAnchor = xSpot < padL + 58 ? "start" : (xSpot > W - padR - 58 ? "end" : "middle");
-      const beAnchor = xBe < padL + 58 ? "start" : (xBe > W - padR - 58 ? "end" : "middle");
-      const beLabelY = Math.abs(xBe - xSpot) < 92 ? H - 27 : 20;
+      const spotAnchor = xSpot < padL + 62 ? "start" : (xSpot > W - padR - 62 ? "end" : "middle");
+      const beAnchor = xBe < padL + 62 ? "start" : (xBe > W - padR - 62 ? "end" : "middle");
+      const beLabelY = Math.abs(xBe - xSpot) < 98 ? H - 28 : 22;
 
       return `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
-          <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="#D2D2D7" stroke-width="1.2" />
-          <path d="${posArea}" fill="rgba(30, 126, 52, 0.11)" />
+          <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="#C8C8CE" stroke-width="1.2" />
+          <path d="${posArea}" fill="rgba(24, 121, 58, 0.11)" />
           <path d="${negArea}" fill="rgba(215, 0, 21, 0.08)" />
-          <path d="${t0Path}" fill="none" stroke="#0071E3" stroke-width="2" stroke-dasharray="5 4" />
-          <path d="${expPath}" fill="none" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="${xSpot.toFixed(1)}" y1="${padT}" x2="${xSpot.toFixed(1)}" y2="${H - padB}" stroke="#6E6E73" stroke-width="1.2" stroke-dasharray="3 3" />
-          <text x="${xSpot.toFixed(1)}" y="20" text-anchor="${spotAnchor}" font-size="11.5" font-weight="600" fill="#1D1D1F" class="tabular">現價 $${simSpot.toFixed(1)}</text>
+          <path d="${t0Path}" fill="none" stroke="#6E6E73" stroke-width="2" stroke-dasharray="5 4" />
+          <path d="${expPath}" fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="${xSpot.toFixed(1)}" y1="${padT}" x2="${xSpot.toFixed(1)}" y2="${H - padB}" stroke="#6E6E73" stroke-width="1.3" stroke-dasharray="3 3" />
+          <text x="${xSpot.toFixed(1)}" y="22" text-anchor="${spotAnchor}" font-size="13" font-weight="700" fill="#000000" class="tabular">現價 $${simSpot.toFixed(1)}</text>
           ${be >= sMin && be <= sMax ? `
-            <line x1="${xBe.toFixed(1)}" y1="${padT}" x2="${xBe.toFixed(1)}" y2="${H - padB}" stroke="#1E7E34" stroke-width="1.2" stroke-dasharray="4 3" />
-            <text x="${xBe.toFixed(1)}" y="${beLabelY}" text-anchor="${beAnchor}" font-size="11.5" font-weight="600" fill="#1E7E34" class="tabular">回本 $${be.toFixed(1)}</text>
+            <line x1="${xBe.toFixed(1)}" y1="${padT}" x2="${xBe.toFixed(1)}" y2="${H - padB}" stroke="#18793A" stroke-width="1.3" stroke-dasharray="4 3" />
+            <text x="${xBe.toFixed(1)}" y="${beLabelY}" text-anchor="${beAnchor}" font-size="13" font-weight="700" fill="#18793A" class="tabular">回本 $${be.toFixed(1)}</text>
           ` : ""}
           ${yLabelsSvg}
           ${xTicks}
@@ -2472,21 +2157,21 @@
 
     function drawIvHistorySVG(ivHist, currentIvPct) {
       const pts = (ivHist && ivHist.length) ? ivHist : (currentIvPct ? [{ d: (LIVE_PAYLOAD.snapshot.date || "").slice(5).replace("-", "/"), v: currentIvPct }] : []);
-      if (!pts.length) return `<div style="padding:18px;text-align:center;font-size:12.5px;color:var(--ink-muted);">暫無歷史隱含波動率紀錄</div>`;
+      if (!pts.length) return `<div style="padding:18px;text-align:center;font-size:14px;color:var(--ink-muted);">暫無 IV 紀錄</div>`;
       if (pts.length === 1) {
         return `
-          <div style="text-align:center;padding:8px 6px 4px;">
-            <div style="font-size:13.5px;font-weight:600;color:var(--ink-pure);margin-bottom:7px;" class="tabular">基準日 ${escHtml(pts[0].d)} ｜ 隱含波動率 ${pts[0].v.toFixed(1)}%</div>
-            <svg viewBox="0 0 360 26" style="width:100%;max-width:360px;height:26px;display:block;margin:0 auto 6px;">
-              <line x1="16" y1="13" x2="344" y2="13" stroke="#D2D2D7" stroke-width="1.8" stroke-dasharray="4 4" />
-              <circle cx="180" cy="13" r="9.5" fill="rgba(0,113,227,0.14)" />
-              <circle cx="180" cy="13" r="4.5" fill="#0071E3" />
+          <div style="text-align:center;padding:12px 6px 6px;">
+            <div style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--ink-pure);letter-spacing:-0.02em;" class="tabular">${pts[0].v.toFixed(1)}%</div>
+            <div style="font-size:13.5px;color:var(--ink-muted);margin:6px 0 10px;" class="tabular">基準日 ${escHtml(pts[0].d)}</div>
+            <svg viewBox="0 0 360 24" style="width:100%;max-width:360px;height:24px;display:block;margin:0 auto;">
+              <line x1="16" y1="12" x2="344" y2="12" stroke="#D2D2D7" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="180" cy="12" r="9" fill="rgba(0,0,0,0.08)" />
+              <circle cx="180" cy="12" r="4.5" fill="#000000" />
             </svg>
-            <div style="font-size:11.5px;color:var(--ink-muted);line-height:1.5;">每日排程自動累積 IV 曲線，滿 20 天將自動解鎖 IV Rank 歷史百分位</div>
           </div>
         `;
       }
-      const W = 540, H = 142, padL = 46, padR = 18, padT = 16, padB = 26;
+      const W = 540, H = 148, padL = 48, padR = 18, padT = 16, padB = 28;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const vals = pts.map(p => p.v);
       const vMin = Math.max(0, Math.min(...vals) - 8), vMax = Math.max(...vals) + 8;
@@ -2494,17 +2179,17 @@
       const yOf = v => padT + ((vMax - v) / Math.max(vMax - vMin, 1)) * plotH;
       const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(p.v).toFixed(1)}`).join(" ");
       const areaPath = `${linePath} L${xOf(pts.length - 1).toFixed(1)},${H - padB} L${padL},${H - padB} Z`;
-      const dots = pts.map((p, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(p.v).toFixed(1)}" r="3.4" fill="#0071E3" />`).join("");
+      const dots = pts.map((p, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(p.v).toFixed(1)}" r="3.6" fill="#000000" />`).join("");
       const xLbls = [0, Math.floor((pts.length - 1) / 2), pts.length - 1]
         .filter((v, idx, a) => a.indexOf(v) === idx)
-        .map(i => `<text x="${xOf(i).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#6E6E73" class="tabular">${pts[i].d}</text>`).join("");
+        .map(i => `<text x="${xOf(i).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="12" fill="#6E6E73" font-weight="600" class="tabular">${pts[i].d}</text>`).join("");
       return `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
-          <path d="${areaPath}" fill="rgba(0,113,227,0.10)" />
-          <path d="${linePath}" fill="none" stroke="#0071E3" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${areaPath}" fill="rgba(0,0,0,0.06)" />
+          <path d="${linePath}" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
           ${dots}
-          <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" font-size="10.5" fill="#6E6E73" class="tabular">${vMax.toFixed(0)}%</text>
-          <text x="${padL - 8}" y="${H - padB + 3}" text-anchor="end" font-size="10.5" fill="#6E6E73" class="tabular">${vMin.toFixed(0)}%</text>
+          <text x="${padL - 8}" y="${padT + 5}" text-anchor="end" font-size="12" fill="#6E6E73" font-weight="600" class="tabular">${vMax.toFixed(0)}%</text>
+          <text x="${padL - 8}" y="${H - padB + 4}" text-anchor="end" font-size="12" fill="#6E6E73" font-weight="600" class="tabular">${vMin.toFixed(0)}%</text>
           ${xLbls}
         </svg>
       `;
@@ -2514,16 +2199,16 @@
     function renderHeroBanner(sum) {
       const snap = LIVE_PAYLOAD.snapshot || {};
       document.getElementById("hero-fx-tag").textContent = currency === "TWD"
-        ? `台幣計價｜匯率 ${getFxRate().toFixed(2)}`
-        : `美元計價｜參考匯率 ${getFxRate().toFixed(2)}`;
+        ? `台幣 · 匯率 ${getFxRate().toFixed(2)}`
+        : `USD · 匯率 ${getFxRate().toFixed(2)}`;
       document.getElementById("hero-total-value").textContent = fmtMoney(sum.totalMv, false);
 
       const pnlEl = document.getElementById("hero-total-pnl");
-      pnlEl.textContent = `${fmtMoney(sum.totalPnl, true)}（${fmtPct(sum.totalPnlPct, 2)}）`;
+      pnlEl.textContent = `${fmtMoney(sum.totalPnl, true)} (${fmtPct(sum.totalPnlPct, 2)})`;
       pnlEl.className = `hero-stat-num ${sum.totalPnl >= 0 ? "up" : "down"}`;
 
       const dailyEl = document.getElementById("hero-daily-pnl");
-      dailyEl.textContent = `${fmtMoney(sum.totalDaily, true)}（${fmtPct(sum.dailyPct, 2)}）`;
+      dailyEl.textContent = `${fmtMoney(sum.totalDaily, true)} (${fmtPct(sum.dailyPct, 2)})`;
       dailyEl.className = `hero-stat-num ${sum.totalDaily >= 0 ? "up" : "down"}`;
 
       const realPill = document.getElementById("hero-realized-pill");
@@ -2536,29 +2221,28 @@
         realPill.classList.add("hidden");
       }
 
-      const levTag = sum.effLev > 3.5 ? "高槓桿警戒" : (sum.effLev > 2.2 ? "積極槓桿" : (sum.effLev > 1.2 ? "溫和槓桿" : "穩健倍數"));
       document.getElementById("hero-leverage").textContent = `${sum.effLev.toFixed(2)}x`;
-      document.getElementById("hero-exposure-sub").textContent = `${levTag}｜曝險 ${fmtMoneyCompact(sum.grossExposure, false)}`;
+      document.getElementById("hero-exposure-sub").textContent = `曝險 ${fmtMoneyCompact(sum.grossExposure, false)}`;
 
       const vix = Number(snap.vix || 0);
       document.getElementById("hero-vix").textContent = vix ? vix.toFixed(2) : "--";
-      document.getElementById("hero-vix-sub").textContent = vix >= 25 ? "高度警戒｜波動偏大" : (vix >= 20 ? "防禦警戒｜SPY " + fmtPct(snap.spyChg || 0, 2) : "平穩區間｜SPY " + fmtPct(snap.spyChg || 0, 2));
+      document.getElementById("hero-vix-sub").textContent = `SPY ${fmtPct(snap.spyChg || 0, 2)}`;
 
       document.getElementById("hero-theta").textContent = sum.totalTheta ? `${fmtMoney(sum.totalTheta, true)} / 日` : (currency === "TWD" ? "NT$0 / 日" : "$0 / 日");
 
       if (sum.urgentCount > 0) {
-        document.getElementById("hero-health-title").textContent = `${sum.urgentCount} 項急迫事件`;
-        document.getElementById("hero-health-sub").textContent = "含 7 日內財報或 14 日內到期";
+        document.getElementById("hero-health-title").textContent = `${sum.urgentCount} 項急迫`;
+        document.getElementById("hero-health-sub").textContent = "近期到期或財報";
       } else if (sum.divergenceCount > 0) {
-        document.getElementById("hero-health-title").textContent = `${sum.divergenceCount} 檔輿情背離`;
-        document.getElementById("hero-health-sub").textContent = "無近期到期｜留意波動放大";
+        document.getElementById("hero-health-title").textContent = `${sum.divergenceCount} 檔背離`;
+        document.getElementById("hero-health-sub").textContent = "無近期到期";
       } else {
-        document.getElementById("hero-health-title").textContent = "節奏平穩正常";
-        document.getElementById("hero-health-sub").textContent = "無近期急迫到期或異常";
+        document.getElementById("hero-health-title").textContent = "節奏正常";
+        document.getElementById("hero-health-sub").textContent = "無近期異常";
       }
     }
 
-    // ===== Render Holdings Spine =====
+    // ===== Render Holdings Spine (Big, Crisp, Minimal) =====
     function renderHoldingsSpine(sum) {
       const counts = {
         ALL: positions.length,
@@ -2567,10 +2251,10 @@
         FUTURE: positions.filter(p => p.asset_type === "FUTURE").length,
       };
       const chips = [
-        { k: "ALL", l: `全部 (${counts.ALL})` },
-        ...(counts.STOCK ? [{ k: "STOCK", l: `美股 (${counts.STOCK})` }] : []),
-        ...(counts.OPTION ? [{ k: "OPTION", l: `選擇權 (${counts.OPTION})` }] : []),
-        ...(counts.FUTURE ? [{ k: "FUTURE", l: `期貨 (${counts.FUTURE})` }] : []),
+        { k: "ALL", l: `全部 ${counts.ALL}` },
+        ...(counts.STOCK ? [{ k: "STOCK", l: `美股 ${counts.STOCK}` }] : []),
+        ...(counts.OPTION ? [{ k: "OPTION", l: `選擇權 ${counts.OPTION}` }] : []),
+        ...(counts.FUTURE ? [{ k: "FUTURE", l: `期貨 ${counts.FUTURE}` }] : []),
       ];
 
       const fBox = document.getElementById("holding-filters");
@@ -2589,34 +2273,31 @@
 
       const listEl = document.getElementById("holding-list");
       if (!filteredRows.length) {
-        listEl.innerHTML = `<div class="card" style="padding:28px;text-align:center;color:var(--ink-muted);font-size:13.5px;">此分類目前沒有持倉部位</div>`;
+        listEl.innerHTML = `<div class="card" style="padding:28px;text-align:center;color:var(--ink-muted);font-size:15px;">目前無此分類持倉</div>`;
         return;
       }
 
       listEl.innerHTML = filteredRows.map(({ pos: p, a }) => {
-        const badge = getHoldingStatusBadge(p, a);
         const isSel = p.id === selectedPosId;
         const chg = Number(p.change_pct || 0);
-        const extraFoot = p.asset_type === "OPTION"
-          ? `剩 ${p.dte} 天 · IV ${p.iv ? (p.iv * 100).toFixed(0) + "%" : "--"}`
-          : `均價 ${fmtQuote(p.avg_cost)} · 底層 ${a.underlying}`;
+        const chgCls = chg > 0 ? "text-pos" : (chg < 0 ? "text-neg" : "text-muted");
+        const footInfo = p.asset_type === "OPTION"
+          ? `${fmtQtyShort(p)} · 剩 ${p.dte} 天 · IV ${p.iv ? (p.iv * 100).toFixed(0) + "%" : "--"}`
+          : `${fmtQtyShort(p)} · 均價 ${fmtQuote(p.avg_cost)}`;
 
         return `
           <div class="holding-card ${isSel ? "is-selected" : ""}" data-pos-id="${p.id}" role="button" tabindex="0">
             <div class="hc-top">
-              <div>
-                <div class="hc-name">
-                  <span>${escHtml(shortTitleOf(p))}</span>
-                  <span class="hc-lev-chip tabular">${a.effectiveLeverage.toFixed(1)}x 槓桿</span>
-                </div>
-                <div class="hc-type tabular">${escHtml(fmtQtyLabel(p))} · 曝險 ${fmtMoneyCompact(Math.abs(a.lookthroughExposure), false)}</div>
+              <div class="hc-name">
+                <span>${escHtml(shortTitleOf(p))}</span>
+                <span class="hc-lev-chip tabular">${a.effectiveLeverage.toFixed(1)}x</span>
               </div>
-              <span class="pill ${badge.cls}">${escHtml(badge.text)}</span>
+              <span style="font-size:13.5px;font-weight:600;color:var(--ink-muted);" class="tabular">曝險 ${fmtMoneyCompact(Math.abs(a.lookthroughExposure), false)}</span>
             </div>
             <div class="hc-mid tabular">
               <div class="hc-price-wrap">
                 <span class="hc-price">${fmtQuote(p.last_price)}</span>
-                <span class="pill ${chg > 0 ? "pill-pos" : (chg < 0 ? "pill-neg" : "pill-neu")}">${fmtPct(chg, 2)}</span>
+                <span class="hc-chg ${chgCls}">${fmtPct(chg, 2)}</span>
               </div>
               <div class="hc-pnl-wrap">
                 <div class="hc-pnl ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.pnl, true)}</div>
@@ -2624,10 +2305,10 @@
               </div>
             </div>
             <div class="hc-foot tabular">
-              <span>${escHtml(extraFoot)}</span>
+              <span>${escHtml(footInfo)}</span>
               <div class="hc-actions">
-                <button class="mini-act-btn buy" data-trade-id="${p.id}" data-trade-mode="BUY" type="button">買入</button>
-                <button class="mini-act-btn sell" data-trade-id="${p.id}" data-trade-mode="SELL" type="button">賣出</button>
+                <button class="mini-act-btn" data-trade-id="${p.id}" data-trade-mode="BUY" type="button">買入</button>
+                <button class="mini-act-btn" data-trade-id="${p.id}" data-trade-mode="SELL" type="button">賣出</button>
                 <button class="mini-act-btn" data-trade-id="${p.id}" data-trade-mode="EDIT" type="button">調整</button>
               </div>
             </div>
@@ -2654,12 +2335,12 @@
       });
     }
 
-    // ===== Render Right Contextual Holding Studio =====
+    // ===== Render Right Studio (Large Metrics, Zero Visual Clutter) =====
     function renderHoldingStudio(sum) {
       const studio = document.getElementById("holding-studio");
       const row = sum.rows.find(x => x.pos.id === selectedPosId) || sum.rows[0];
       if (!row) {
-        studio.innerHTML = `<div style="padding:36px;text-align:center;color:var(--ink-muted);">請先新增持倉部位，即可在此查看專屬分析。</div>`;
+        studio.innerHTML = `<div style="padding:36px;text-align:center;color:var(--ink-muted);font-size:15px;">請先新增持倉部位</div>`;
         return;
       }
 
@@ -2680,17 +2361,14 @@
       }
 
       let diagText = "";
-      let diagWarn = hasDiv;
       if (isOpt && a.optMetrics) {
-        const distTxt = a.optMetrics.beDistPct >= 0 ? `還要漲 +${a.optMetrics.beDistPct.toFixed(1)}%` : `已超越回本價 ${Math.abs(a.optMetrics.beDistPct).toFixed(1)}%`;
-        diagText = `這筆選擇權穿透底層（${a.underlyingName}）的真實槓桿約 ${a.effectiveLeverage.toFixed(1)} 倍；目前距回本價 ${fmtQuote(a.optMetrics.breakeven)} ${distTxt}，還剩 ${p.dte} 天到期。`
-          + (hasDiv ? " 社群與新聞意見相反，這幾天波動容易放大。" : " 時間緩衝充足，按節奏觀察即可。");
-        diagWarn = hasDiv || (p.dte != null && p.dte < 14);
+        const distTxt = a.optMetrics.beDistPct >= 0 ? `需漲 +${a.optMetrics.beDistPct.toFixed(1)}%` : `已過回本 ${Math.abs(a.optMetrics.beDistPct).toFixed(1)}%`;
+        diagText = `穿透 ${a.underlying} 真實槓桿 ${a.effectiveLeverage.toFixed(1)} 倍，距回本價 ${fmtQuote(a.optMetrics.breakeven)} ${distTxt}，剩 ${p.dte} 天。`;
       } else {
         const toCost = ((p.avg_cost - p.last_price) / Math.max(p.last_price, 0.01)) * 100;
         diagText = toCost > 0
-          ? `內建 ${Math.abs(a.etfLev).toFixed(1)}x 槓桿（對應底層 ${a.underlyingName}），現價距成本均價 ${fmtQuote(p.avg_cost)} 約需反彈 +${toCost.toFixed(1)}% 回本。`
-          : `內建 ${Math.abs(a.etfLev).toFixed(1)}x 槓桿（對應底層 ${a.underlyingName}），目前高於均價 +${Math.abs(toCost).toFixed(1)}%，處於獲利緩衝區。`;
+          ? `內建 ${Math.abs(a.etfLev).toFixed(1)}x 槓桿（底層 ${a.underlying}），距成本均價 ${fmtQuote(p.avg_cost)} 約需反彈 +${toCost.toFixed(1)}%。`
+          : `內建 ${Math.abs(a.etfLev).toFixed(1)}x 槓桿（底層 ${a.underlying}），現價高於均價 +${Math.abs(toCost).toFixed(1)}%。`;
       }
 
       let coreBlockHtml = "";
@@ -2706,33 +2384,33 @@
           <div class="studio-split-2">
             <div class="inset-panel">
               <div class="panel-kicker">
-                <span>模型勝率與白話指標</span>
-                <span id="opt-dte-pill" class="pill pill-blue tabular">剩餘 ${optSimState.dte} 天</span>
+                <span>模型勝率與指標</span>
+                <span id="opt-dte-pill" class="pill pill-neu tabular">剩 ${optSimState.dte} 天</span>
               </div>
               <div id="opt-winrate-gauge"></div>
               <div id="opt-plain-greeks" class="plain-greeks"></div>
             </div>
             <div class="inset-panel">
               <div class="panel-kicker">
-                <span>到期與 T+0 理論收益曲線</span>
-                <div style="display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-muted);">
-                  <span><strong style="color:#1D1D1F;">—</strong> 到期損益</span>
-                  <span><strong style="color:#0071E3;">--</strong> T+0 理論</span>
+                <span>到期與 T+0 收益曲線</span>
+                <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-muted);">
+                  <span><strong style="color:#000000;">—</strong> 到期</span>
+                  <span><strong style="color:#6E6E73;">--</strong> T+0</span>
                   <button id="btn-opt-reset" class="reset-link" type="button">重置</button>
                 </div>
               </div>
               <div id="opt-payoff-wrap"></div>
               <div class="slider-grid tabular">
                 <label class="slider-field">
-                  <div class="slider-label-row"><span>模擬正股價</span><strong id="sim-spot-lbl">$${optSimState.spot.toFixed(2)}</strong></div>
+                  <div class="slider-label-row"><span>正股價</span><strong id="sim-spot-lbl" style="font-size:15px;color:var(--ink-pure);">$${optSimState.spot.toFixed(2)}</strong></div>
                   <input id="sim-spot" type="range" min="${minSpot}" max="${maxSpot}" step="${stepSpot}" value="${optSimState.spot}" />
                 </label>
                 <label class="slider-field">
-                  <div class="slider-label-row"><span>模擬波動 IV</span><strong id="sim-iv-lbl">${optSimState.ivPct}%</strong></div>
+                  <div class="slider-label-row"><span>波動 IV</span><strong id="sim-iv-lbl" style="font-size:15px;color:var(--ink-pure);">${optSimState.ivPct}%</strong></div>
                   <input id="sim-iv" type="range" min="10" max="${maxIv}" step="1" value="${optSimState.ivPct}" />
                 </label>
                 <label class="slider-field">
-                  <div class="slider-label-row"><span>剩餘天數</span><strong id="sim-dte-lbl">${optSimState.dte} 天</strong></div>
+                  <div class="slider-label-row"><span>剩餘天數</span><strong id="sim-dte-lbl" style="font-size:15px;color:var(--ink-pure);">${optSimState.dte} 天</strong></div>
                   <input id="sim-dte" type="range" min="1" max="${maxDte}" step="1" value="${optSimState.dte}" />
                 </label>
               </div>
@@ -2752,36 +2430,36 @@
           <div class="studio-split-2">
             <div class="inset-panel">
               <div class="panel-kicker">
-                <span>現價與成本距離尺</span>
+                <span>現價與成本距離</span>
                 <span class="pill ${a.pnl >= 0 ? "pill-pos" : "pill-neg"} tabular">${fmtPct(a.pnlPct, 1)}</span>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-2);" class="tabular">
-                  <span>現價 <strong>${fmtQuote(p.last_price)}</strong></span>
-                  <span>均價 <strong>${fmtQuote(p.avg_cost)}</strong></span>
+                <div style="display:flex;justify-content:space-between;font-size:14.5px;color:var(--ink-2);" class="tabular">
+                  <span>現價 <strong style="color:var(--ink-pure);">${fmtQuote(p.last_price)}</strong></span>
+                  <span>均價 <strong style="color:var(--ink-pure);">${fmtQuote(p.avg_cost)}</strong></span>
                 </div>
                 <div class="cost-bar-bg">
                   <div class="cost-bar-fill" style="left:${fillLeft.toFixed(1)}%;width:${fillWidth.toFixed(1)}%;background:${fillColor};"></div>
                   <div class="cost-marker" style="left:${costPct.toFixed(1)}%;" title="成本均價"></div>
                 </div>
-                <div class="plain-greeks" style="margin-top:12px;">
+                <div class="plain-greeks" style="margin-top:14px;">
                   <div class="pg-item">
                     <div class="pg-title">帳面市值</div>
                     <div class="pg-val tabular">${fmtMoney(a.mv, false)}</div>
-                    <div class="pg-desc">總投入成本 ${fmtMoney(a.costBasis, false)}</div>
+                    <div class="pg-desc">成本 ${fmtMoney(a.costBasis, false)}</div>
                   </div>
                   <div class="pg-item">
-                    <div class="pg-title">今日損益變動</div>
+                    <div class="pg-title">今日損益</div>
                     <div class="pg-val tabular ${a.daily >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.daily, true)}</div>
-                    <div class="pg-desc">單日漲跌 ${fmtPct(chg, 2)}</div>
+                    <div class="pg-desc">${fmtPct(chg, 2)}</div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="inset-panel">
               <div class="panel-kicker">
-                <span>參考隱含波動率 (IV) 追蹤</span>
-                <span class="pill pill-blue tabular">${p.iv ? "目前 " + (p.iv * 100).toFixed(1) + "%" : "暫無 IV"}</span>
+                <span>隱含波動率 (IV)</span>
+                <span class="pill pill-neu tabular">${p.iv ? (p.iv * 100).toFixed(1) + "%" : "--"}</span>
               </div>
               <div>${drawIvHistorySVG(p.iv_history, p.iv ? p.iv * 100 : null)}</div>
             </div>
@@ -2791,37 +2469,31 @@
 
       let sentHtml = "";
       if (sent) {
-        const retColor = sent.retail >= 0.15 ? "#1E7E34" : (sent.retail <= -0.15 ? "#D70015" : "#6E6E73");
-        const medColor = sent.media >= 0.15 ? "#1E7E34" : (sent.media <= -0.15 ? "#D70015" : "#6E6E73");
+        const retColor = sent.retail >= 0.15 ? "#18793A" : (sent.retail <= -0.15 ? "#D70015" : "#6E6E73");
+        const medColor = sent.media >= 0.15 ? "#18793A" : (sent.media <= -0.15 ? "#D70015" : "#6E6E73");
         sentHtml = `
           <div>
-            <div class="section-head" style="margin-bottom:10px;">
-              <div>
-                <h3 class="section-title">${escHtml(p.symbol)} 專屬輿情多空雷達</h3>
-                <p class="section-sub">今日掃描 ${sent.mentions || 0} 則社群與新聞，一眼看散戶與媒體誰偏多誰偏空</p>
-              </div>
-              ${hasDiv ? `<span class="pill pill-warn">散戶與媒體背離</span>` : `<span class="pill pill-neu">情緒一致</span>`}
+            <div class="section-head" style="margin-bottom:12px;">
+              <h3 class="section-title">${escHtml(p.symbol)} 散戶 vs 媒體多空</h3>
+              ${hasDiv ? `<span class="pill pill-ink">散戶與媒體背離</span>` : `<span class="pill pill-neu">情緒一致</span>`}
             </div>
-            ${sent.divergence ? `<div class="reason-box" style="margin-bottom:12px;background:${hasDiv ? "var(--warn-bg)" : "var(--canvas)"};"><p class="reason-text" style="font-size:13px;color:${hasDiv ? "#6E3B06" : "var(--ink-2)"};">${escHtml(sent.divergence)}</p></div>` : ""}
-            <div class="sentiment-gauges-2" style="margin-bottom:12px;">
+            <div class="sentiment-gauges-2" style="margin-bottom:14px;">
               <div class="gauge-box">
-                <div class="gauge-title">社群散戶情緒</div>
-                <div class="gauge-sub">Reddit / Stocktwits</div>
-                ${drawSemiGaugeSVG((sent.retail + 1) / 2, (sent.retail >= 0 ? "+" : "") + sent.retail.toFixed(2), sent.retail >= 0.2 ? "偏多積極" : (sent.retail <= -0.2 ? "偏空保守" : "觀望拉鋸"), "極空", "極多", retColor)}
+                <div class="gauge-title">社群散戶</div>
+                ${drawSemiGaugeSVG((sent.retail + 1) / 2, (sent.retail >= 0 ? "+" : "") + sent.retail.toFixed(2), sent.retail >= 0.2 ? "偏多" : (sent.retail <= -0.2 ? "偏空" : "觀望"), "極空", "極多", retColor)}
               </div>
               <div class="gauge-box">
-                <div class="gauge-title">財經媒體情緒</div>
-                <div class="gauge-sub">Yahoo / MarketWatch</div>
-                ${drawSemiGaugeSVG((sent.media + 1) / 2, (sent.media >= 0 ? "+" : "") + sent.media.toFixed(2), sent.media >= 0.2 ? "偏向樂觀" : (sent.media <= -0.2 ? "偏向謹慎" : "中性整理"), "極空", "極多", medColor)}
+                <div class="gauge-title">財經媒體</div>
+                ${drawSemiGaugeSVG((sent.media + 1) / 2, (sent.media >= 0 ? "+" : "") + sent.media.toFixed(2), sent.media >= 0.2 ? "偏多" : (sent.media <= -0.2 ? "偏空" : "中性"), "極空", "極多", medColor)}
               </div>
             </div>
             <div class="points-grid-2">
               <div class="point-box">
-                <h4 class="point-box-h text-pos">多方在看什麼</h4>
+                <h4 class="point-box-h text-pos">多方觀點</h4>
                 <ul class="point-list">${(sent.bull || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
               </div>
               <div class="point-box">
-                <h4 class="point-box-h text-neg">空方在擔心什麼</h4>
+                <h4 class="point-box-h text-neg">空方觀點</h4>
                 <ul class="point-list">${(sent.bear || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
               </div>
             </div>
@@ -2832,8 +2504,8 @@
       const ivHistBlock = isOpt ? `
         <div class="inset-panel">
           <div class="panel-kicker">
-            <span>歷史隱含波動率 (IV) 變化</span>
-            <span class="pill pill-blue tabular">目前 IV ${p.iv ? (p.iv * 100).toFixed(1) + "%" : "--"}</span>
+            <span>歷史隱含波動率 (IV)</span>
+            <span class="pill pill-neu tabular">${p.iv ? (p.iv * 100).toFixed(1) + "%" : "--"}</span>
           </div>
           ${drawIvHistorySVG(p.iv_history, p.iv ? p.iv * 100 : null)}
         </div>
@@ -2852,49 +2524,47 @@
             <div class="studio-trade-bar">
               <button class="trade-pill-btn buy" id="st-btn-buy" type="button">買入加碼</button>
               <button class="trade-pill-btn sell" id="st-btn-sell" type="button">賣出減碼</button>
-              <button class="trade-pill-btn link-style" id="st-btn-edit" type="button">校正股數與均價</button>
+              <button class="trade-pill-btn link-style" id="st-btn-edit" type="button">校正股數均價</button>
             </div>
           </div>
           <div class="studio-pnl-box tabular">
             <div class="studio-pnl-val ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.pnl, true)}</div>
-            <div class="studio-pnl-sub">累積 ${fmtPct(a.pnlPct, 1)} ｜ 今日 ${fmtMoney(a.daily, true)}（${fmtPct(chg, 2)}）</div>
+            <div class="studio-pnl-sub">累積 ${fmtPct(a.pnlPct, 1)} ｜ 今日 <span class="${a.daily >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.daily, true)}</span></div>
           </div>
         </div>
 
         <div class="lev-strip tabular">
           <div>
-            <div class="lev-cell-k">穿透底層證券</div>
+            <div class="lev-cell-k">底層證券</div>
             <div class="lev-cell-v">${escHtml(a.underlying)}</div>
-            <div class="lev-cell-s">${escHtml(a.underlyingName)}</div>
+            <div class="lev-cell-s">${escHtml(a.sector)}</div>
           </div>
           <div>
-            <div class="lev-cell-k">ETF 內建槓桿</div>
+            <div class="lev-cell-k">ETF 槓桿</div>
             <div class="lev-cell-v">${a.etfLev.toFixed(1)}x</div>
-            <div class="lev-cell-s">${Math.abs(a.etfLev) > 1 ? "槓桿型 ETF" : "原生倍數"}</div>
+            <div class="lev-cell-s">${isOpt ? "總槓桿 " + a.effectiveLeverage.toFixed(1) + "x" : "內建倍數"}</div>
           </div>
           <div>
-            <div class="lev-cell-k">${isOpt ? "選擇權 Delta 槓桿" : "帳面市值"}</div>
+            <div class="lev-cell-k">${isOpt ? "選擇權槓桿" : "帳面市值"}</div>
             <div class="lev-cell-v">${isOpt ? a.optionLev.toFixed(1) + "x" : fmtMoneyCompact(a.mv, false)}</div>
-            <div class="lev-cell-s">${isOpt ? "總穿透 " + a.effectiveLeverage.toFixed(1) + "x" : "資金佔比 " + ((a.mv / Math.max(sum.totalMv, 1)) * 100).toFixed(1) + "%"}</div>
+            <div class="lev-cell-s">${isOpt ? "Delta 放大" : "資金佔比 " + ((a.mv / Math.max(sum.totalMv, 1)) * 100).toFixed(1) + "%"}</div>
           </div>
           <div>
-            <div class="lev-cell-k">實質穿透曝險</div>
-            <div class="lev-cell-v text-blue">${fmtMoneyCompact(Math.abs(a.lookthroughExposure), false)}</div>
-            <div class="lev-cell-s">佔全組合曝險 ${((Math.abs(a.lookthroughExposure) / Math.max(sum.grossExposure, 1)) * 100).toFixed(1)}%</div>
+            <div class="lev-cell-k">實質曝險</div>
+            <div class="lev-cell-v">${fmtMoneyCompact(Math.abs(a.lookthroughExposure), false)}</div>
+            <div class="lev-cell-s">佔組合 ${((Math.abs(a.lookthroughExposure) / Math.max(sum.grossExposure, 1)) * 100).toFixed(1)}%</div>
           </div>
         </div>
 
-        <div class="diagnosis-strip ${diagWarn ? "is-warn" : ""}">
-          <span class="diagnosis-tag">慢波健檢</span>
-          <span>${escHtml(diagText)}</span>
-        </div>
-
-        <div class="reason-box">
-          <div class="reason-head">
-            <span class="reason-label">今日為何這樣走（AI 一句話歸因）</span>
-            <span class="pill ${chg > 0 ? "pill-pos" : (chg < 0 ? "pill-neg" : "pill-neu")} tabular">${escHtml(p.symbol)} ${fmtPct(chg, 2)}</span>
+        <div class="insight-box">
+          <div class="insight-row">
+            <span class="insight-tag">健檢</span>
+            <span>${escHtml(diagText)}</span>
           </div>
-          <p class="reason-text">${escHtml((mr && mr.text) ? mr.text : "尚無最新個股歸因，將於下次排程自動更新。")}</p>
+          <div class="insight-row">
+            <span class="insight-tag is-light">動因</span>
+            <span>${escHtml((mr && mr.text) ? mr.text : "待下次排程更新個股歸因。")}</span>
+          </div>
         </div>
 
         ${coreBlockHtml}
@@ -2933,39 +2603,39 @@
       document.getElementById("sim-spot-lbl").textContent = `$${S.toFixed(2)}`;
       document.getElementById("sim-iv-lbl").textContent = `${optSimState.ivPct}%`;
       document.getElementById("sim-dte-lbl").textContent = `${dte} 天`;
-      document.getElementById("opt-dte-pill").textContent = `剩餘 ${dte} 天`;
+      document.getElementById("opt-dte-pill").textContent = `剩 ${dte} 天`;
 
       const m = bsMetrics(S, opt.strike, dte, iv, opt.option_right || "CALL", opt.avg_cost, opt.quantity, opt.multiplier || 100);
-      const gaugeColor = m.pop >= 50 ? "#1E7E34" : (m.pop >= 25 ? "#B25E09" : "#0071E3");
+      const gaugeColor = m.pop >= 50 ? "#18793A" : "#1D1D1F";
       const tierTxt = m.pop >= 55 ? "勝率佔優" : (m.pop >= 30 ? "平衡結構" : "低勝率高賠率");
 
-      document.getElementById("opt-winrate-gauge").innerHTML = drawSemiGaugeSVG(m.pop / 100, `${m.pop.toFixed(1)}%`, `${tierTxt}｜價內率 ${m.itmProb.toFixed(1)}%`, "0%", "100%", gaugeColor);
+      document.getElementById("opt-winrate-gauge").innerHTML = drawSemiGaugeSVG(m.pop / 100, `${m.pop.toFixed(1)}%`, `${tierTxt} · 價內 ${m.itmProb.toFixed(1)}%`, "0%", "100%", gaugeColor);
       document.getElementById("opt-plain-greeks").innerHTML = `
         <div class="pg-item">
-          <div class="pg-title">方向敏感度（Delta）</div>
+          <div class="pg-title">Delta 連動</div>
           <div class="pg-val tabular">${fmtMoney(m.totalDeltaShares, true)}</div>
-          <div class="pg-desc">正股每漲 $1 的部位連動</div>
+          <div class="pg-desc">正股漲 $1</div>
         </div>
         <div class="pg-item">
-          <div class="pg-title">每日時間流逝（Theta）</div>
-          <div class="pg-val tabular ${m.totalThetaDay >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(m.totalThetaDay, true)} / 日</div>
-          <div class="pg-desc">股價不動時每天的自然損益</div>
+          <div class="pg-title">每日 Theta</div>
+          <div class="pg-val tabular ${m.totalThetaDay >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(m.totalThetaDay, true)}</div>
+          <div class="pg-desc">每日時間耗損</div>
         </div>
         <div class="pg-item">
-          <div class="pg-title">波動敏感度（Vega）</div>
+          <div class="pg-title">Vega 波動</div>
           <div class="pg-val tabular">${fmtMoney(m.totalVega1Pct, true)}</div>
-          <div class="pg-desc">IV 每升 1 個百分點的變動</div>
+          <div class="pg-desc">IV 每升 1%</div>
         </div>
         <div class="pg-item">
-          <div class="pg-title">到期回本門檻</div>
+          <div class="pg-title">回本價</div>
           <div class="pg-val tabular">${fmtQuote(m.breakeven)}</div>
-          <div class="pg-desc">距模擬現價 ${fmtPct(m.beDistPct, 1)}</div>
+          <div class="pg-desc">距現價 ${fmtPct(m.beDistPct, 1)}</div>
         </div>
       `;
       document.getElementById("opt-payoff-wrap").innerHTML = drawPayoffSVG(opt, S, iv, dte);
     }
 
-    // ===== Complete Portfolio Tracker Band =====
+    // ===== Complete Portfolio Tracker Band (Monochrome + Large Type) =====
     function renderTrackerCard(sum) {
       const box = document.getElementById("tracker-body");
       document.querySelectorAll("#tracker-tabs .seg-tab").forEach(b => {
@@ -2982,28 +2652,28 @@
               const col = ALLOC_COLORS[idx % ALLOC_COLORS.length];
               return `
                 <div class="lt-card tabular">
-                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
                     <div>
-                      <div style="font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--ink-pure);letter-spacing:-0.015em;">${escHtml(u.name)}</div>
-                      <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">板塊：${escHtml(u.sector)} ｜ 包含 ${u.members.map(m => escHtml(shortTitleOf(m.pos))).join(" + ")}</div>
+                      <div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:var(--ink-pure);letter-spacing:-0.02em;">${escHtml(u.name)}</div>
+                      <div style="font-size:13.5px;color:var(--ink-muted);margin-top:3px;">${u.members.map(m => escHtml(shortTitleOf(m.pos))).join(" + ")}</div>
                     </div>
-                    <span class="pill pill-blue">實質 ${blendedLev.toFixed(1)}x</span>
+                    <span class="pill pill-ink">實質 ${blendedLev.toFixed(1)}x</span>
                   </div>
 
                   <div class="dual-bar-row">
                     <div>
-                      <div class="bar-line-head"><span>帳面投入資金佔比（${fmtMoneyCompact(u.mv, false)}）</span><strong>${cashPct.toFixed(1)}%</strong></div>
-                      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, cashPct).toFixed(1)}%;background:#86868B;"></div></div>
+                      <div class="bar-line-head"><span>帳面資金 · ${fmtMoneyCompact(u.mv, false)}</span><span class="bar-line-pct">${cashPct.toFixed(1)}%</span></div>
+                      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, cashPct).toFixed(1)}%;background:#98989D;"></div></div>
                     </div>
                     <div>
-                      <div class="bar-line-head"><span>穿透槓桿後真實曝險佔比（${fmtMoneyCompact(u.grossExp, false)}）</span><strong style="color:${col};">${expPct.toFixed(1)}%</strong></div>
+                      <div class="bar-line-head"><span>穿透曝險 · ${fmtMoneyCompact(u.grossExp, false)}</span><span class="bar-line-pct">${expPct.toFixed(1)}%</span></div>
                       <div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, expPct).toFixed(1)}%;background:${col};"></div></div>
                     </div>
                   </div>
 
-                  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #E5E5EA;font-size:12.5px;">
-                    <span style="color:var(--ink-muted);">此底層合計未實現損益</span>
-                    <strong class="${u.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(u.pnl, true)}</strong>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #E5E5EA;font-size:14.5px;">
+                    <span style="color:var(--ink-muted);font-weight:500;">未實現損益</span>
+                    <strong style="font-family:var(--font-display);font-size:20px;" class="${u.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(u.pnl, true)}</strong>
                   </div>
                 </div>
               `;
@@ -3017,12 +2687,12 @@
               <thead>
                 <tr>
                   <th>持倉部位</th>
-                  <th>穿透底層</th>
+                  <th>底層</th>
                   <th>帳面市值（佔比）</th>
                   <th>ETF 槓桿</th>
-                  <th>選擇權 Delta 槓桿</th>
+                  <th>選擇權槓桿</th>
                   <th>總真實槓桿</th>
-                  <th>穿透實質曝險（佔比）</th>
+                  <th>實質曝險（佔比）</th>
                 </tr>
               </thead>
               <tbody>
@@ -3036,17 +2706,17 @@
                       <td>${fmtMoney(a.mv, false)} <span class="text-muted">(${mvPct.toFixed(1)}%)</span></td>
                       <td>${a.etfLev.toFixed(1)}x</td>
                       <td>${p.asset_type === "OPTION" ? a.optionLev.toFixed(1) + "x" : "—"}</td>
-                      <td><strong class="${a.effectiveLeverage >= 5 ? "text-warn" : "text-blue"}">${a.effectiveLeverage.toFixed(2)}x</strong></td>
+                      <td><strong style="font-size:16px;">${a.effectiveLeverage.toFixed(2)}x</strong></td>
                       <td><strong>${fmtMoney(Math.abs(a.lookthroughExposure), false)}</strong> <span class="text-muted">(${expPct.toFixed(1)}%)</span></td>
                     </tr>
                   `;
                 }).join("")}
-                <tr style="background:var(--canvas);font-weight:600;">
-                  <td colspan="2">全投資組合合計（淨曝險 ${fmtMoneyCompact(sum.netExposure, false)}）</td>
+                <tr style="background:var(--canvas);font-weight:700;">
+                  <td colspan="2">全組合合計</td>
                   <td>${fmtMoney(sum.totalMv, false)} (100%)</td>
                   <td>—</td>
                   <td>—</td>
-                  <td class="text-blue">${sum.effLev.toFixed(2)}x</td>
+                  <td style="font-size:17px;">${sum.effLev.toFixed(2)}x</td>
                   <td>${fmtMoney(sum.grossExposure, false)} (100%)</td>
                 </tr>
               </tbody>
@@ -3066,22 +2736,22 @@
 
         const events = [];
         positions.forEach(p => {
-          if (p.earnings_date) events.push({ date: p.earnings_date, days: p.days_to_earnings ?? 99, title: `${p.symbol} 預計財報日`, sub: "留意財報前後 IV Crush 波動收斂", sev: (p.days_to_earnings != null && p.days_to_earnings <= 7) ? "neg" : "warn" });
-          if (p.asset_type === "OPTION" && p.expiration) events.push({ date: p.expiration, days: p.dte ?? 99, title: `${shortTitleOf(p)} 到期日`, sub: p.dte < 14 ? "最後兩週時間耗損加速" : "遠期合約時間充裕", sev: p.dte < 14 ? "neg" : (p.dte < 45 ? "warn" : "ok") });
+          if (p.earnings_date) events.push({ date: p.earnings_date, days: p.days_to_earnings ?? 99, title: `${p.symbol} 財報日`, sev: (p.days_to_earnings != null && p.days_to_earnings <= 7) ? "neg" : "ok" });
+          if (p.asset_type === "OPTION" && p.expiration) events.push({ date: p.expiration, days: p.dte ?? 99, title: `${shortTitleOf(p)} 到期日`, sev: p.dte < 14 ? "neg" : "ok" });
         });
         events.sort((a, b) => a.days - b.days);
 
         box.innerHTML = `
           <div class="lt-grid">
             <div class="lt-card tabular">
-              <div style="font-family:var(--font-display);font-size:15.5px;font-weight:600;color:var(--ink-pure);">資產類別分佈（市值 vs 實質曝險）</div>
+              <div style="font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--ink-pure);">資產類別分佈</div>
               ${typeBuckets.map((b, i) => {
                 const mvPct = sum.totalMv > 0 ? (b.mv / sum.totalMv) * 100 : 0;
                 const expPct = sum.grossExposure > 0 ? (b.exp / sum.grossExposure) * 100 : 0;
                 return `
                   <div class="dual-bar-row">
                     <div>
-                      <div class="bar-line-head"><strong>${b.l}</strong><span>市值 ${mvPct.toFixed(1)}% ｜ 曝險 ${expPct.toFixed(1)}%</span></div>
+                      <div class="bar-line-head"><strong style="color:var(--ink-pure);">${b.l}</strong><span>市值 ${mvPct.toFixed(1)}% ｜ <strong style="color:var(--ink-pure);">曝險 ${expPct.toFixed(1)}%</strong></span></div>
                       <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, expPct).toFixed(1)}%;background:${ALLOC_COLORS[i % ALLOC_COLORS.length]};"></div></div>
                     </div>
                   </div>
@@ -3089,21 +2759,18 @@
               }).join("")}
             </div>
             <div class="lt-card">
-              <div style="font-family:var(--font-display);font-size:15.5px;font-weight:600;color:var(--ink-pure);">關鍵事件時間軸（財報與合約到期）</div>
+              <div style="font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--ink-pure);">關鍵事件時間軸</div>
               <div class="timeline-track">
                 ${events.length ? events.map(ev => `
                   <div class="tl-item">
-                    <span class="tl-dot ${ev.sev === "neg" ? "neg" : (ev.sev === "warn" ? "warn" : "")}"></span>
-                    <div>
-                      <div style="font-size:13px;font-weight:600;color:var(--ink-pure);">${escHtml(ev.title)}</div>
-                      <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">${escHtml(ev.sub)}</div>
-                    </div>
+                    <span class="tl-dot ${ev.sev === "neg" ? "neg" : ""}"></span>
+                    <div style="font-size:15px;font-weight:700;color:var(--ink-pure);">${escHtml(ev.title)}</div>
                     <div style="text-align:right;flex-shrink:0;" class="tabular">
-                      <div style="font-size:12px;font-weight:600;color:var(--ink-pure);">${escHtml(ev.date)}</div>
-                      <span class="pill ${ev.sev === "neg" ? "pill-neg" : (ev.sev === "warn" ? "pill-warn" : "pill-blue")}" style="margin-top:3px;">${ev.days} 天後</span>
+                      <span style="font-size:14px;font-weight:600;color:var(--ink-2);margin-right:8px;">${escHtml(ev.date)}</span>
+                      <span class="pill ${ev.sev === "neg" ? "pill-neg" : "pill-neu"}">${ev.days} 天後</span>
                     </div>
                   </div>
-                `).join("") : `<div style="font-size:13px;color:var(--ink-muted);">目前無近期財報或選擇權到期日</div>`}
+                `).join("") : `<div style="font-size:14px;color:var(--ink-muted);">目前無近期事件</div>`}
               </div>
             </div>
           </div>
@@ -3111,12 +2778,12 @@
       }
     }
 
-    // ===== Stress Test Engine (Dark Cinematic Band) =====
+    // ===== Stress Test Engine =====
     function renderStressTest() {
       const spotPct = Number(document.getElementById("stress-spot").value || 0);
       const ivShiftPts = Number(document.getElementById("stress-iv").value || 0);
       document.getElementById("stress-spot-lbl").textContent = `${spotPct > 0 ? "+" : ""}${spotPct}%`;
-      document.getElementById("stress-iv-lbl").textContent = `${ivShiftPts > 0 ? "+" : ""}${ivShiftPts} 個百分點`;
+      document.getElementById("stress-iv-lbl").textContent = `${ivShiftPts > 0 ? "+" : ""}${ivShiftPts}%`;
 
       let totalDelta = 0, totalNewMv = 0, totalNewPnl = 0;
       const cardsHtml = positions.map(p => {
@@ -3145,10 +2812,10 @@
         return `
           <div class="stress-mini tabular">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <strong style="font-size:13px;color:#FFFFFF;">${escHtml(shortTitleOf(p))}</strong>
-              <span style="font-size:11px;color:var(--ink-dark-muted);">模擬價 ${fmtQuote(simPrice)}</span>
+              <strong style="font-size:15px;color:#FFFFFF;">${escHtml(shortTitleOf(p))}</strong>
+              <span style="font-size:13px;color:var(--ink-dark-muted);">${fmtQuote(simPrice)}</span>
             </div>
-            <div style="font-family:var(--font-display);font-size:16px;font-weight:600;" class="${deltaUsd > 0 ? "text-pos" : (deltaUsd < 0 ? "text-neg" : "text-muted")}">
+            <div style="font-family:var(--font-display);font-size:21px;font-weight:700;" class="${deltaUsd > 0 ? "text-pos" : (deltaUsd < 0 ? "text-neg" : "text-muted")}">
               ${fmtMoney(deltaUsd, true)}
             </div>
           </div>
@@ -3179,7 +2846,7 @@
 
       document.getElementById("letter-kicker").textContent = `${rep.date} · 30 秒早安速報`;
       document.getElementById("letter-title").textContent = rep.title || "慢波早安速報";
-      document.getElementById("letter-ctx-pill").textContent = rep.used_context_dates ? `延續脈絡：${rep.used_context_dates}` : "跨日脈絡基準日";
+      document.getElementById("letter-ctx-pill").textContent = rep.used_context_dates ? `延續：${rep.used_context_dates}` : "跨日基準";
 
       const secs = rep.sections || [];
       const firstSec = secs[0] || { h: "30 秒重點", items: [] };
@@ -3209,8 +2876,8 @@
 
       const snap = LIVE_PAYLOAD.snapshot || {};
       document.getElementById("macro-vix").textContent = snap.vix ? Number(snap.vix).toFixed(2) : "--";
-      document.getElementById("macro-spy").innerHTML = `${fmtQuote(snap.spy)} <span style="font-size:11px;" class="${snap.spyChg >= 0 ? "text-pos" : "text-neg"}">${fmtPct(snap.spyChg, 2)}</span>`;
-      document.getElementById("macro-qqq").innerHTML = `${fmtQuote(snap.qqq)} <span style="font-size:11px;" class="${snap.qqqChg >= 0 ? "text-pos" : "text-neg"}">${fmtPct(snap.qqqChg, 2)}</span>`;
+      document.getElementById("macro-spy").innerHTML = `${fmtQuote(snap.spy)} <span style="font-size:13px;" class="${snap.spyChg >= 0 ? "text-pos" : "text-neg"}">${fmtPct(snap.spyChg, 2)}</span>`;
+      document.getElementById("macro-qqq").innerHTML = `${fmtQuote(snap.qqq)} <span style="font-size:13px;" class="${snap.qqqChg >= 0 ? "text-pos" : "text-neg"}">${fmtPct(snap.qqqChg, 2)}</span>`;
       const mktReason = getMoveReasonForSymbol("MARKET");
       document.getElementById("macro-reason").textContent = (mktReason && mktReason.text) ? mktReason.text : "尚無大盤歸因資料";
 
@@ -3219,21 +2886,21 @@
         const divEl = document.getElementById("macro-divergence");
         if (mktSent.divergence) {
           divEl.classList.remove("hidden");
-          divEl.innerHTML = `<span class="diagnosis-tag">留意</span><span>${escHtml(mktSent.divergence)}</span>`;
+          divEl.innerHTML = `<div class="insight-row"><span class="insight-tag">留意</span><span>${escHtml(mktSent.divergence)}</span></div>`;
         } else {
           divEl.classList.add("hidden");
         }
-        const rCol = mktSent.retail >= 0.15 ? "#1E7E34" : (mktSent.retail <= -0.15 ? "#D70015" : "#6E6E73");
-        const mCol = mktSent.media >= 0.15 ? "#1E7E34" : (mktSent.media <= -0.15 ? "#D70015" : "#6E6E73");
-        document.getElementById("macro-gauge-retail").innerHTML = drawSemiGaugeSVG((mktSent.retail + 1) / 2, (mktSent.retail >= 0 ? "+" : "") + mktSent.retail.toFixed(2), mktSent.retail >= 0 ? "偏向樂觀" : "偏向謹慎", "極空", "極多", rCol);
-        document.getElementById("macro-gauge-media").innerHTML = drawSemiGaugeSVG((mktSent.media + 1) / 2, (mktSent.media >= 0 ? "+" : "") + mktSent.media.toFixed(2), mktSent.media >= 0 ? "偏向樂觀" : "偏向謹慎", "極空", "極多", mCol);
+        const rCol = mktSent.retail >= 0.15 ? "#18793A" : (mktSent.retail <= -0.15 ? "#D70015" : "#6E6E73");
+        const mCol = mktSent.media >= 0.15 ? "#18793A" : (mktSent.media <= -0.15 ? "#D70015" : "#6E6E73");
+        document.getElementById("macro-gauge-retail").innerHTML = drawSemiGaugeSVG((mktSent.retail + 1) / 2, (mktSent.retail >= 0 ? "+" : "") + mktSent.retail.toFixed(2), mktSent.retail >= 0 ? "偏多" : "偏空", "極空", "極多", rCol);
+        document.getElementById("macro-gauge-media").innerHTML = drawSemiGaugeSVG((mktSent.media + 1) / 2, (mktSent.media >= 0 ? "+" : "") + mktSent.media.toFixed(2), mktSent.media >= 0 ? "偏多" : "偏空", "極空", "極多", mCol);
         document.getElementById("macro-points").innerHTML = `
           <div class="point-box">
-            <h4 class="point-box-h text-pos">大盤多方看什麼</h4>
+            <h4 class="point-box-h text-pos">多方觀點</h4>
             <ul class="point-list">${(mktSent.bull || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
           </div>
           <div class="point-box">
-            <h4 class="point-box-h text-neg">大盤空方怕什麼</h4>
+            <h4 class="point-box-h text-neg">空方觀點</h4>
             <ul class="point-list">${(mktSent.bear || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
           </div>
         `;
@@ -3246,18 +2913,18 @@
       box.innerHTML = sum.rows.length ? sum.rows.map(({ pos: p, a }) => `
         <div class="manage-row tabular">
           <div>
-            <strong style="font-size:14px;color:var(--ink-pure);">${escHtml(fullTitleOf(p))}</strong>
-            <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">
-              ${escHtml(fmtQtyLabel(p))} ｜ 均價 ${fmtQuote(p.avg_cost)} ｜ 槓桿 ${a.effectiveLeverage.toFixed(1)}x
+            <strong style="font-size:16px;color:var(--ink-pure);">${escHtml(fullTitleOf(p))}</strong>
+            <div style="font-size:14px;color:var(--ink-muted);margin-top:3px;">
+              ${escHtml(fmtQtyLabel(p))} · 均價 ${fmtQuote(p.avg_cost)} · ${a.effectiveLeverage.toFixed(1)}x
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <button class="mini-act-btn buy" data-m-trade="${p.id}" data-m-mode="BUY" type="button">買入</button>
-            <button class="mini-act-btn sell" data-m-trade="${p.id}" data-m-mode="SELL" type="button">賣出</button>
+            <button class="mini-act-btn" data-m-trade="${p.id}" data-m-mode="BUY" type="button">買入</button>
+            <button class="mini-act-btn" data-m-trade="${p.id}" data-m-mode="SELL" type="button">賣出</button>
             <button class="btn-del" data-del-id="${p.id}" type="button">移除</button>
           </div>
         </div>
-      `).join("") : `<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:13px;">目前沒有持倉。</div>`;
+      `).join("") : `<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:14.5px;">目前沒有持倉。</div>`;
 
       box.querySelectorAll("[data-m-trade]").forEach(btn => {
         btn.addEventListener("click", () => openTradeModal(Number(btn.dataset.mTrade), btn.dataset.mMode));
@@ -3274,17 +2941,17 @@
 
       const ledger = document.getElementById("trade-ledger");
       if (!trades.length) {
-        ledger.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:12.5px;">尚無本機買賣紀錄。在任一持倉點選「買入」或「賣出」，系統會自動重算均價並記錄已實現損益。</div>`;
+        ledger.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:14px;">尚無本機買賣紀錄</div>`;
       } else {
         ledger.innerHTML = trades.slice(0, 20).map(tr => `
           <div class="manage-row tabular">
             <div>
               <span class="pill ${tr.action === "買入" ? "pill-pos" : (tr.action === "賣出" ? "pill-neg" : "pill-neu")}" style="margin-right:6px;">${escHtml(tr.action)}</span>
-              <strong style="font-size:13px;color:var(--ink-pure);">${escHtml(tr.label)}</strong>
-              <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">${escHtml(tr.time)} ｜ 數量 ${tr.qty} ｜ 成交價 ${fmtQuote(tr.price)}</div>
+              <strong style="font-size:15px;color:var(--ink-pure);">${escHtml(tr.label)}</strong>
+              <div style="font-size:13px;color:var(--ink-muted);margin-top:3px;">${escHtml(tr.time)} · 數量 ${tr.qty} · ${fmtQuote(tr.price)}</div>
             </div>
-            <div style="text-align:right;font-size:12.5px;font-weight:600;" class="${tr.realizedUsd > 0 ? "text-pos" : (tr.realizedUsd < 0 ? "text-neg" : "text-muted")}">
-              ${tr.action === "賣出" ? "已實現 " + fmtMoney(tr.realizedUsd, true) : "新均價 " + fmtQuote(tr.newAvg)}
+            <div style="text-align:right;font-size:15px;font-weight:700;" class="${tr.realizedUsd > 0 ? "text-pos" : (tr.realizedUsd < 0 ? "text-neg" : "text-muted")}">
+              ${tr.action === "賣出" ? "已實現 " + fmtMoney(tr.realizedUsd, true) : "均價 " + fmtQuote(tr.newAvg)}
             </div>
           </div>
         `).join("");
@@ -3310,7 +2977,7 @@
       const mode = tradeModalState.mode;
       const unit = p.asset_type === "STOCK" ? "股" : "口";
       document.getElementById("tm-title").textContent = fullTitleOf(p);
-      document.getElementById("tm-sub").textContent = `目前庫存：${fmtQtyLabel(p)} ｜ 均價 ${fmtQuote(p.avg_cost)} ｜ 現價 ${fmtQuote(p.last_price)}`;
+      document.getElementById("tm-sub").textContent = `${fmtQtyLabel(p)} · 均價 ${fmtQuote(p.avg_cost)} · 現價 ${fmtQuote(p.last_price)}`;
 
       document.querySelectorAll("#tm-mode-tabs .seg-tab").forEach(b => {
         b.classList.toggle("is-active", b.dataset.tmode === mode);
@@ -3322,27 +2989,27 @@
       const levIn = document.getElementById("tm-lev");
 
       if (mode === "BUY") {
-        document.getElementById("tm-qty-lbl").textContent = `買入加碼數量（${unit}）`;
-        document.getElementById("tm-price-lbl").textContent = "本次買入成交價（美元）";
+        document.getElementById("tm-qty-lbl").textContent = `買入數量（${unit}）`;
+        document.getElementById("tm-price-lbl").textContent = "買入成交價（USD）";
         qtyIn.value = p.asset_type === "OPTION" ? "1" : "10";
         priceIn.value = p.last_price;
         levWrap.classList.add("hidden");
-        document.getElementById("tm-submit").textContent = "確認買入加碼";
+        document.getElementById("tm-submit").textContent = "確認買入";
       } else if (mode === "SELL") {
-        document.getElementById("tm-qty-lbl").textContent = `賣出減碼數量（${unit}，最多 ${Math.abs(p.quantity)}）`;
-        document.getElementById("tm-price-lbl").textContent = "本次賣出成交價（美元）";
+        document.getElementById("tm-qty-lbl").textContent = `賣出數量（${unit}，最多 ${Math.abs(p.quantity)}）`;
+        document.getElementById("tm-price-lbl").textContent = "賣出成交價（USD）";
         qtyIn.value = p.asset_type === "OPTION" ? String(Math.min(1, Math.abs(p.quantity))) : String(Math.min(50, Math.abs(p.quantity)));
         priceIn.value = p.last_price;
         levWrap.classList.add("hidden");
-        document.getElementById("tm-submit").textContent = "確認賣出減碼";
+        document.getElementById("tm-submit").textContent = "確認賣出";
       } else {
-        document.getElementById("tm-qty-lbl").textContent = `校正後總庫存（${unit}，負數為空方）`;
-        document.getElementById("tm-price-lbl").textContent = "校正後平均成本價（美元）";
+        document.getElementById("tm-qty-lbl").textContent = `校正後總數量（${unit}）`;
+        document.getElementById("tm-price-lbl").textContent = "校正後平均成本（USD）";
         qtyIn.value = p.quantity;
         priceIn.value = p.avg_cost;
         levWrap.classList.remove("hidden");
         levIn.value = getLevMeta(p).leverage;
-        document.getElementById("tm-submit").textContent = "儲存校正結果";
+        document.getElementById("tm-submit").textContent = "儲存校正";
       }
       updateTradePreview();
     }
@@ -3361,16 +3028,16 @@
         const newQ = oldQ + Math.max(0, q);
         const newAvg = newQ > 0 ? ((oldQ * p.avg_cost) + (Math.max(0, q) * pr)) / newQ : pr;
         const spend = Math.max(0, q) * pr * mult;
-        pv.innerHTML = `加碼投入：<strong style="color:var(--ink-pure);">${fmtMoney(spend, false)}</strong><br/>新總庫存：<strong style="color:var(--ink-pure);">${newQ.toLocaleString("en-US", { maximumFractionDigits: 4 })}</strong> ｜ 加權新均價：<strong class="text-blue">${fmtQuote(newAvg)}</strong>`;
+        pv.innerHTML = `加碼投入：<strong>${fmtMoney(spend, false)}</strong><br/>新庫存：<strong>${newQ.toLocaleString("en-US", { maximumFractionDigits: 4 })}</strong> ｜ 新均價：<strong>${fmtQuote(newAvg)}</strong>`;
       } else if (mode === "SELL") {
         const oldQ = Math.abs(p.quantity);
         const sellQ = Math.min(oldQ, Math.max(0, q));
         const remQ = Math.max(0, oldQ - sellQ);
         const sign = p.quantity >= 0 ? 1 : -1;
         const realized = (pr - p.avg_cost) * sellQ * mult * sign;
-        pv.innerHTML = `賣出後剩餘庫存：<strong style="color:var(--ink-pure);">${remQ === 0 ? "全數平倉" : remQ.toLocaleString("en-US", { maximumFractionDigits: 4 })}</strong><br/>本次預估已實現損益：<strong class="${realized >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(realized, true)}</strong>`;
+        pv.innerHTML = `剩餘庫存：<strong>${remQ === 0 ? "全數平倉" : remQ.toLocaleString("en-US", { maximumFractionDigits: 4 })}</strong><br/>預估已實現：<strong class="${realized >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(realized, true)}</strong>`;
       } else {
-        pv.innerHTML = `將直接更新此部位之總數量為 <strong style="color:var(--ink-pure);">${q}</strong>、成本均價為 <strong class="text-blue">${fmtQuote(pr)}</strong>，並立即重算全組合槓桿與曝險。`;
+        pv.innerHTML = `更新數量為 <strong>${q}</strong>、成本均價 <strong>${fmtQuote(pr)}</strong>`;
       }
     }
 
@@ -3393,7 +3060,7 @@
         p.quantity = Number((newQ * sign).toFixed(4));
         p.avg_cost = Number(newAvg.toFixed(4));
         trades.unshift({ time: nowStr, action: "買入", label: shortTitleOf(p), qty: q, price: pr, newAvg: p.avg_cost, realizedUsd: 0 });
-        showToast(`已買入加碼 ${shortTitleOf(p)}，新均價 ${fmtQuote(p.avg_cost)}`);
+        showToast(`已買入 ${shortTitleOf(p)}，新均價 ${fmtQuote(p.avg_cost)}`);
       } else if (mode === "SELL") {
         if (q <= 0) return;
         const sign = p.quantity >= 0 ? 1 : -1;
@@ -3404,10 +3071,10 @@
         trades.unshift({ time: nowStr, action: "賣出", label: shortTitleOf(p), qty: sellQ, price: pr, newAvg: p.avg_cost, realizedUsd: realized });
         if (remQ <= 0.00001) {
           positions = positions.filter(x => x.id !== p.id);
-          showToast(`已全數平倉 ${shortTitleOf(p)}，已實現 ${fmtMoney(realized, true)}`);
+          showToast(`已平倉 ${shortTitleOf(p)}，已實現 ${fmtMoney(realized, true)}`);
         } else {
           p.quantity = Number((remQ * sign).toFixed(4));
-          showToast(`已賣出減碼 ${shortTitleOf(p)}，已實現 ${fmtMoney(realized, true)}`);
+          showToast(`已賣出 ${shortTitleOf(p)}，已實現 ${fmtMoney(realized, true)}`);
         }
       } else {
         if (q === 0) {
@@ -3419,7 +3086,7 @@
           if (levVal) p.etf_leverage = levVal;
         }
         trades.unshift({ time: nowStr, action: "校正", label: shortTitleOf(p), qty: q, price: pr, newAvg: pr, realizedUsd: 0 });
-        showToast(`已更新 ${shortTitleOf(p)} 庫存設定`);
+        showToast(`已更新 ${shortTitleOf(p)}`);
       }
 
       persistLocalEdit();
@@ -3449,7 +3116,7 @@
 
     function renderAll() {
       const verShort = (LIVE_PAYLOAD.version || "").slice(5, 16).replace("-", "/");
-      document.getElementById("sync-time-label").textContent = verShort ? `${verShort} 已同步` : "即時同步";
+      document.getElementById("sync-time-label").textContent = verShort ? `${verShort} 同步` : "即時同步";
       updateChromeUI();
       const sum = calcPortfolioSummary();
       renderHeroBanner(sum);
@@ -3492,7 +3159,6 @@
         renderLetterView();
       });
 
-      // Stress Test
       const stSpot = document.getElementById("stress-spot"), stIv = document.getElementById("stress-iv");
       const clearPresets = () => document.querySelectorAll("#stress-presets .preset-btn").forEach(b => b.classList.remove("is-active"));
       stSpot.addEventListener("input", () => { clearPresets(); renderStressTest(); });
@@ -3505,7 +3171,6 @@
         });
       });
 
-      // Trade Modal wiring
       document.getElementById("tm-close").addEventListener("click", closeTradeModal);
       document.getElementById("tm-cancel").addEventListener("click", closeTradeModal);
       document.getElementById("sw-trade-modal").addEventListener("click", e => { if (e.target.id === "sw-trade-modal") closeTradeModal(); });
@@ -3516,7 +3181,6 @@
       document.getElementById("tm-price").addEventListener("input", updateTradePreview);
       document.getElementById("tm-form").addEventListener("submit", applyTradeSubmit);
 
-      // Add Position Form + Auto-fill ETF Leverage
       const fType = document.getElementById("f-type"), fSym = document.getElementById("f-sym"), fLev = document.getElementById("f-lev");
       const toggleOptFields = () => document.querySelectorAll(".opt-only").forEach(el => el.classList.toggle("hidden", fType.value !== "OPTION"));
       fType.addEventListener("change", toggleOptFields);
@@ -3574,14 +3238,14 @@
         localStorage.setItem(STORAGE_POS_KEY, JSON.stringify(positions));
         selectedPosId = (positions[0] || {}).id || null;
         renderAll();
-        showToast("已還原為雲端最新同步持倉");
+        showToast("已還原為雲端最新持倉");
       });
 
       document.getElementById("btn-clear-trades").addEventListener("click", () => {
         trades = [];
         localStorage.setItem(STORAGE_TRADES_KEY, "[]");
         renderAll();
-        showToast("已清空本機交易紀錄");
+        showToast("已清空本機紀錄");
       });
 
       document.getElementById("btn-copy-sync").addEventListener("click", async () => {
@@ -3589,9 +3253,9 @@
         const txt = `請幫我將慢波 SlowWave 的雲端持倉同步更新為：\n${lines.join("\n")}`;
         try {
           await navigator.clipboard.writeText(txt);
-          showToast("已複製最新持倉指令，直接貼到對話即可同步雲端");
+          showToast("已複製同步指令");
         } catch (_) {
-          showToast("複製失敗，請手動截圖傳送至對話");
+          showToast("複製失敗，請手動截圖");
         }
       });
 
