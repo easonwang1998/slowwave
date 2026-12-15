@@ -9,19 +9,19 @@
   <meta name="apple-mobile-web-app-title" content="慢波 SlowWave" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="description" content="慢波 SlowWave — 個人美股持倉、穿透式真實槓桿、選擇權模擬與 30 秒早安速報" />
+  <meta name="description" content="慢波 SlowWave — 個人美股資產走勢、穿透槓桿拆解、持倉損益與市場個股新聞脈絡" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23000000'/%3E%3Cpath d='M7 19.5c3.2-5 6.3-5 9.5 0s6.3 5 12.5-2' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M7 24.5c3.5-3.2 7-3.2 10.5 0s6.5 3.2 11.5-1.2' fill='none' stroke='%23A1A1A6' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <title>慢波 SlowWave｜個人美股持倉與波動脈絡</title>
+  <title>慢波 SlowWave｜個人美股資產走勢與持倉脈絡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Strict Monochrome Apple System + Red/Green Strictly for Financial Gains/Losses */
+      /* Strict Monochrome Apple Palette + Red/Green Exclusively for Financial Gains & Losses */
       --bg-black: #000000;
       --bg-dark-surface: #141415;
       --bg-dark-elev: #1E1E20;
-      --border-dark: rgba(255, 255, 255, 0.14);
+      --border-dark: rgba(255, 255, 255, 0.13);
       --border-dark-strong: rgba(255, 255, 255, 0.28);
       --ink-dark: #F5F5F7;
       --ink-dark-2: #D2D2D7;
@@ -29,7 +29,6 @@
 
       --canvas: #F5F5F7;
       --surface: #FFFFFF;
-      --surface-subtle: #F2F2F5;
       --ink-pure: #000000;
       --ink: #1D1D1F;
       --ink-2: #424245;
@@ -47,18 +46,22 @@
       --neg-dark: #FF453A;
       --neu-bg: #EBEBF0;
 
-      /* Geometry */
+      /* Geometry & Apple Motion Easing */
       --r-sm: 6px;
       --r-md: 10px;
       --r-lg: 14px;
       --r-xl: 20px;
       --r-full: 999px;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
 
       --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
       --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     html, body {
       margin: 0;
@@ -74,14 +77,76 @@
       line-height: 1.5;
     }
 
+    a { color: inherit; text-decoration: none; }
     button, input, select { font-family: inherit; color: inherit; }
-    button { cursor: pointer; }
+    button {
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-apple), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    button:active { transform: scale(0.965); }
     button:focus:not(:focus-visible), .holding-card:focus:not(:focus-visible) { outline: none; }
     button:focus-visible, .holding-card:focus-visible { outline: 2px solid var(--ink-pure); outline-offset: 2px; }
     .tabular { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
-    /* ===== Sticky Frosted Monochrome Apple Navbar ===== */
+    /* ===== Silky Apple Motion Keyframes & Scroll-Reveal System ===== */
+    @keyframes appleViewIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.996); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes panelSwapIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes backdropFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes drawChartLine {
+      from { stroke-dashoffset: var(--path-len, 2400); }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes fadeChartArea {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .view-entering {
+      animation: appleViewIn 0.42s var(--ease-apple) both;
+    }
+
+    .panel-swap {
+      animation: panelSwapIn 0.30s var(--ease-apple) both;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.68s var(--ease-apple), transform 0.68s var(--ease-apple);
+      transition-delay: var(--delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* ===== Sticky Frosted Monochrome Apple Navbar + Scroll Progress ===== */
     .apple-nav {
       position: sticky;
       top: 0;
@@ -91,6 +156,23 @@
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .scroll-progress-track {
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 2px;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .scroll-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--ink-pure);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.08s linear;
     }
 
     .apple-nav-inner {
@@ -107,13 +189,9 @@
     .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 30px; height: 30px; border-radius: 8px;
       background: var(--bg-black);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
 
@@ -133,82 +211,61 @@
       padding: 0 2px;
       display: inline-flex;
       align-items: center;
-      transition: color 0.16s ease;
       white-space: nowrap;
     }
 
     .nav-tab-btn:hover { color: var(--ink-pure); }
     .nav-tab-btn.is-active { color: var(--ink-pure); font-weight: 700; }
-    .nav-tab-btn.is-active::after {
+    .nav-tab-btn::after {
       content: "";
       position: absolute;
       left: 0; right: 0; bottom: 0;
       height: 2.5px;
       background: var(--ink-pure);
       border-radius: 2px 2px 0 0;
+      transform: scaleX(0);
+      transition: transform 0.28s var(--ease-apple);
     }
+    .nav-tab-btn.is-active::after { transform: scaleX(1); }
 
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .sync-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-muted);
-      padding-right: 4px;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 500; color: var(--ink-muted);
+      padding-right: 4px; white-space: nowrap;
     }
 
     .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-pure); flex-shrink: 0; }
 
     .ccy-switch {
-      display: inline-flex;
-      align-items: center;
-      background: #E8E8ED;
-      border-radius: var(--r-full);
-      padding: 3px;
-      gap: 2px;
+      display: inline-flex; align-items: center;
+      background: #E8E8ED; border-radius: var(--r-full);
+      padding: 3px; gap: 2px;
     }
 
     .ccy-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      border-radius: var(--r-full);
-      padding: 4px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.16s ease;
-      white-space: nowrap;
+      border: none; background: transparent; color: var(--ink-2);
+      border-radius: var(--r-full); padding: 4px 12px;
+      font-size: 13px; font-weight: 600; white-space: nowrap;
     }
 
     .ccy-btn.is-active {
-      background: var(--surface);
-      color: var(--ink-pure);
+      background: var(--surface); color: var(--ink-pure);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
 
     .privacy-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: var(--r-full);
-      padding: 5px 12px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-2);
-      transition: all 0.16s ease;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: transparent; border: 1px solid var(--border);
+      border-radius: var(--r-full); padding: 5px 12px;
+      font-size: 13px; font-weight: 500; color: var(--ink-2); white-space: nowrap;
     }
 
     .privacy-btn:hover { border-color: var(--ink); color: var(--ink-pure); }
     .privacy-btn.is-active { background: var(--ink-pure); color: #FFFFFF; border-color: var(--ink-pure); }
 
-    /* ===== App Shell & Alternating Monochrome Section Bands ===== */
+    /* ===== App Shell & Alternating Funnel Bands ===== */
     .app-shell { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
     .main-stage { flex: 1; width: 100%; }
 
@@ -216,19 +273,30 @@
     .band-light { width: 100%; background: var(--canvas); color: var(--ink); }
     .band-white { width: 100%; background: var(--surface); color: var(--ink); border-top: 1px solid #E5E5EA; border-bottom: 1px solid #E5E5EA; }
 
-    .band-inner { max-width: 1260px; margin: 0 auto; padding: 48px 24px 54px; }
-    .band-dark .band-inner { padding: 44px 24px 50px; }
+    .band-inner { max-width: 1260px; margin: 0 auto; padding: 50px 24px 56px; }
+    .band-dark .band-inner { padding: 38px 24px 48px; }
     .band-compact .band-inner { padding: 36px 24px 38px; }
 
-    /* ===== Shared Typography, Surfaces & Pills ===== */
+    /* ===== Shared Headings, Cards & Pills ===== */
     .band-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 26px; flex-wrap: wrap;
     }
+
+    .band-title-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+
+    .funnel-step {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding: 3px 9px;
+      border-radius: var(--r-full);
+      background: var(--neu-bg);
+    }
+
+    .band-dark .funnel-step { background: var(--bg-dark-elev); color: var(--ink-dark-muted); }
 
     .band-h2 {
       margin: 0;
@@ -246,38 +314,25 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--r-xl);
+      transition: border-color 0.22s var(--ease-apple), box-shadow 0.22s var(--ease-apple), transform 0.22s var(--ease-apple);
     }
 
     .pad-card { padding: 24px 26px; }
 
     .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
     }
 
     .section-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.018em;
-      color: var(--ink-pure);
+      margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 700;
+      letter-spacing: -0.018em; color: var(--ink-pure);
     }
 
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 11px;
-      border-radius: var(--r-full);
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      line-height: 1.3;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 11px; border-radius: var(--r-full);
+      font-size: 13px; font-weight: 600; white-space: nowrap; line-height: 1.3;
     }
 
     .pill-pos { background: var(--pos-bg); color: var(--pos); }
@@ -286,19 +341,21 @@
     .pill-ink { background: var(--ink-pure); color: #FFFFFF; }
     .pill-dark { background: rgba(255, 255, 255, 0.12); color: var(--ink-dark); }
 
-    /* ===== BAND 1: Deep Black Cinematic Portfolio Hero ===== */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
-      gap: 36px;
-      align-items: center;
+    /* ===== LAYER 1: Deep Black Hero + Interactive Equity Line Chart ===== */
+    .hero-top-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
     }
 
     .hero-eyebrow {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--ink-dark-muted);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -306,36 +363,34 @@
     }
 
     .hero-fx-tag {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink-dark-2);
-      background: var(--bg-dark-elev);
-      border: 1px solid var(--border-dark);
-      padding: 3px 10px;
-      border-radius: var(--r-full);
+      font-size: 12.5px; font-weight: 500; color: var(--ink-dark-2);
+      background: var(--bg-dark-elev); border: 1px solid var(--border-dark);
+      padding: 3px 10px; border-radius: var(--r-full);
+    }
+
+    .hero-date-tag {
+      font-size: 12.5px; font-weight: 600; color: #000000;
+      background: #FFFFFF; padding: 3px 10px; border-radius: var(--r-full);
+      transition: opacity 0.16s ease;
     }
 
     .hero-value {
       font-family: var(--font-display);
-      font-size: clamp(42px, 5.2vw, 62px);
+      font-size: clamp(42px, 5vw, 62px);
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1.04;
       color: #FFFFFF;
-      margin: 0 0 22px;
+      margin: 0 0 16px;
+      transition: color 0.18s ease;
     }
 
-    .hero-substats { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+    .hero-substats { display: flex; flex-wrap: wrap; gap: 10px 14px; }
 
     .hero-stat-pill {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 9px;
-      background: var(--bg-dark-surface);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--r-lg);
-      padding: 10px 16px;
-      font-size: 15px;
+      display: inline-flex; align-items: baseline; gap: 9px;
+      background: var(--bg-dark-surface); border: 1px solid var(--border-dark);
+      border-radius: var(--r-lg); padding: 9px 15px; font-size: 14.5px;
     }
 
     .hero-stat-label { color: var(--ink-dark-muted); font-weight: 500; font-size: 13.5px; }
@@ -343,124 +398,174 @@
     .hero-stat-num.up { color: var(--pos-dark); }
     .hero-stat-num.down { color: var(--neg-dark); }
 
-    .hero-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    /* Dark Segmented Timeframe Selector */
+    .tf-switch {
+      display: inline-flex; align-items: center;
+      background: var(--bg-dark-surface); border: 1px solid var(--border-dark);
+      border-radius: var(--r-full); padding: 4px; gap: 3px;
+    }
+
+    .tf-btn {
+      border: none; background: transparent; color: var(--ink-dark-muted);
+      border-radius: var(--r-full); padding: 6px 16px;
+      font-size: 13.5px; font-weight: 600;
+    }
+
+    .tf-btn:hover { color: #FFFFFF; }
+    .tf-btn.is-active { background: #FFFFFF; color: #000000; }
+
+    /* Interactive Equity Chart Stage */
+    .equity-chart-stage {
+      position: relative;
+      background: var(--bg-dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 20px;
+      padding: 20px 20px 14px;
+      margin-bottom: 18px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .eq-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-dark-muted);
+    }
+
+    .eq-svg-wrap { position: relative; width: 100%; }
+
+    .eq-line-path {
+      stroke-dasharray: var(--path-len, 2400);
+      stroke-dashoffset: 0;
+      animation: drawChartLine 0.78s var(--ease-apple) both;
+    }
+
+    .eq-area-path {
+      animation: fadeChartArea 0.75s var(--ease-apple) both;
+    }
+
+    .eq-tooltip {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      z-index: 12;
+      min-width: 210px;
+      background: rgba(24, 24, 26, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 13px 16px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s var(--ease-apple), left 0.08s ease-out;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+    }
+
+    .eq-tooltip.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .eq-tt-date { font-size: 12.5px; color: var(--ink-dark-muted); font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; }
+    .eq-tt-mv { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .eq-tt-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; margin-top: 3px; }
+    .eq-tt-k { color: var(--ink-dark-muted); }
+
+    /* 4-Column Horizontal Hero KPI Strip */
+    .hero-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
     .hero-tile {
       background: var(--bg-dark-surface);
       border: 1px solid var(--border-dark);
       border-radius: 16px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      padding: 17px 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+      transition: border-color 0.2s var(--ease-apple), transform 0.2s var(--ease-apple);
     }
 
-    .hero-tile.is-highlight {
-      background: var(--bg-dark-elev);
-      border-color: var(--border-dark-strong);
+    .hero-tile:hover { border-color: var(--border-dark-strong); transform: translateY(-2px); }
+    .hero-tile.is-highlight { background: var(--bg-dark-elev); border-color: var(--border-dark-strong); }
+    .hero-tile-k { font-size: 13px; color: var(--ink-dark-muted); font-weight: 500; }
+    .hero-tile-v { font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.08; white-space: nowrap; }
+    .hero-tile-sub { font-size: 13px; color: var(--ink-dark-2); line-height: 1.35; }
+
+    /* ===== LAYER 2: Pure White Portfolio Breakdown ===== */
+    .seg-tabs {
+      display: inline-flex; background: #E8E8ED; border-radius: var(--r-full);
+      padding: 3px; gap: 2px; flex-wrap: wrap;
     }
 
-    .hero-tile-k { font-size: 13.5px; color: var(--ink-dark-muted); font-weight: 500; }
-
-    .hero-tile-v {
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #FFFFFF;
-      line-height: 1.08;
+    .seg-tab {
+      border: none; background: transparent; color: var(--ink-2);
+      border-radius: var(--r-full); padding: 7px 16px;
+      font-size: 14px; font-weight: 500;
     }
 
-    .hero-tile-sub { font-size: 13.5px; color: var(--ink-dark-2); line-height: 1.35; }
-
-    /* ===== BAND 2: Pale Neutral Holdings & High-Clarity Studio ===== */
-    .chip-row {
-      display: inline-flex;
-      background: #E8E8ED;
-      border-radius: var(--r-full);
-      padding: 3px;
-      gap: 2px;
-      flex-wrap: wrap;
-    }
-
-    .chip-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      border-radius: var(--r-full);
-      padding: 7px 16px;
-      font-size: 14px;
-      font-weight: 500;
-      transition: all 0.16s ease;
-    }
-
-    .chip-btn:hover { color: var(--ink-pure); }
-    .chip-btn.is-active {
-      background: var(--surface);
-      color: var(--ink-pure);
-      font-weight: 700;
+    .seg-tab:hover { color: var(--ink-pure); }
+    .seg-tab.is-active {
+      background: var(--surface); color: var(--ink-pure); font-weight: 700;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
     }
 
-    .master-detail {
-      display: grid;
-      grid-template-columns: minmax(340px, 410px) minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
+    .lt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
 
+    .lt-card {
+      background: var(--canvas); border: 1px solid #E5E5EA; border-radius: 18px;
+      padding: 22px 24px; display: flex; flex-direction: column; gap: 16px;
+      transition: transform 0.22s var(--ease-apple), border-color 0.22s ease;
+    }
+    .lt-card:hover { transform: translateY(-2px); border-color: #C6C6CC; }
+
+    .dual-bar-row { display: flex; flex-direction: column; gap: 12px; }
+    .bar-line-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--ink-2); margin-bottom: 5px; }
+    .bar-line-pct { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--ink-pure); }
+    .bar-track { height: 9px; border-radius: var(--r-full); background: #E2E2E7; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: var(--r-full); transition: width 0.55s var(--ease-apple); }
+
+    .lev-table-wrap { overflow-x: auto; border: 1px solid #E5E5EA; border-radius: 16px; }
+    .lev-table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
+    .lev-table th { color: var(--ink-muted); font-weight: 600; padding: 14px 16px; background: var(--canvas); border-bottom: 1px solid #E5E5EA; white-space: nowrap; font-size: 13.5px; }
+    .lev-table td { padding: 15px 16px; border-bottom: 1px solid #ECECEF; white-space: nowrap; color: var(--ink-pure); }
+    .lev-table tr:last-child td { border-bottom: none; }
+
+    .timeline-track { position: relative; display: flex; flex-direction: column; gap: 10px; padding-left: 18px; margin-top: 6px; }
+    .timeline-track::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1.5px; background: #D2D2D7; }
+    .tl-item { position: relative; background: var(--surface); border: 1px solid #E5E5EA; border-radius: 12px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tl-dot { position: absolute; left: -17px; top: 50%; transform: translateY(-50%); width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--canvas); background: var(--ink-pure); }
+    .tl-dot.neg { background: var(--neg); }
+
+    /* ===== LAYER 3: Pale Neutral Holdings & Studio ===== */
+    .chip-row { display: inline-flex; background: #E8E8ED; border-radius: var(--r-full); padding: 3px; gap: 2px; flex-wrap: wrap; }
+    .chip-btn { border: none; background: transparent; color: var(--ink-2); border-radius: var(--r-full); padding: 7px 16px; font-size: 14px; font-weight: 500; }
+    .chip-btn:hover { color: var(--ink-pure); }
+    .chip-btn.is-active { background: var(--surface); color: var(--ink-pure); font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10); }
+
+    .master-detail { display: grid; grid-template-columns: minmax(340px, 410px) minmax(0, 1fr); gap: 24px; align-items: start; }
     .holding-list { display: flex; flex-direction: column; gap: 14px; }
 
-    /* Large, Scannable Monochrome Holding Card */
     .holding-card {
-      width: 100%;
-      text-align: left;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      cursor: pointer;
+      width: 100%; text-align: left; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 16px; padding: 20px 22px;
+      transition: border-color 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), transform 0.2s var(--ease-apple);
+      display: flex; flex-direction: column; gap: 14px; cursor: pointer;
     }
 
-    .holding-card:hover { border-color: #8E8E93; }
-
-    .holding-card.is-selected {
-      border-color: var(--ink-pure);
-      box-shadow: 0 0 0 1px var(--ink-pure);
-    }
+    .holding-card:hover { border-color: #8E8E93; transform: translateY(-2px); }
+    .holding-card:active { transform: scale(0.985); }
+    .holding-card.is-selected { border-color: var(--ink-pure); box-shadow: 0 0 0 1px var(--ink-pure); }
 
     .hc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-
-    .hc-name {
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--ink-pure);
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hc-lev-chip {
-      font-size: 13px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 6px;
-      background: var(--neu-bg);
-      color: var(--ink-pure);
-    }
-
-    .holding-card.is-selected .hc-lev-chip {
-      background: var(--ink-pure);
-      color: #FFFFFF;
-    }
+    .hc-name { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--ink-pure); letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hc-lev-chip { font-size: 13px; font-weight: 700; padding: 2px 9px; border-radius: 6px; background: var(--neu-bg); color: var(--ink-pure); transition: all 0.2s ease; }
+    .holding-card.is-selected .hc-lev-chip { background: var(--ink-pure); color: #FFFFFF; }
 
     .hc-mid { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
     .hc-price-wrap { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -471,182 +576,46 @@
     .hc-pnl { font-family: var(--font-display); font-size: 23px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
     .hc-pnl-pct { font-size: 14px; font-weight: 600; margin-top: 3px; }
 
-    .hc-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid #ECECEF;
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      flex-wrap: wrap;
-    }
-
+    .hc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid #ECECEF; font-size: 13.5px; color: var(--ink-muted); flex-wrap: wrap; }
     .hc-actions { display: flex; gap: 6px; }
 
     .mini-act-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: var(--r-full);
-      padding: 4px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.14s ease;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      border-radius: var(--r-full); padding: 4px 12px; font-size: 13px; font-weight: 600;
     }
-
     .mini-act-btn:hover { background: var(--ink-pure); color: #FFFFFF; border-color: var(--ink-pure); }
 
-    /* ===== Right Contextual Studio (Big Clear Metrics) ===== */
+    /* Right Studio */
     .studio-card { padding: 28px 30px; display: flex; flex-direction: column; gap: 22px; }
-
-    .studio-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      padding-bottom: 20px;
-      border-bottom: 1px solid #E8E8ED;
-    }
-
-    .studio-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(24px, 2.4vw, 30px);
-      font-weight: 700;
-      letter-spacing: -0.028em;
-      color: var(--ink-pure);
-      line-height: 1.15;
-    }
-
-    .studio-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-top: 8px;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink-2);
-    }
-
+    .studio-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid #E8E8ED; }
+    .studio-title { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.028em; color: var(--ink-pure); line-height: 1.15; }
+    .studio-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
     .studio-pnl-box { text-align: right; }
-    .studio-pnl-val {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 2.8vw, 36px);
-      font-weight: 700;
-      letter-spacing: -0.032em;
-      line-height: 1.05;
-    }
+    .studio-pnl-val { font-family: var(--font-display); font-size: clamp(28px, 2.8vw, 36px); font-weight: 700; letter-spacing: -0.032em; line-height: 1.05; }
     .studio-pnl-sub { font-size: 14.5px; font-weight: 500; color: var(--ink-muted); margin-top: 5px; }
 
     .studio-trade-bar { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
-
-    .trade-pill-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-pure);
-      border-radius: var(--r-full);
-      padding: 8px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.16s ease;
-    }
-
-    .trade-pill-btn.buy {
-      background: var(--ink-pure);
-      color: #FFFFFF;
-      border-color: var(--ink-pure);
-    }
+    .trade-pill-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink-pure); border-radius: var(--r-full); padding: 8px 18px; font-size: 14px; font-weight: 600; }
+    .trade-pill-btn.buy { background: var(--ink-pure); color: #FFFFFF; border-color: var(--ink-pure); }
     .trade-pill-btn.buy:hover { background: #333336; }
-
     .trade-pill-btn.sell { background: var(--canvas); color: var(--ink-pure); border-color: var(--border); }
     .trade-pill-btn.sell:hover { background: #E4E4E9; }
-
     .trade-pill-btn.link-style { border: none; background: transparent; color: var(--ink-muted); padding: 8px 8px; }
     .trade-pill-btn.link-style:hover { color: var(--ink-pure); text-decoration: underline; }
 
-    /* Big, High-Contrast 4-Metric Leverage & Exposure Strip */
-    .lev-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      background: var(--canvas);
-      border-radius: 16px;
-      padding: 18px 20px;
-    }
-
+    .lev-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; background: var(--canvas); border-radius: 16px; padding: 18px 20px; }
     .lev-cell-k { font-size: 13px; color: var(--ink-muted); font-weight: 600; }
-    .lev-cell-v {
-      font-family: var(--font-display);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--ink-pure);
-      margin-top: 5px;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-    }
+    .lev-cell-v { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--ink-pure); margin-top: 5px; letter-spacing: -0.025em; line-height: 1.1; }
     .lev-cell-s { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
 
-    /* Clean Monochrome Summary Callout */
-    .insight-box {
-      background: var(--canvas);
-      border-radius: 16px;
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .insight-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 15px;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    .insight-tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: var(--r-full);
-      background: var(--ink-pure);
-      color: #FFFFFF;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .insight-tag.is-light {
-      background: #E2E2E7;
-      color: var(--ink-pure);
-    }
+    .insight-box { background: var(--canvas); border-radius: 16px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .insight-row { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--ink); line-height: 1.6; }
+    .insight-tag { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: var(--r-full); background: var(--ink-pure); color: #FFFFFF; flex-shrink: 0; margin-top: 2px; }
+    .insight-tag.is-light { background: #E2E2E7; color: var(--ink-pure); }
 
     .studio-split-2 { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(0, 1.05fr); gap: 18px; align-items: stretch; }
-
-    .inset-panel {
-      background: var(--canvas);
-      border-radius: 16px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .panel-kicker {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink-pure);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-    }
+    .inset-panel { background: var(--canvas); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; }
+    .panel-kicker { font-size: 15px; font-weight: 700; color: var(--ink-pure); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
     .panel-kicker span, .panel-kicker button { white-space: nowrap; }
 
     .plain-greeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -655,229 +624,101 @@
     .pg-val { font-family: var(--font-display); font-size: clamp(15.5px, 1.25vw, 18.5px); font-weight: 700; color: var(--ink-pure); letter-spacing: -0.025em; line-height: 1.15; white-space: nowrap; }
     .pg-desc { font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; line-height: 1.35; }
 
-    .slider-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      background: var(--surface);
-      border: 1px solid #E5E5EA;
-      border-radius: var(--r-lg);
-      padding: 14px 16px;
-    }
-
-    .slider-field { display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--ink-2); }
-    .slider-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+    .slider-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; background: var(--surface); border: 1px solid #E5E5EA; border-radius: var(--r-lg); padding: 14px 14px; }
+    .slider-field { display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--ink-2); }
+    .slider-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; white-space: nowrap; }
     input[type="range"] { width: 100%; accent-color: var(--ink-pure); cursor: pointer; height: 4px; }
     .band-dark input[type="range"] { accent-color: #FFFFFF; }
 
-    .reset-link {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
+    .reset-link { border: none; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 600; padding: 2px 6px; border-radius: 6px; }
     .reset-link:hover { color: var(--ink-pure); text-decoration: underline; }
 
     .cost-bar-bg { position: relative; height: 12px; border-radius: var(--r-full); background: #E2E2E7; margin: 14px 0 8px; }
     .cost-bar-fill { position: absolute; top: 0; bottom: 0; border-radius: var(--r-full); }
     .cost-marker { position: absolute; top: -5px; width: 3px; height: 22px; border-radius: 2px; background: var(--ink-pure); transform: translateX(-50%); }
 
-    .sentiment-gauges-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .gauge-box { background: var(--canvas); border-radius: 16px; padding: 16px 18px 12px; text-align: center; }
-    .gauge-title { font-size: 15px; font-weight: 700; color: var(--ink-pure); margin-bottom: 4px; }
-
-    .points-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .point-box { background: var(--canvas); border-radius: 14px; padding: 16px 18px; }
-    .point-box-h { font-size: 14.5px; font-weight: 700; margin: 0 0 9px; }
-    .point-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
-
-    /* ===== BAND 3: Pure White Portfolio Look-Through Tracker ===== */
-    .seg-tabs {
-      display: inline-flex;
-      background: #E8E8ED;
-      border-radius: var(--r-full);
-      padding: 3px;
-      gap: 2px;
-      flex-wrap: wrap;
-    }
-
-    .seg-tab {
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      border-radius: var(--r-full);
-      padding: 7px 16px;
-      font-size: 14px;
-      font-weight: 500;
-      transition: all 0.16s ease;
-    }
-
-    .seg-tab:hover { color: var(--ink-pure); }
-    .seg-tab.is-active {
-      background: var(--surface);
-      color: var(--ink-pure);
-      font-weight: 700;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
-    }
-
-    .lt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
-
-    .lt-card {
-      background: var(--canvas);
-      border: 1px solid #E5E5EA;
-      border-radius: 18px;
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .dual-bar-row { display: flex; flex-direction: column; gap: 12px; }
-    .bar-line-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--ink-2); margin-bottom: 5px; }
-    .bar-line-pct { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--ink-pure); }
-    .bar-track { height: 9px; border-radius: var(--r-full); background: #E2E2E7; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: var(--r-full); transition: width 0.3s ease; }
-
-    .lev-table-wrap { overflow-x: auto; border: 1px solid #E5E5EA; border-radius: 16px; }
-    .lev-table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
-    .lev-table th {
-      color: var(--ink-muted);
-      font-weight: 600;
-      padding: 14px 16px;
-      background: var(--canvas);
-      border-bottom: 1px solid #E5E5EA;
-      white-space: nowrap;
-      font-size: 13.5px;
-    }
-    .lev-table td {
-      padding: 15px 16px;
-      border-bottom: 1px solid #ECECEF;
-      white-space: nowrap;
-      color: var(--ink-pure);
-    }
-    .lev-table tr:last-child td { border-bottom: none; }
-
-    .timeline-track { position: relative; display: flex; flex-direction: column; gap: 10px; padding-left: 18px; margin-top: 6px; }
-    .timeline-track::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1.5px; background: #D2D2D7; }
-    .tl-item { position: relative; background: var(--surface); border: 1px solid #E5E5EA; border-radius: 12px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .tl-dot { position: absolute; left: -17px; top: 50%; transform: translateY(-50%); width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--canvas); background: var(--ink-pure); }
-    .tl-dot.neg { background: var(--neg); }
-
-    /* ===== BAND 4: Deep Black Cinematic Stress Test Lab ===== */
+    /* ===== Stress Test Dark Band ===== */
     .preset-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .preset-btn {
-      border: 1px solid var(--border-dark-strong);
-      background: var(--bg-dark-surface);
-      color: var(--ink-dark-2);
-      border-radius: var(--r-full);
-      padding: 8px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.16s ease;
-    }
-
+    .preset-btn { border: 1px solid var(--border-dark-strong); background: var(--bg-dark-surface); color: var(--ink-dark-2); border-radius: var(--r-full); padding: 8px 16px; font-size: 14px; font-weight: 600; }
     .preset-btn:hover { background: var(--bg-dark-elev); color: #FFFFFF; }
     .preset-btn.is-active { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
 
     .stress-body { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.4fr); gap: 20px; align-items: stretch; }
-
-    .stress-controls {
-      background: var(--bg-dark-surface);
-      border: 1px solid var(--border-dark);
-      border-radius: 16px;
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 22px;
-    }
-
+    .stress-controls { background: var(--bg-dark-surface); border: 1px solid var(--border-dark); border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
     .stress-controls .slider-field { color: var(--ink-dark-2); font-size: 14.5px; }
-
     .stress-result-grid { display: flex; flex-direction: column; gap: 14px; }
     .stress-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-
-    .stress-kpi {
-      background: var(--bg-dark-surface);
-      border: 1px solid var(--border-dark);
-      border-radius: 16px;
-      padding: 18px 20px;
-    }
-
+    .stress-kpi { background: var(--bg-dark-surface); border: 1px solid var(--border-dark); border-radius: 16px; padding: 18px 20px; }
     .stress-kpi.is-hero { background: var(--bg-dark-elev); border-color: var(--border-dark-strong); }
     .stress-kpi-k { font-size: 13.5px; color: var(--ink-dark-muted); font-weight: 500; margin-bottom: 6px; }
     .stress-kpi-v { font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.028em; color: #FFFFFF; line-height: 1.1; }
-
     .stress-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .stress-mini { border: 1px solid var(--border-dark); border-radius: 14px; padding: 14px 16px; background: var(--bg-dark-surface); display: flex; flex-direction: column; gap: 6px; }
 
-    .stress-mini {
-      border: 1px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 14px 16px;
-      background: var(--bg-dark-surface);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    /* ===== LAYER 4 & LAYER 5: Market News & Individual Asset News Funnel ===== */
+    .macro-inline-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .macro-chip {
+      display: inline-flex; align-items: baseline; gap: 7px;
+      background: var(--canvas); border: 1px solid #E5E5EA;
+      border-radius: var(--r-full); padding: 6px 14px; font-size: 14px; font-weight: 600;
     }
 
-    /* ===== VIEW 2: Monochrome Newsroom 30-Second Morning Briefing ===== */
-    .brief-hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .news-grid-2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr); gap: 24px; align-items: start; }
 
-    .select-pill {
-      background: var(--bg-dark-elev);
-      border: 1px solid var(--border-dark-strong);
-      border-radius: var(--r-full);
-      padding: 7px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #FFFFFF;
-      outline: none;
+    .catalyst-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .catalyst-box { background: var(--canvas); border-radius: 16px; padding: 18px 20px; }
+    .band-light .catalyst-box { background: var(--surface); border: 1px solid var(--border); }
+    .catalyst-h { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+    .point-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; color: var(--ink); line-height: 1.58; }
+
+    .headline-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .headline-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 13px 16px; border-radius: 14px;
+      background: var(--canvas); border: 1px solid transparent;
+      transition: transform 0.2s var(--ease-apple), border-color 0.2s ease, background-color 0.2s ease;
     }
+    .band-light .headline-row { background: var(--surface); border-color: #E5E5EA; }
+    .headline-row:hover { border-color: var(--ink); transform: translateX(4px); }
 
-    .select-pill option { background: #1D1D1F; color: #FFFFFF; }
+    .hl-left { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .hl-meta { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+    .hl-title { font-size: 14.5px; font-weight: 600; color: var(--ink-pure); line-height: 1.45; }
+    .hl-arrow { font-size: 16px; font-weight: 600; color: var(--ink-muted); flex-shrink: 0; transition: transform 0.2s var(--ease-apple), color 0.2s ease; }
+    .headline-row:hover .hl-arrow { color: var(--ink-pure); transform: translate(2px, -2px); }
 
-    .tldr-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .sentiment-gauges-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .gauge-box { background: var(--canvas); border-radius: 16px; padding: 16px 16px 12px; text-align: center; }
+    .band-light .gauge-box { background: var(--surface); border: 1px solid var(--border); }
+    .gauge-title { font-size: 15px; font-weight: 700; color: var(--ink-pure); margin-bottom: 4px; }
 
-    .tldr-item {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      background: var(--bg-dark-surface);
-      border: 1px solid var(--border-dark);
-      border-radius: 16px;
-      padding: 20px 22px;
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--ink-dark);
-      line-height: 1.6;
-    }
-
-    .tldr-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      color: #000000;
-      font-size: 14px;
-      font-weight: 700;
+    .asset-banner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
+    /* ===== VIEW 2: 30-Second Morning Briefing ===== */
+    .brief-hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .select-pill { background: var(--bg-dark-elev); border: 1px solid var(--border-dark-strong); border-radius: var(--r-full); padding: 7px 16px; font-size: 14px; font-weight: 600; color: #FFFFFF; outline: none; }
+    .select-pill option { background: #1D1D1F; color: #FFFFFF; }
+    .tldr-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .tldr-item { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--bg-dark-surface); border: 1px solid var(--border-dark); border-radius: 16px; padding: 20px 22px; font-size: 16px; font-weight: 500; color: var(--ink-dark); line-height: 1.6; }
+    .tldr-num { width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; color: #000000; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .letter-layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr); gap: 22px; align-items: start; }
     .briefing-stack { display: flex; flex-direction: column; gap: 16px; }
     .brief-card { padding: 24px 28px; }
     .brief-card-h { margin: 0 0 12px; font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-pure); }
     .brief-ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; color: var(--ink); line-height: 1.72; }
     .brief-ul.is-numbered { list-style: none; padding-left: 0; }
-
     .macro-side { display: flex; flex-direction: column; gap: 16px; }
     .macro-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     .macro-pill { background: var(--canvas); border-radius: 14px; padding: 13px 14px; }
@@ -886,55 +727,14 @@
     .manage-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .form-field { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
-
-    .form-input {
-      background: var(--surface);
-      border: 1px solid #D2D2D7;
-      border-radius: 10px;
-      padding: 11px 13px;
-      font-size: 15px;
-      color: var(--ink-pure);
-      outline: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
+    .form-input { background: var(--surface); border: 1px solid #D2D2D7; border-radius: 10px; padding: 11px 13px; font-size: 15px; color: var(--ink-pure); outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
     .form-input:focus { border-color: var(--ink-pure); box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.10); }
-
-    .btn-primary {
-      border: none;
-      border-radius: var(--r-full);
-      background: var(--ink-pure);
-      color: #FFFFFF;
-      padding: 11px 24px;
-      font-size: 14.5px;
-      font-weight: 600;
-      transition: background-color 0.16s ease;
-    }
+    .btn-primary { border: none; border-radius: var(--r-full); background: var(--ink-pure); color: #FFFFFF; padding: 11px 24px; font-size: 14.5px; font-weight: 600; }
     .btn-primary:hover { background: #333336; }
-
-    .btn-ghost {
-      border: 1px solid var(--border);
-      border-radius: var(--r-full);
-      background: var(--surface);
-      color: var(--ink-pure);
-      padding: 8px 16px;
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
+    .btn-ghost { border: 1px solid var(--border); border-radius: var(--r-full); background: var(--surface); color: var(--ink-pure); padding: 8px 16px; font-size: 13.5px; font-weight: 600; }
     .btn-ghost:hover { background: var(--canvas); border-color: var(--ink); }
-
-    .btn-del {
-      border: none;
-      border-radius: var(--r-full);
-      background: var(--neg-bg);
-      color: var(--neg);
-      padding: 5px 12px;
-      font-size: 13px;
-      font-weight: 600;
-    }
+    .btn-del { border: none; border-radius: var(--r-full); background: var(--neg-bg); color: var(--neg); padding: 5px 12px; font-size: 13px; font-weight: 600; }
     .btn-del:hover { background: #F9D7DB; }
-
     .manage-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; border-bottom: 1px solid #ECECEF; flex-wrap: wrap; }
     .manage-row:last-child { border-bottom: none; }
 
@@ -944,29 +744,18 @@
 
     /* ===== Trade Modal ===== */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.50);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 120;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.50);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      z-index: 120; display: flex; align-items: center; justify-content: center; padding: 18px;
+      animation: backdropFadeIn 0.2s ease both;
     }
 
     .modal-card {
-      width: 100%;
-      max-width: 450px;
-      background: var(--surface);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: var(--r-xl);
-      padding: 26px 26px 24px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      width: 100%; max-width: 450px; background: var(--surface);
+      border: 1px solid rgba(0, 0, 0, 0.08); border-radius: var(--r-xl);
+      padding: 26px 26px 24px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+      display: flex; flex-direction: column; gap: 16px;
+      animation: modalPopIn 0.28s var(--ease-spring) both;
     }
 
     .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -974,24 +763,15 @@
     .modal-close:hover { background: #DCDCE2; }
     .modal-preview { background: var(--canvas); border-radius: var(--r-lg); padding: 14px 16px; font-size: 14px; color: var(--ink); line-height: 1.6; }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.92);
-      color: #FFFFFF;
-      padding: 11px 20px;
-      border-radius: var(--r-full);
-      font-size: 14px;
-      font-weight: 600;
-      z-index: 140;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-      white-space: nowrap;
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.92); color: #FFFFFF;
+      padding: 11px 20px; border-radius: var(--r-full);
+      font-size: 14px; font-weight: 600; z-index: 140;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22); white-space: nowrap;
+      animation: panelSwapIn 0.24s var(--ease-apple) both;
     }
 
-    /* Native iOS Translucent Bottom Tab Bar (Mobile only, Monochrome Active) */
     .mobile-dock { display: none; }
 
     /* Semantic Colors Placed LAST so they always win cleanly on both light & dark bands */
@@ -1004,11 +784,8 @@
 
     /* ===== Responsive Breakpoints ===== */
     @media (max-width: 1120px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
-      .master-detail { grid-template-columns: 1fr; }
-      .letter-layout { grid-template-columns: 1fr; }
-      .stress-body { grid-template-columns: 1fr; }
-      .tldr-list { grid-template-columns: 1fr; }
+      .hero-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .master-detail, .news-grid-2, .letter-layout, .stress-body, .tldr-list { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 900px) {
@@ -1020,40 +797,29 @@
       .apple-footer { padding: 16px 16px 20px; }
 
       .mobile-dock {
-        display: flex;
-        position: fixed;
-        left: 0; right: 0; bottom: 0;
-        background: rgba(251, 251, 253, 0.90);
+        display: flex; position: fixed; left: 0; right: 0; bottom: 0;
+        background: rgba(251, 251, 253, 0.92);
         backdrop-filter: saturate(180%) blur(20px);
         -webkit-backdrop-filter: saturate(180%) blur(20px);
         border-top: 1px solid rgba(0, 0, 0, 0.10);
         padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
-        z-index: 90;
-        justify-content: space-around;
-        gap: 4px;
+        z-index: 90; justify-content: space-around; gap: 4px;
       }
 
       .dock-btn {
-        flex: 1;
-        border: none;
-        background: transparent;
-        color: #8E8E93;
-        padding: 4px 4px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        font-size: 11px;
-        font-weight: 500;
-        min-height: 44px;
+        flex: 1; border: none; background: transparent; color: #8E8E93;
+        padding: 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 3px; font-size: 11px; font-weight: 500; min-height: 44px;
       }
 
       .dock-btn.is-active { color: var(--ink-pure); font-weight: 700; }
 
-      .hero-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .hero-tile { padding: 15px 14px; }
-      .hero-tile-v { font-size: 23px; white-space: nowrap; }
+      .equity-chart-stage { padding: 14px 12px 10px; }
+      .eq-tooltip { min-width: 180px; padding: 10px 12px; }
+      .eq-tt-mv { font-size: 18px; }
+      .hero-tiles { gap: 10px; }
+      .hero-tile { padding: 14px 13px; }
+      .hero-tile-v { font-size: 22px; }
       .hero-tile-sub { font-size: 12px; }
       .studio-card, .pad-card, .brief-card { padding: 20px 16px; }
       .holding-card { padding: 17px 16px; }
@@ -1063,7 +829,7 @@
       .hc-price { font-size: 22px; }
       .hc-pnl { font-size: 20px; }
       .lev-cell-v { font-size: 20px; }
-      .studio-split-2, .sentiment-gauges-2, .points-grid-2, .manage-grid, .slider-grid, .stress-kpis, .plain-greeks, .form-grid, .lt-grid {
+      .studio-split-2, .sentiment-gauges-2, .catalyst-grid, .manage-grid, .slider-grid, .stress-kpis, .plain-greeks, .form-grid, .lt-grid {
         grid-template-columns: 1fr;
       }
       .lev-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 16px; }
@@ -1234,7 +1000,7 @@
   </div>
 
   <div class="app-shell">
-    <!-- Sticky Frosted Monochrome Apple Global Navigation Bar -->
+    <!-- Sticky Frosted Monochrome Apple Global Navigation Bar + Reading Progress -->
     <header class="apple-nav">
       <div class="apple-nav-inner">
         <div class="brand-group">
@@ -1251,7 +1017,7 @@
         </div>
 
         <nav class="desktop-nav" aria-label="主導覽">
-          <button class="nav-tab-btn is-active" data-nav="portfolio" type="button">我的持倉</button>
+          <button class="nav-tab-btn is-active" data-nav="portfolio" type="button">總覽首頁</button>
           <button class="nav-tab-btn" data-nav="letter" type="button">早安速報</button>
           <button class="nav-tab-btn" data-nav="manage" type="button">交易管理</button>
         </nav>
@@ -1276,20 +1042,22 @@
           </button>
         </div>
       </div>
+      <div class="scroll-progress-track"><div id="scroll-progress-fill" class="scroll-progress-fill"></div></div>
     </header>
 
     <!-- Main Stage -->
     <main class="main-stage">
-      <!-- ==================== VIEW 1: 我的持倉（黑白灰極簡＋紅綠漲跌） ==================== -->
-      <section id="view-portfolio">
-        <!-- BAND 1: Deep Black Portfolio Hero -->
+      <!-- ==================== VIEW 1: 由大到小收斂主軸（折線圖 → 拆解 → 損益 → 市場新聞 → 資產新聞） ==================== -->
+      <section id="view-portfolio" class="view-entering">
+        <!-- LAYER 1 (MACRO): Deep Black Portfolio Value + Interactive Hover Equity Curve -->
         <div class="band-dark">
           <div class="band-inner">
-            <div class="hero-grid">
+            <div class="hero-top-row">
               <div>
                 <div class="hero-eyebrow">
                   <span>投資組合總淨值</span>
                   <span id="hero-fx-tag" class="hero-fx-tag tabular">USD</span>
+                  <span id="hero-hover-date" class="hero-date-tag tabular hidden"></span>
                 </div>
                 <div id="hero-total-value" class="hero-value tabular">--</div>
                 <div class="hero-substats">
@@ -1298,7 +1066,7 @@
                     <span id="hero-total-pnl" class="hero-stat-num">--</span>
                   </div>
                   <div class="hero-stat-pill tabular">
-                    <span class="hero-stat-label">今日變動</span>
+                    <span id="hero-daily-lbl" class="hero-stat-label">今日損益</span>
                     <span id="hero-daily-pnl" class="hero-stat-num">--</span>
                   </div>
                   <div id="hero-realized-pill" class="hero-stat-pill tabular hidden">
@@ -1308,52 +1076,59 @@
                 </div>
               </div>
 
-              <div class="hero-tiles">
-                <div class="hero-tile is-highlight">
-                  <span class="hero-tile-k">全組合真實槓桿</span>
-                  <span id="hero-leverage" class="hero-tile-v tabular">--</span>
-                  <span id="hero-exposure-sub" class="hero-tile-sub tabular">曝險 --</span>
-                </div>
-                <div class="hero-tile">
-                  <span class="hero-tile-k">恐慌指數 VIX</span>
-                  <span id="hero-vix" class="hero-tile-v tabular">--</span>
-                  <span id="hero-vix-sub" class="hero-tile-sub">載入中</span>
-                </div>
-                <div class="hero-tile">
-                  <span class="hero-tile-k">每日時間流逝</span>
-                  <span id="hero-theta" class="hero-tile-v tabular">--</span>
-                  <span class="hero-tile-sub">選擇權 Theta</span>
-                </div>
-                <div class="hero-tile">
-                  <span class="hero-tile-k">今日健檢</span>
-                  <span id="hero-health-title" class="hero-tile-v" style="font-size:22px;">--</span>
-                  <span id="hero-health-sub" class="hero-tile-sub">--</span>
-                </div>
+              <div class="tf-switch" id="eq-tf-switch" role="group" aria-label="走勢區間">
+                <button class="tf-btn" data-tf="1W" type="button">1W</button>
+                <button class="tf-btn is-active" data-tf="1M" type="button">1M</button>
+                <button class="tf-btn" data-tf="ALL" type="button">全部</button>
+              </div>
+            </div>
+
+            <!-- Interactive Hover Equity Line Chart -->
+            <div class="equity-chart-stage" id="eq-chart-stage">
+              <div class="eq-chart-head tabular">
+                <span id="eq-chart-meta">滑鼠靠近或手指滑動折線，即時檢視當日淨值與損益</span>
+                <span id="eq-chart-range">--</span>
+              </div>
+              <div class="eq-svg-wrap" id="eq-svg-wrap">
+                <div id="eq-tooltip" class="eq-tooltip tabular"></div>
+                <div id="eq-svg-mount"></div>
+              </div>
+            </div>
+
+            <!-- 4-Tile Key Portfolio Pulse -->
+            <div class="hero-tiles">
+              <div class="hero-tile is-highlight reveal is-visible" style="--delay:0ms;">
+                <span class="hero-tile-k">全組合真實槓桿</span>
+                <span id="hero-leverage" class="hero-tile-v tabular">--</span>
+                <span id="hero-exposure-sub" class="hero-tile-sub tabular">曝險 --</span>
+              </div>
+              <div class="hero-tile reveal is-visible" style="--delay:70ms;">
+                <span class="hero-tile-k">恐慌指數 VIX</span>
+                <span id="hero-vix" class="hero-tile-v tabular">--</span>
+                <span id="hero-vix-sub" class="hero-tile-sub">載入中</span>
+              </div>
+              <div class="hero-tile reveal is-visible" style="--delay:140ms;">
+                <span class="hero-tile-k">每日時間流逝</span>
+                <span id="hero-theta" class="hero-tile-v tabular">--</span>
+                <span class="hero-tile-sub">選擇權 Theta</span>
+              </div>
+              <div class="hero-tile reveal is-visible" style="--delay:210ms;">
+                <span class="hero-tile-k">今日健檢</span>
+                <span id="hero-health-title" class="hero-tile-v" style="font-size:22px;">--</span>
+                <span id="hero-health-sub" class="hero-tile-sub">--</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- BAND 2: Pale Neutral Holdings & Studio -->
-        <div class="band-light">
-          <div class="band-inner">
-            <div class="band-header">
-              <h2 class="band-h2">我的持倉</h2>
-              <div id="holding-filters" class="chip-row"></div>
-            </div>
-
-            <div class="master-detail">
-              <div id="holding-list" class="holding-list"></div>
-              <div id="holding-studio" class="card studio-card"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BAND 3: Pure White Portfolio Look-Through -->
+        <!-- LAYER 2 (ALLOCATION & LEVERAGE BREAKDOWN): Pure White -->
         <div class="band-white">
-          <div class="band-inner">
+          <div class="band-inner reveal">
             <div class="band-header">
-              <h2 class="band-h2">Portfolio 透視</h2>
+              <div class="band-title-group">
+                <span class="funnel-step">02</span>
+                <h2 class="band-h2">拆解資產與槓桿</h2>
+              </div>
               <div class="seg-tabs" id="tracker-tabs" role="tablist">
                 <button class="seg-tab is-active" data-tracker="lookthrough" type="button">底層證券</button>
                 <button class="seg-tab" data-tracker="leverage" type="button">槓桿明細</button>
@@ -1364,11 +1139,32 @@
           </div>
         </div>
 
-        <!-- BAND 4: Deep Black Stress Test -->
-        <div class="band-dark">
-          <div class="band-inner">
+        <!-- LAYER 3 (HOLDINGS P&L & STUDIO): Pale Neutral -->
+        <div class="band-light">
+          <div class="band-inner reveal">
             <div class="band-header">
-              <h2 class="band-h2">情境壓力測試</h2>
+              <div class="band-title-group">
+                <span class="funnel-step">03</span>
+                <h2 class="band-h2">各部位損益與操作</h2>
+              </div>
+              <div id="holding-filters" class="chip-row"></div>
+            </div>
+
+            <div class="master-detail">
+              <div id="holding-list" class="holding-list"></div>
+              <div id="holding-studio" class="card studio-card"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 3.5 (STRESS TEST): Deep Black Interactive Lab -->
+        <div class="band-dark">
+          <div class="band-inner reveal">
+            <div class="band-header">
+              <div class="band-title-group">
+                <span class="funnel-step">壓力測試</span>
+                <h2 class="band-h2">情境損益試算</h2>
+              </div>
               <div class="preset-row" id="stress-presets">
                 <button class="preset-btn" data-spot="-10" data-iv="15" type="button">急跌 -10%</button>
                 <button class="preset-btn" data-spot="-5" data-iv="5" type="button">回檔 -5%</button>
@@ -1416,6 +1212,39 @@
             </div>
           </div>
         </div>
+
+        <!-- LAYER 4 (MARKET NEWS & MACRO SENTIMENT): Pure White -->
+        <div class="band-white">
+          <div class="band-inner reveal">
+            <div class="band-header">
+              <div class="band-title-group">
+                <span class="funnel-step">04</span>
+                <h2 class="band-h2">市場新聞與大盤脈絡</h2>
+              </div>
+              <div class="macro-inline-bar tabular">
+                <div class="macro-chip"><span>VIX</span><strong id="home-mkt-vix">--</strong></div>
+                <div class="macro-chip"><span>SPY</span><strong id="home-mkt-spy">--</strong></div>
+                <div class="macro-chip"><span>QQQ</span><strong id="home-mkt-qqq">--</strong></div>
+                <button class="btn-ghost" id="btn-goto-letter" type="button">30 秒早報 →</button>
+              </div>
+            </div>
+            <div id="market-news-body"></div>
+          </div>
+        </div>
+
+        <!-- LAYER 5 (INDIVIDUAL ASSET NEWS & SENTIMENT): Pale Neutral -->
+        <div class="band-light">
+          <div class="band-inner reveal">
+            <div class="band-header">
+              <div class="band-title-group">
+                <span class="funnel-step">05</span>
+                <h2 class="band-h2">個別資產新聞</h2>
+              </div>
+              <div id="asset-news-tabs" class="seg-tabs" role="tablist"></div>
+            </div>
+            <div id="asset-news-body"></div>
+          </div>
+        </div>
       </section>
 
       <!-- ==================== VIEW 2: 30 秒早安速報 ==================== -->
@@ -1450,9 +1279,7 @@
 
               <aside class="macro-side">
                 <div class="card pad-card">
-                  <div class="section-head">
-                    <h3 class="section-title">昨晚大盤</h3>
-                  </div>
+                  <div class="section-head"><h3 class="section-title">昨晚大盤</h3></div>
                   <div class="macro-metrics tabular">
                     <div class="macro-pill">
                       <div style="font-size:13px;color:var(--ink-muted);font-weight:600;">VIX</div>
@@ -1473,9 +1300,7 @@
                 </div>
 
                 <div class="card pad-card">
-                  <div class="section-head">
-                    <h3 class="section-title">大盤散戶 vs 媒體</h3>
-                  </div>
+                  <div class="section-head"><h3 class="section-title">大盤散戶 vs 媒體</h3></div>
                   <div id="macro-divergence" class="insight-box hidden" style="margin-bottom:14px;"></div>
                   <div class="sentiment-gauges-2" style="margin-bottom:14px;">
                     <div class="gauge-box">
@@ -1487,7 +1312,7 @@
                       <div id="macro-gauge-media"></div>
                     </div>
                   </div>
-                  <div id="macro-points" class="points-grid-2"></div>
+                  <div id="macro-points" class="catalyst-grid" style="margin-bottom:0;"></div>
                 </div>
               </aside>
             </div>
@@ -1507,9 +1332,7 @@
           <div class="band-inner">
             <div class="manage-grid">
               <div class="card pad-card">
-                <div class="section-head">
-                  <h3 class="section-title">新增持倉</h3>
-                </div>
+                <div class="section-head"><h3 class="section-title">新增持倉</h3></div>
                 <form id="add-pos-form" class="form-grid">
                   <label class="form-field">
                     <span>資產類別</span>
@@ -1597,7 +1420,7 @@
     <footer class="apple-footer">
       <div class="apple-footer-inner">
         <span>慢波 SlowWave</span>
-        <span>報價與模型試算僅供個人參考</span>
+        <span>報價、走勢與模型試算僅供個人參考</span>
       </div>
     </footer>
   </div>
@@ -1606,10 +1429,9 @@
   <nav class="mobile-dock" aria-label="手機底部導覽">
     <button class="dock-btn is-active" data-nav="portfolio" type="button">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="7" height="9" rx="2" /><rect x="14" y="3" width="7" height="5" rx="2" />
-        <rect x="14" y="12" width="7" height="9" rx="2" /><rect x="3" y="16" width="7" height="5" rx="2" />
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
       </svg>
-      <span>我的持倉</span>
+      <span>總覽首頁</span>
     </button>
     <button class="dock-btn" data-nav="letter" type="button">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1671,7 +1493,7 @@
   <script>
     /*__LIVE_PAYLOAD_START__*/
     let LIVE_PAYLOAD = { version: '', snapshot: {}, positions: [], sentiments: [], move_reasons: {}, reports: [] };
-    const ENCRYPTED_BLOB = {"v": 1, "iter": 200000, "salt": "M7ch30amssk0fCVyD/7yOg==", "iv": "JmWZLNmq6JqCH5cF", "ct": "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", "updated": "2026-12-15 16:45:37"};
+    const ENCRYPTED_BLOB = {"v": 1, "iter": 200000, "salt": "vb4nwuMQ/cabrLbOpj/5sA==", "iv": "mf3zlh359NL/odVS", "ct": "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", "updated": "2026-12-15 16:54:49"};
     /*__LIVE_PAYLOAD_END__*/
 
     const STORAGE_POS_KEY = "slowwave_positions_v3";
@@ -1716,6 +1538,8 @@
     let activeNav = "portfolio";
     let activeFilter = "ALL";
     let activeTrackerTab = "lookthrough";
+    let activeChartTf = "1M";
+    let activeAssetNewsSym = null;
     let selectedPosId = null;
     let selectedReportDate = (LIVE_PAYLOAD.reports[0] || {}).date || "";
     let privacyMode = localStorage.getItem(STORAGE_PRIV_KEY) === "1";
@@ -1723,6 +1547,8 @@
 
     let optSimState = { posId: null, spot: 0, ivPct: 50, dte: 30 };
     let tradeModalState = { posId: null, mode: "BUY" };
+    let latestHeroSum = null;
+    let revealObserver = null;
 
     function getFxRate() {
       const fx = Number(LIVE_PAYLOAD.fx_usd_twd || 32.5);
@@ -1793,6 +1619,13 @@
       el.classList.remove("hidden");
       clearTimeout(window.__swToastTimer);
       window.__swToastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function replaySwapAnim(el) {
+      if (!el) return;
+      el.classList.remove("panel-swap");
+      void el.offsetWidth;
+      el.classList.add("panel-swap");
     }
 
     function escHtml(s) {
@@ -1954,20 +1787,9 @@
       const effectiveLeverage = mv > 0 ? Math.abs(lookthroughExposure) / mv : 0;
 
       return {
-        mv,
-        costBasis,
-        pnl,
-        pnlPct,
-        daily,
-        etfLev: meta.leverage,
-        optionLev,
-        directExposure,
-        lookthroughExposure,
-        effectiveLeverage,
-        underlying: meta.underlying,
-        underlyingName: meta.name,
-        sector: meta.sector,
-        optMetrics,
+        mv, costBasis, pnl, pnlPct, daily,
+        etfLev: meta.leverage, optionLev, directExposure, lookthroughExposure, effectiveLeverage,
+        underlying: meta.underlying, underlyingName: meta.name, sector: meta.sector, optMetrics,
       };
     }
 
@@ -2000,14 +1822,8 @@
 
         if (!byUnderlying[a.underlying]) {
           byUnderlying[a.underlying] = {
-            ticker: a.underlying,
-            name: a.underlyingName,
-            sector: a.sector,
-            mv: 0,
-            netExp: 0,
-            grossExp: 0,
-            pnl: 0,
-            members: [],
+            ticker: a.underlying, name: a.underlyingName, sector: a.sector,
+            mv: 0, netExp: 0, grossExp: 0, pnl: 0, members: [],
           };
         }
         const g = byUnderlying[a.underlying];
@@ -2023,21 +1839,12 @@
       const netLev = totalMv > 0 ? netExposure / totalMv : 0;
 
       return {
-        rows,
-        totalMv,
-        totalCost,
-        totalPnl,
+        rows, totalMv, totalCost, totalPnl,
         totalPnlPct: totalCost > 0 ? (totalPnl / totalCost) * 100 : 0,
         totalDaily,
         dailyPct: (totalMv - totalDaily) > 0 ? (totalDaily / (totalMv - totalDaily)) * 100 : 0,
-        totalRealized,
-        totalTheta,
-        grossExposure,
-        netExposure,
-        effLev,
-        netLev,
-        urgentCount,
-        divergenceCount,
+        totalRealized, totalTheta, grossExposure, netExposure, effLev, netLev,
+        urgentCount, divergenceCount,
         underlyings: Object.values(byUnderlying).sort((x, y) => y.grossExp - x.grossExp),
       };
     }
@@ -2050,7 +1857,277 @@
       return (LIVE_PAYLOAD.move_reasons || {})[(sym || "").toUpperCase()] || null;
     }
 
-    // ===== High-Legibility Monochrome + Red/Green SVG Visuals =====
+    // ===== LAYER 1: Interactive Equity Line Chart with Hover Scrubbing =====
+    function buildActiveEquitySeries(sum) {
+      const raw = Array.isArray(LIVE_PAYLOAD.equity_history) ? LIVE_PAYLOAD.equity_history : [];
+      let pts = raw.map(x => ({ ...x }));
+      if (!pts.length) {
+        pts = [{
+          d: (LIVE_PAYLOAD.snapshot && LIVE_PAYLOAD.snapshot.date) || "2026-12-15",
+          mv: sum.totalMv, cost: sum.totalCost, pnl: sum.totalPnl,
+          daily: sum.totalDaily, dailyPct: sum.dailyPct, real: true,
+        }];
+      } else {
+        // Keep latest point synced to any local Buy/Sell edits!
+        const last = pts[pts.length - 1];
+        const prev = pts.length >= 2 ? pts[pts.length - 2] : null;
+        last.mv = sum.totalMv;
+        last.cost = sum.totalCost;
+        last.pnl = sum.totalPnl;
+        last.daily = sum.totalDaily;
+        last.dailyPct = sum.dailyPct;
+        if (prev && Math.abs(sum.totalMv - sum.totalDaily - prev.mv) > 10) {
+          prev.mv = Math.max(100, sum.totalMv - sum.totalDaily);
+        }
+      }
+
+      if (activeChartTf === "1W") return pts.slice(-7);
+      if (activeChartTf === "1M") return pts.slice(-22);
+      return pts;
+    }
+
+    function setHeroHeaderReadout(sum, hoverPt) {
+      const dateTag = document.getElementById("hero-hover-date");
+      const valEl = document.getElementById("hero-total-value");
+      const pnlEl = document.getElementById("hero-total-pnl");
+      const dailyLbl = document.getElementById("hero-daily-lbl");
+      const dailyEl = document.getElementById("hero-daily-pnl");
+
+      if (hoverPt) {
+        dateTag.textContent = `${hoverPt.d.replace(/-/g, "/")}${hoverPt.real ? " · 實盤" : " · 參考走勢"}`;
+        dateTag.classList.remove("hidden");
+        valEl.textContent = fmtMoney(hoverPt.mv, false);
+        const cumPct = hoverPt.cost > 0 ? (hoverPt.pnl / hoverPt.cost) * 100 : 0;
+        pnlEl.textContent = `${fmtMoney(hoverPt.pnl, true)} (${fmtPct(cumPct, 2)})`;
+        pnlEl.className = `hero-stat-num ${hoverPt.pnl >= 0 ? "up" : "down"}`;
+        dailyLbl.textContent = "當日損益";
+        dailyEl.textContent = `${fmtMoney(hoverPt.daily, true)} (${fmtPct(hoverPt.dailyPct, 2)})`;
+        dailyEl.className = `hero-stat-num ${hoverPt.daily >= 0 ? "up" : "down"}`;
+      } else {
+        dateTag.classList.add("hidden");
+        valEl.textContent = fmtMoney(sum.totalMv, false);
+        pnlEl.textContent = `${fmtMoney(sum.totalPnl, true)} (${fmtPct(sum.totalPnlPct, 2)})`;
+        pnlEl.className = `hero-stat-num ${sum.totalPnl >= 0 ? "up" : "down"}`;
+        dailyLbl.textContent = "今日損益";
+        dailyEl.textContent = `${fmtMoney(sum.totalDaily, true)} (${fmtPct(sum.dailyPct, 2)})`;
+        dailyEl.className = `hero-stat-num ${sum.totalDaily >= 0 ? "up" : "down"}`;
+      }
+    }
+
+    function renderEquityChart(sum) {
+      document.querySelectorAll("#eq-tf-switch .tf-btn").forEach(b => {
+        b.classList.toggle("is-active", b.dataset.tf === activeChartTf);
+      });
+
+      const pts = buildActiveEquitySeries(sum);
+      const mount = document.getElementById("eq-svg-mount");
+      const tt = document.getElementById("eq-tooltip");
+      tt.classList.remove("is-shown");
+
+      if (pts.length < 2) {
+        mount.innerHTML = `<div style="padding:36px;text-align:center;color:var(--ink-dark-muted);">累積更多交易日後將自動繪製完整走勢</div>`;
+        return;
+      }
+
+      const first = pts[0], last = pts[pts.length - 1];
+      const periodChg = last.mv - first.mv;
+      const periodPct = first.mv > 0 ? (periodChg / first.mv) * 100 : 0;
+      const isUp = periodChg >= 0;
+      const strokeCol = isUp ? "#30D158" : "#FF453A";
+      const gradId = `eqGrad_${activeChartTf}`;
+
+      document.getElementById("eq-chart-range").innerHTML =
+        `${first.d.slice(5).replace("-", "/")} – ${last.d.slice(5).replace("-", "/")} ｜ 區間 <strong class="${isUp ? "text-pos" : "text-neg"}">${fmtMoney(periodChg, true)} (${fmtPct(periodPct, 2)})</strong>`;
+
+      const W = 1160, H = 264, padL = 78, padR = 24, padT = 24, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      const vals = pts.map(p => p.mv);
+      const costRef = Number(last.cost || 0);
+      const allY = costRef > 0 ? [...vals, costRef] : vals;
+      let yMin = Math.min(...allY), yMax = Math.max(...allY);
+      const ySpan = Math.max(yMax - yMin, yMax * 0.04, 200);
+      yMin -= ySpan * 0.14;
+      yMax += ySpan * 0.14;
+
+      const xOf = i => padL + (i / (pts.length - 1)) * plotW;
+      const yOf = v => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+
+      const coords = pts.map((p, i) => ({ x: xOf(i), y: yOf(p.mv), pt: p }));
+      const lineD = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${coords[coords.length - 1].x.toFixed(1)},${(H - padB).toFixed(1)} L${coords[0].x.toFixed(1)},${(H - padB).toFixed(1)} Z`;
+
+      // Compute approximate path length for draw-in stroke animation
+      let pathLen = 0;
+      for (let i = 1; i < coords.length; i++) {
+        pathLen += Math.hypot(coords[i].x - coords[i - 1].x, coords[i].y - coords[i - 1].y);
+      }
+
+      // Horizontal subtle gridlines (3 ticks)
+      const yTicks = [yMax - ySpan * 0.14, (yMin + yMax) / 2, yMin + ySpan * 0.14];
+      const yGridSvg = yTicks.map(v => {
+        const yy = yOf(v);
+        return `
+          <line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W - padR}" y2="${yy.toFixed(1)}" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+          <text x="${padL - 10}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="#86868B" font-weight="600" class="tabular">${escHtml(fmtMoneyCompact(v, false))}</text>
+        `;
+      }).join("");
+
+      const costY = costRef > 0 ? yOf(costRef) : null;
+      const costLineSvg = (costY != null && costY >= padT && costY <= H - padB) ? `
+        <line x1="${padL}" y1="${costY.toFixed(1)}" x2="${W - padR}" y2="${costY.toFixed(1)}" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-dasharray="5 5" />
+        <text x="${W - padR}" y="${(costY - 6).toFixed(1)}" text-anchor="end" font-size="11.5" fill="#A1A1A6" font-weight="600">投入成本 ${escHtml(fmtMoneyCompact(costRef, false))}</text>
+      ` : "";
+
+      const xIdxSet = [...new Set([0, Math.floor((pts.length - 1) / 3), Math.floor(((pts.length - 1) * 2) / 3), pts.length - 1])];
+      const xTicksSvg = xIdxSet.map(i =>
+        `<text x="${coords[i].x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#86868B" font-weight="600" class="tabular">${pts[i].d.slice(5).replace("-", "/")}</text>`
+      ).join("");
+
+      const lastC = coords[coords.length - 1];
+      mount.innerHTML = `
+        <svg id="eq-svg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;cursor:crosshair;">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="${strokeCol}" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          ${yGridSvg}
+          ${costLineSvg}
+          <path class="eq-area-path" d="${areaD}" fill="url(#${gradId})" />
+          <path class="eq-line-path" style="--path-len:${Math.ceil(pathLen + 40)};" d="${lineD}" fill="none" stroke="${strokeCol}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${lastC.x.toFixed(1)}" cy="${lastC.y.toFixed(1)}" r="4.5" fill="${strokeCol}" stroke="#000000" stroke-width="2" />
+
+          <!-- Dynamic Hover Crosshair & Marker -->
+          <g id="eq-hover-group" style="opacity:0;transition:opacity 0.12s ease;">
+            <line id="eq-vline" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3" />
+            <circle id="eq-dot-outer" cx="0" cy="0" r="9" fill="rgba(255,255,255,0.16)" />
+            <circle id="eq-dot-inner" cx="0" cy="0" r="5" fill="#FFFFFF" stroke="${strokeCol}" stroke-width="2.5" />
+          </g>
+          ${xTicksSvg}
+          <rect id="eq-hit-rect" x="${padL}" y="${padT - 10}" width="${plotW}" height="${plotH + 20}" fill="transparent" />
+        </svg>
+      `;
+
+      const svgEl = document.getElementById("eq-svg");
+      const hitRect = document.getElementById("eq-hit-rect");
+      const hoverG = document.getElementById("eq-hover-group");
+      const vline = document.getElementById("eq-vline");
+      const dotOut = document.getElementById("eq-dot-outer");
+      const dotIn = document.getElementById("eq-dot-inner");
+      const wrapEl = document.getElementById("eq-svg-wrap");
+
+      function showAtClientX(clientX) {
+        const rect = svgEl.getBoundingClientRect();
+        if (!rect.width) return;
+        const relSvgX = ((clientX - rect.left) / rect.width) * W;
+        const frac = Math.max(0, Math.min(1, (relSvgX - padL) / plotW));
+        const idx = Math.round(frac * (coords.length - 1));
+        const c = coords[idx];
+        const pt = c.pt;
+
+        hoverG.style.opacity = "1";
+        vline.setAttribute("x1", c.x.toFixed(1));
+        vline.setAttribute("x2", c.x.toFixed(1));
+        dotOut.setAttribute("cx", c.x.toFixed(1));
+        dotOut.setAttribute("cy", c.y.toFixed(1));
+        dotIn.setAttribute("cx", c.x.toFixed(1));
+        dotIn.setAttribute("cy", c.y.toFixed(1));
+
+        const cumPct = pt.cost > 0 ? (pt.pnl / pt.cost) * 100 : 0;
+        const dayCls = pt.daily >= 0 ? "text-pos" : "text-neg";
+        const cumCls = pt.pnl >= 0 ? "text-pos" : "text-neg";
+        tt.innerHTML = `
+          <div class="eq-tt-date">
+            <span>${escHtml(pt.d.replace(/-/g, "/"))}</span>
+            <span>${pt.real ? "實盤" : "參考走勢"}</span>
+          </div>
+          <div class="eq-tt-mv">${fmtMoney(pt.mv, false)}</div>
+          <div class="eq-tt-row">
+            <span class="eq-tt-k">當日損益</span>
+            <strong class="${dayCls}">${fmtMoney(pt.daily, true)} (${fmtPct(pt.dailyPct, 2)})</strong>
+          </div>
+          <div class="eq-tt-row">
+            <span class="eq-tt-k">累積損益</span>
+            <strong class="${cumCls}">${fmtMoney(pt.pnl, true)} (${fmtPct(cumPct, 1)})</strong>
+          </div>
+        `;
+
+        // Auto-position tooltip cleanly inside wrap without clipping edges
+        const pxX = (c.x / W) * rect.width;
+        const ttW = tt.offsetWidth || 220;
+        const leftPx = (pxX + ttW + 22 > wrapEl.clientWidth)
+          ? Math.max(8, pxX - ttW - 16)
+          : Math.min(wrapEl.clientWidth - ttW - 8, pxX + 16);
+        tt.style.left = `${leftPx}px`;
+        tt.classList.add("is-shown");
+
+        setHeroHeaderReadout(sum, pt);
+      }
+
+      function clearHover() {
+        hoverG.style.opacity = "0";
+        tt.classList.remove("is-shown");
+        setHeroHeaderReadout(sum, null);
+      }
+
+      hitRect.addEventListener("mousemove", e => showAtClientX(e.clientX));
+      hitRect.addEventListener("mouseenter", e => showAtClientX(e.clientX));
+      hitRect.addEventListener("mouseleave", clearHover);
+      hitRect.addEventListener("touchstart", e => {
+        if (e.touches && e.touches[0]) showAtClientX(e.touches[0].clientX);
+      }, { passive: true });
+      hitRect.addEventListener("touchmove", e => {
+        if (e.touches && e.touches[0]) showAtClientX(e.touches[0].clientX);
+      }, { passive: true });
+      hitRect.addEventListener("touchend", () => setTimeout(clearHover, 1400));
+    }
+
+    // ===== Render Hero Banner =====
+    function renderHeroBanner(sum) {
+      latestHeroSum = sum;
+      const snap = LIVE_PAYLOAD.snapshot || {};
+      document.getElementById("hero-fx-tag").textContent = currency === "TWD"
+        ? `台幣 · 匯率 ${getFxRate().toFixed(2)}`
+        : `USD · 匯率 ${getFxRate().toFixed(2)}`;
+
+      setHeroHeaderReadout(sum, null);
+
+      const realPill = document.getElementById("hero-realized-pill");
+      if (Math.abs(sum.totalRealized) > 0.001) {
+        realPill.classList.remove("hidden");
+        const rEl = document.getElementById("hero-realized-pnl");
+        rEl.textContent = fmtMoney(sum.totalRealized, true);
+        rEl.className = `hero-stat-num ${sum.totalRealized >= 0 ? "up" : "down"}`;
+      } else {
+        realPill.classList.add("hidden");
+      }
+
+      document.getElementById("hero-leverage").textContent = `${sum.effLev.toFixed(2)}x`;
+      document.getElementById("hero-exposure-sub").textContent = `曝險 ${fmtMoneyCompact(sum.grossExposure, false)}`;
+
+      const vix = Number(snap.vix || 0);
+      document.getElementById("hero-vix").textContent = vix ? vix.toFixed(2) : "--";
+      document.getElementById("hero-vix-sub").textContent = `SPY ${fmtPct(snap.spyChg || 0, 2)}`;
+
+      document.getElementById("hero-theta").textContent = sum.totalTheta ? fmtMoney(sum.totalTheta, true) : (currency === "TWD" ? "NT$0" : "$0");
+
+      if (sum.urgentCount > 0) {
+        document.getElementById("hero-health-title").textContent = `${sum.urgentCount} 項急迫`;
+        document.getElementById("hero-health-sub").textContent = "近期到期或財報";
+      } else if (sum.divergenceCount > 0) {
+        document.getElementById("hero-health-title").textContent = `${sum.divergenceCount} 檔背離`;
+        document.getElementById("hero-health-sub").textContent = "無近期到期";
+      } else {
+        document.getElementById("hero-health-title").textContent = "節奏正常";
+        document.getElementById("hero-health-sub").textContent = "無近期異常";
+      }
+
+      renderEquityChart(sum);
+    }
+
+    // ===== Shared Monochrome + Red/Green SVG Visuals =====
     function drawSemiGaugeSVG(valueNorm, displayText, subText, leftLbl, rightLbl, accentColor) {
       const v = Math.max(0, Math.min(1, valueNorm));
       const cx = 110, cy = 96, r = 70;
@@ -2199,448 +2276,8 @@
       `;
     }
 
-    // ===== Render Hero Banner =====
-    function renderHeroBanner(sum) {
-      const snap = LIVE_PAYLOAD.snapshot || {};
-      document.getElementById("hero-fx-tag").textContent = currency === "TWD"
-        ? `台幣 · 匯率 ${getFxRate().toFixed(2)}`
-        : `USD · 匯率 ${getFxRate().toFixed(2)}`;
-      document.getElementById("hero-total-value").textContent = fmtMoney(sum.totalMv, false);
-
-      const pnlEl = document.getElementById("hero-total-pnl");
-      pnlEl.textContent = `${fmtMoney(sum.totalPnl, true)} (${fmtPct(sum.totalPnlPct, 2)})`;
-      pnlEl.className = `hero-stat-num ${sum.totalPnl >= 0 ? "up" : "down"}`;
-
-      const dailyEl = document.getElementById("hero-daily-pnl");
-      dailyEl.textContent = `${fmtMoney(sum.totalDaily, true)} (${fmtPct(sum.dailyPct, 2)})`;
-      dailyEl.className = `hero-stat-num ${sum.totalDaily >= 0 ? "up" : "down"}`;
-
-      const realPill = document.getElementById("hero-realized-pill");
-      if (Math.abs(sum.totalRealized) > 0.001) {
-        realPill.classList.remove("hidden");
-        const rEl = document.getElementById("hero-realized-pnl");
-        rEl.textContent = fmtMoney(sum.totalRealized, true);
-        rEl.className = `hero-stat-num ${sum.totalRealized >= 0 ? "up" : "down"}`;
-      } else {
-        realPill.classList.add("hidden");
-      }
-
-      document.getElementById("hero-leverage").textContent = `${sum.effLev.toFixed(2)}x`;
-      document.getElementById("hero-exposure-sub").textContent = `曝險 ${fmtMoneyCompact(sum.grossExposure, false)}`;
-
-      const vix = Number(snap.vix || 0);
-      document.getElementById("hero-vix").textContent = vix ? vix.toFixed(2) : "--";
-      document.getElementById("hero-vix-sub").textContent = `SPY ${fmtPct(snap.spyChg || 0, 2)}`;
-
-      document.getElementById("hero-theta").textContent = sum.totalTheta ? fmtMoney(sum.totalTheta, true) : (currency === "TWD" ? "NT$0" : "$0");
-
-      if (sum.urgentCount > 0) {
-        document.getElementById("hero-health-title").textContent = `${sum.urgentCount} 項急迫`;
-        document.getElementById("hero-health-sub").textContent = "近期到期或財報";
-      } else if (sum.divergenceCount > 0) {
-        document.getElementById("hero-health-title").textContent = `${sum.divergenceCount} 檔背離`;
-        document.getElementById("hero-health-sub").textContent = "無近期到期";
-      } else {
-        document.getElementById("hero-health-title").textContent = "節奏正常";
-        document.getElementById("hero-health-sub").textContent = "無近期異常";
-      }
-    }
-
-    // ===== Render Holdings Spine (Big, Crisp, Minimal) =====
-    function renderHoldingsSpine(sum) {
-      const counts = {
-        ALL: positions.length,
-        STOCK: positions.filter(p => p.asset_type === "STOCK").length,
-        OPTION: positions.filter(p => p.asset_type === "OPTION").length,
-        FUTURE: positions.filter(p => p.asset_type === "FUTURE").length,
-      };
-      const chips = [
-        { k: "ALL", l: `全部 ${counts.ALL}` },
-        ...(counts.STOCK ? [{ k: "STOCK", l: `美股 ${counts.STOCK}` }] : []),
-        ...(counts.OPTION ? [{ k: "OPTION", l: `選擇權 ${counts.OPTION}` }] : []),
-        ...(counts.FUTURE ? [{ k: "FUTURE", l: `期貨 ${counts.FUTURE}` }] : []),
-      ];
-
-      const fBox = document.getElementById("holding-filters");
-      fBox.innerHTML = chips.map(c => `<button type="button" class="chip-btn ${activeFilter === c.k ? "is-active" : ""}" data-filter="${c.k}">${c.l}</button>`).join("");
-      fBox.querySelectorAll(".chip-btn").forEach(b => {
-        b.addEventListener("click", () => {
-          activeFilter = b.dataset.filter;
-          renderAll();
-        });
-      });
-
-      const filteredRows = activeFilter === "ALL" ? sum.rows : sum.rows.filter(x => x.pos.asset_type === activeFilter);
-      if (!selectedPosId || !filteredRows.some(x => x.pos.id === selectedPosId)) {
-        selectedPosId = (filteredRows[0] || sum.rows[0] || {}).pos?.id || null;
-      }
-
-      const listEl = document.getElementById("holding-list");
-      if (!filteredRows.length) {
-        listEl.innerHTML = `<div class="card" style="padding:28px;text-align:center;color:var(--ink-muted);font-size:15px;">目前無此分類持倉</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filteredRows.map(({ pos: p, a }) => {
-        const isSel = p.id === selectedPosId;
-        const chg = Number(p.change_pct || 0);
-        const chgCls = chg > 0 ? "text-pos" : (chg < 0 ? "text-neg" : "text-muted");
-        const footInfo = p.asset_type === "OPTION"
-          ? `${fmtQtyShort(p)} · 剩 ${p.dte} 天 · IV ${p.iv ? (p.iv * 100).toFixed(0) + "%" : "--"}`
-          : `${fmtQtyShort(p)} · 均價 ${fmtQuote(p.avg_cost)}`;
-
-        return `
-          <div class="holding-card ${isSel ? "is-selected" : ""}" data-pos-id="${p.id}" role="button" tabindex="0">
-            <div class="hc-top">
-              <div class="hc-name">
-                <span>${escHtml(shortTitleOf(p))}</span>
-                <span class="hc-lev-chip tabular">${a.effectiveLeverage.toFixed(1)}x</span>
-              </div>
-              <span style="font-size:13px;font-weight:600;color:var(--ink-muted);white-space:nowrap;flex-shrink:0;" class="tabular">曝險 ${fmtMoneyCompact(Math.abs(a.lookthroughExposure), false)}</span>
-            </div>
-            <div class="hc-mid tabular">
-              <div class="hc-price-wrap">
-                <span class="hc-price">${fmtQuote(p.last_price)}</span>
-                <span class="hc-chg ${chgCls}">${fmtPct(chg, 2)}</span>
-              </div>
-              <div class="hc-pnl-wrap">
-                <div class="hc-pnl ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.pnl, true)}</div>
-                <div class="hc-pnl-pct ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtPct(a.pnlPct, 1)}</div>
-              </div>
-            </div>
-            <div class="hc-foot tabular">
-              <span>${escHtml(footInfo)}</span>
-              <div class="hc-actions">
-                <button class="mini-act-btn" data-trade-id="${p.id}" data-trade-mode="BUY" type="button">買入</button>
-                <button class="mini-act-btn" data-trade-id="${p.id}" data-trade-mode="SELL" type="button">賣出</button>
-                <button class="mini-act-btn" data-trade-id="${p.id}" data-trade-mode="EDIT" type="button">調整</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      listEl.querySelectorAll(".holding-card").forEach(card => {
-        card.addEventListener("click", e => {
-          if (e.target.closest("[data-trade-id]")) return;
-          selectedPosId = Number(card.dataset.posId);
-          renderAll();
-          if (window.innerWidth <= 900) {
-            document.getElementById("holding-studio").scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
-      });
-
-      listEl.querySelectorAll("[data-trade-id]").forEach(btn => {
-        btn.addEventListener("click", e => {
-          e.stopPropagation();
-          openTradeModal(Number(btn.dataset.tradeId), btn.dataset.tradeMode);
-        });
-      });
-    }
-
-    // ===== Render Right Studio (Large Metrics, Zero Visual Clutter) =====
-    function renderHoldingStudio(sum) {
-      const studio = document.getElementById("holding-studio");
-      const row = sum.rows.find(x => x.pos.id === selectedPosId) || sum.rows[0];
-      if (!row) {
-        studio.innerHTML = `<div style="padding:36px;text-align:center;color:var(--ink-muted);font-size:15px;">請先新增持倉部位</div>`;
-        return;
-      }
-
-      const { pos: p, a } = row;
-      const sent = getSentimentForSymbol(p.symbol);
-      const mr = getMoveReasonForSymbol(p.symbol);
-      const isOpt = p.asset_type === "OPTION";
-      const chg = Number(p.change_pct || 0);
-      const hasDiv = sent && Math.abs((sent.retail || 0) - (sent.media || 0)) >= 0.5;
-
-      if (isOpt && optSimState.posId !== p.id) {
-        optSimState = {
-          posId: p.id,
-          spot: Number(p.underlying_price || p.strike),
-          ivPct: Math.round((p.iv || 0.5) * 100),
-          dte: Math.max(1, Number(p.dte || 14)),
-        };
-      }
-
-      let diagText = "";
-      if (isOpt && a.optMetrics) {
-        const distTxt = a.optMetrics.beDistPct >= 0 ? `需漲 +${a.optMetrics.beDistPct.toFixed(1)}%` : `已過回本 ${Math.abs(a.optMetrics.beDistPct).toFixed(1)}%`;
-        diagText = `穿透 ${a.underlying} 真實槓桿 ${a.effectiveLeverage.toFixed(1)} 倍，距回本價 ${fmtQuote(a.optMetrics.breakeven)} ${distTxt}，剩 ${p.dte} 天。`;
-      } else {
-        const toCost = ((p.avg_cost - p.last_price) / Math.max(p.last_price, 0.01)) * 100;
-        diagText = toCost > 0
-          ? `內建 ${Math.abs(a.etfLev).toFixed(1)}x 槓桿（底層 ${a.underlying}），距成本均價 ${fmtQuote(p.avg_cost)} 約需反彈 +${toCost.toFixed(1)}%。`
-          : `內建 ${Math.abs(a.etfLev).toFixed(1)}x 槓桿（底層 ${a.underlying}），現價高於均價 +${Math.abs(toCost).toFixed(1)}%。`;
-      }
-
-      let coreBlockHtml = "";
-      if (isOpt) {
-        const baseSpot = Number(p.underlying_price || p.strike);
-        const minSpot = Math.max(1, baseSpot * 0.65).toFixed(1);
-        const maxSpot = (baseSpot * 1.45).toFixed(1);
-        const stepSpot = Math.max(0.1, baseSpot * 0.005).toFixed(2);
-        const maxIv = Math.max(220, Math.ceil((p.iv || 0.5) * 150));
-        const maxDte = Math.max(365, Math.ceil((p.dte || 90) * 1.15));
-
-        coreBlockHtml = `
-          <div class="studio-split-2">
-            <div class="inset-panel">
-              <div class="panel-kicker">
-                <span>模型勝率與指標</span>
-                <span id="opt-dte-pill" class="pill pill-neu tabular">剩 ${optSimState.dte} 天</span>
-              </div>
-              <div id="opt-winrate-gauge"></div>
-              <div id="opt-plain-greeks" class="plain-greeks"></div>
-            </div>
-            <div class="inset-panel">
-              <div class="panel-kicker">
-                <span>到期與 T+0 收益曲線</span>
-                <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-muted);">
-                  <span><strong style="color:#000000;">—</strong> 到期</span>
-                  <span><strong style="color:#6E6E73;">--</strong> T+0</span>
-                  <button id="btn-opt-reset" class="reset-link" type="button">重置</button>
-                </div>
-              </div>
-              <div id="opt-payoff-wrap"></div>
-              <div class="slider-grid tabular">
-                <label class="slider-field">
-                  <div class="slider-label-row"><span>正股價</span><strong id="sim-spot-lbl" style="font-size:15px;color:var(--ink-pure);">$${optSimState.spot.toFixed(2)}</strong></div>
-                  <input id="sim-spot" type="range" min="${minSpot}" max="${maxSpot}" step="${stepSpot}" value="${optSimState.spot}" />
-                </label>
-                <label class="slider-field">
-                  <div class="slider-label-row"><span>波動 IV</span><strong id="sim-iv-lbl" style="font-size:15px;color:var(--ink-pure);">${optSimState.ivPct}%</strong></div>
-                  <input id="sim-iv" type="range" min="10" max="${maxIv}" step="1" value="${optSimState.ivPct}" />
-                </label>
-                <label class="slider-field">
-                  <div class="slider-label-row"><span>剩餘天數</span><strong id="sim-dte-lbl" style="font-size:15px;color:var(--ink-pure);">${optSimState.dte} 天</strong></div>
-                  <input id="sim-dte" type="range" min="1" max="${maxDte}" step="1" value="${optSimState.dte}" />
-                </label>
-              </div>
-            </div>
-          </div>
-        `;
-      } else {
-        const lowRef = Math.min(p.last_price, p.avg_cost) * 0.88;
-        const highRef = Math.max(p.last_price, p.avg_cost) * 1.12;
-        const posPct = ((p.last_price - lowRef) / (highRef - lowRef)) * 100;
-        const costPct = ((p.avg_cost - lowRef) / (highRef - lowRef)) * 100;
-        const fillLeft = Math.min(posPct, costPct);
-        const fillWidth = Math.max(2, Math.abs(posPct - costPct));
-        const fillColor = p.last_price >= p.avg_cost ? "var(--pos)" : "var(--neg)";
-
-        coreBlockHtml = `
-          <div class="studio-split-2">
-            <div class="inset-panel">
-              <div class="panel-kicker">
-                <span>現價與成本距離</span>
-                <span class="pill ${a.pnl >= 0 ? "pill-pos" : "pill-neg"} tabular">${fmtPct(a.pnlPct, 1)}</span>
-              </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:14.5px;color:var(--ink-2);" class="tabular">
-                  <span>現價 <strong style="color:var(--ink-pure);">${fmtQuote(p.last_price)}</strong></span>
-                  <span>均價 <strong style="color:var(--ink-pure);">${fmtQuote(p.avg_cost)}</strong></span>
-                </div>
-                <div class="cost-bar-bg">
-                  <div class="cost-bar-fill" style="left:${fillLeft.toFixed(1)}%;width:${fillWidth.toFixed(1)}%;background:${fillColor};"></div>
-                  <div class="cost-marker" style="left:${costPct.toFixed(1)}%;" title="成本均價"></div>
-                </div>
-                <div class="plain-greeks" style="margin-top:14px;">
-                  <div class="pg-item">
-                    <div class="pg-title">帳面市值</div>
-                    <div class="pg-val tabular">${fmtMoney(a.mv, false)}</div>
-                    <div class="pg-desc">成本 ${fmtMoney(a.costBasis, false)}</div>
-                  </div>
-                  <div class="pg-item">
-                    <div class="pg-title">今日損益</div>
-                    <div class="pg-val tabular ${a.daily >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.daily, true)}</div>
-                    <div class="pg-desc">${fmtPct(chg, 2)}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="inset-panel">
-              <div class="panel-kicker">
-                <span>隱含波動率 (IV)</span>
-                <span class="pill pill-neu tabular">${p.iv ? (p.iv * 100).toFixed(1) + "%" : "--"}</span>
-              </div>
-              <div>${drawIvHistorySVG(p.iv_history, p.iv ? p.iv * 100 : null)}</div>
-            </div>
-          </div>
-        `;
-      }
-
-      let sentHtml = "";
-      if (sent) {
-        const retColor = sent.retail >= 0.15 ? "#18793A" : (sent.retail <= -0.15 ? "#D70015" : "#6E6E73");
-        const medColor = sent.media >= 0.15 ? "#18793A" : (sent.media <= -0.15 ? "#D70015" : "#6E6E73");
-        sentHtml = `
-          <div>
-            <div class="section-head" style="margin-bottom:12px;">
-              <h3 class="section-title">${escHtml(p.symbol)} 散戶 vs 媒體多空</h3>
-              ${hasDiv ? `<span class="pill pill-ink">散戶與媒體背離</span>` : `<span class="pill pill-neu">情緒一致</span>`}
-            </div>
-            <div class="sentiment-gauges-2" style="margin-bottom:14px;">
-              <div class="gauge-box">
-                <div class="gauge-title">社群散戶</div>
-                ${drawSemiGaugeSVG((sent.retail + 1) / 2, (sent.retail >= 0 ? "+" : "") + sent.retail.toFixed(2), sent.retail >= 0.2 ? "偏多" : (sent.retail <= -0.2 ? "偏空" : "觀望"), "極空", "極多", retColor)}
-              </div>
-              <div class="gauge-box">
-                <div class="gauge-title">財經媒體</div>
-                ${drawSemiGaugeSVG((sent.media + 1) / 2, (sent.media >= 0 ? "+" : "") + sent.media.toFixed(2), sent.media >= 0.2 ? "偏多" : (sent.media <= -0.2 ? "偏空" : "中性"), "極空", "極多", medColor)}
-              </div>
-            </div>
-            <div class="points-grid-2">
-              <div class="point-box">
-                <h4 class="point-box-h text-pos">多方觀點</h4>
-                <ul class="point-list">${(sent.bull || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
-              </div>
-              <div class="point-box">
-                <h4 class="point-box-h text-neg">空方觀點</h4>
-                <ul class="point-list">${(sent.bear || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      const ivHistBlock = isOpt ? `
-        <div class="inset-panel">
-          <div class="panel-kicker">
-            <span>歷史隱含波動率 (IV)</span>
-            <span class="pill pill-neu tabular">${p.iv ? (p.iv * 100).toFixed(1) + "%" : "--"}</span>
-          </div>
-          ${drawIvHistorySVG(p.iv_history, p.iv ? p.iv * 100 : null)}
-        </div>
-      ` : "";
-
-      studio.innerHTML = `
-        <div class="studio-header">
-          <div>
-            <h2 class="studio-title">${escHtml(fullTitleOf(p))}</h2>
-            <div class="studio-meta tabular">
-              <span>${escHtml(fmtQtyLabel(p))}</span>
-              <span>均價 ${fmtQuote(p.avg_cost)}</span>
-              <span>現價 ${fmtQuote(p.last_price)}</span>
-              ${isOpt ? `<span>正股 ${fmtQuote(p.underlying_price)}</span>` : ""}
-            </div>
-            <div class="studio-trade-bar">
-              <button class="trade-pill-btn buy" id="st-btn-buy" type="button">買入加碼</button>
-              <button class="trade-pill-btn sell" id="st-btn-sell" type="button">賣出減碼</button>
-              <button class="trade-pill-btn link-style" id="st-btn-edit" type="button">校正股數均價</button>
-            </div>
-          </div>
-          <div class="studio-pnl-box tabular">
-            <div class="studio-pnl-val ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.pnl, true)}</div>
-            <div class="studio-pnl-sub">累積 ${fmtPct(a.pnlPct, 1)} ｜ 今日 <span class="${a.daily >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.daily, true)}</span></div>
-          </div>
-        </div>
-
-        <div class="lev-strip tabular">
-          <div>
-            <div class="lev-cell-k">底層證券</div>
-            <div class="lev-cell-v">${escHtml(a.underlying)}</div>
-            <div class="lev-cell-s">${escHtml(a.sector)}</div>
-          </div>
-          <div>
-            <div class="lev-cell-k">ETF 槓桿</div>
-            <div class="lev-cell-v">${a.etfLev.toFixed(1)}x</div>
-            <div class="lev-cell-s">${isOpt ? "總槓桿 " + a.effectiveLeverage.toFixed(1) + "x" : "內建倍數"}</div>
-          </div>
-          <div>
-            <div class="lev-cell-k">${isOpt ? "選擇權槓桿" : "帳面市值"}</div>
-            <div class="lev-cell-v">${isOpt ? a.optionLev.toFixed(1) + "x" : fmtMoneyCompact(a.mv, false)}</div>
-            <div class="lev-cell-s">${isOpt ? "Delta 放大" : "資金佔比 " + ((a.mv / Math.max(sum.totalMv, 1)) * 100).toFixed(1) + "%"}</div>
-          </div>
-          <div>
-            <div class="lev-cell-k">實質曝險</div>
-            <div class="lev-cell-v">${fmtMoneyCompact(Math.abs(a.lookthroughExposure), false)}</div>
-            <div class="lev-cell-s">佔組合 ${((Math.abs(a.lookthroughExposure) / Math.max(sum.grossExposure, 1)) * 100).toFixed(1)}%</div>
-          </div>
-        </div>
-
-        <div class="insight-box">
-          <div class="insight-row">
-            <span class="insight-tag">健檢</span>
-            <span>${escHtml(diagText)}</span>
-          </div>
-          <div class="insight-row">
-            <span class="insight-tag is-light">動因</span>
-            <span>${escHtml((mr && mr.text) ? mr.text : "待下次排程更新個股歸因。")}</span>
-          </div>
-        </div>
-
-        ${coreBlockHtml}
-        ${sentHtml}
-        ${ivHistBlock}
-      `;
-
-      document.getElementById("st-btn-buy").addEventListener("click", () => openTradeModal(p.id, "BUY"));
-      document.getElementById("st-btn-sell").addEventListener("click", () => openTradeModal(p.id, "SELL"));
-      document.getElementById("st-btn-edit").addEventListener("click", () => openTradeModal(p.id, "EDIT"));
-
-      if (isOpt) {
-        updateOptionStudioVisuals(p);
-        const spEl = document.getElementById("sim-spot");
-        const ivEl = document.getElementById("sim-iv");
-        const dtEl = document.getElementById("sim-dte");
-        const onSlide = () => {
-          optSimState.spot = Number(spEl.value);
-          optSimState.ivPct = Number(ivEl.value);
-          optSimState.dte = Number(dtEl.value);
-          updateOptionStudioVisuals(p);
-        };
-        spEl.addEventListener("input", onSlide);
-        ivEl.addEventListener("input", onSlide);
-        dtEl.addEventListener("input", onSlide);
-        document.getElementById("btn-opt-reset").addEventListener("click", () => {
-          optSimState = { posId: p.id, spot: Number(p.underlying_price || p.strike), ivPct: Math.round((p.iv || 0.5) * 100), dte: Math.max(1, Number(p.dte || 14)) };
-          spEl.value = optSimState.spot; ivEl.value = optSimState.ivPct; dtEl.value = optSimState.dte;
-          updateOptionStudioVisuals(p);
-        });
-      }
-    }
-
-    function updateOptionStudioVisuals(opt) {
-      const S = optSimState.spot, iv = optSimState.ivPct / 100, dte = optSimState.dte;
-      document.getElementById("sim-spot-lbl").textContent = `$${S.toFixed(2)}`;
-      document.getElementById("sim-iv-lbl").textContent = `${optSimState.ivPct}%`;
-      document.getElementById("sim-dte-lbl").textContent = `${dte} 天`;
-      document.getElementById("opt-dte-pill").textContent = `剩 ${dte} 天`;
-
-      const m = bsMetrics(S, opt.strike, dte, iv, opt.option_right || "CALL", opt.avg_cost, opt.quantity, opt.multiplier || 100);
-      const gaugeColor = m.pop >= 50 ? "#18793A" : "#1D1D1F";
-      const tierTxt = m.pop >= 55 ? "勝率佔優" : (m.pop >= 30 ? "平衡結構" : "低勝率高賠率");
-
-      document.getElementById("opt-winrate-gauge").innerHTML = drawSemiGaugeSVG(m.pop / 100, `${m.pop.toFixed(1)}%`, `${tierTxt} · 價內 ${m.itmProb.toFixed(1)}%`, "0%", "100%", gaugeColor);
-      document.getElementById("opt-plain-greeks").innerHTML = `
-        <div class="pg-item">
-          <div class="pg-title">Delta 連動</div>
-          <div class="pg-val tabular">${fmtMoney(m.totalDeltaShares, true)}</div>
-          <div class="pg-desc">正股漲 $1</div>
-        </div>
-        <div class="pg-item">
-          <div class="pg-title">每日 Theta</div>
-          <div class="pg-val tabular ${m.totalThetaDay >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(m.totalThetaDay, true)}</div>
-          <div class="pg-desc">每日時間耗損</div>
-        </div>
-        <div class="pg-item">
-          <div class="pg-title">Vega 波動</div>
-          <div class="pg-val tabular">${fmtMoney(m.totalVega1Pct, true)}</div>
-          <div class="pg-desc">IV 每升 1%</div>
-        </div>
-        <div class="pg-item">
-          <div class="pg-title">回本價</div>
-          <div class="pg-val tabular">${fmtQuote(m.breakeven)}</div>
-          <div class="pg-desc">距現價 ${fmtPct(m.beDistPct, 1)}</div>
-        </div>
-      `;
-      document.getElementById("opt-payoff-wrap").innerHTML = drawPayoffSVG(opt, S, iv, dte);
-    }
-
-    // ===== Complete Portfolio Tracker Band (Monochrome + Large Type) =====
-    function renderTrackerCard(sum) {
+    // ===== LAYER 2: Portfolio Breakdown & Leverage =====
+    function renderTrackerCard(sum, animate = false) {
       const box = document.getElementById("tracker-body");
       document.querySelectorAll("#tracker-tabs .seg-tab").forEach(b => {
         b.classList.toggle("is-active", b.dataset.tracker === activeTrackerTab);
@@ -2690,13 +2327,7 @@
             <table class="lev-table tabular">
               <thead>
                 <tr>
-                  <th>持倉部位</th>
-                  <th>底層</th>
-                  <th>帳面市值（佔比）</th>
-                  <th>ETF 槓桿</th>
-                  <th>選擇權槓桿</th>
-                  <th>總真實槓桿</th>
-                  <th>實質曝險（佔比）</th>
+                  <th>持倉部位</th><th>底層</th><th>帳面市值（佔比）</th><th>ETF 槓桿</th><th>選擇權槓桿</th><th>總真實槓桿</th><th>實質曝險（佔比）</th>
                 </tr>
               </thead>
               <tbody>
@@ -2718,8 +2349,7 @@
                 <tr style="background:var(--canvas);font-weight:700;">
                   <td colspan="2">全組合合計</td>
                   <td>${fmtMoney(sum.totalMv, false)} (100%)</td>
-                  <td>—</td>
-                  <td>—</td>
+                  <td>—</td><td>—</td>
                   <td style="font-size:17px;">${sum.effLev.toFixed(2)}x</td>
                   <td>${fmtMoney(sum.grossExposure, false)} (100%)</td>
                 </tr>
@@ -2780,6 +2410,561 @@
           </div>
         `;
       }
+      if (animate) replaySwapAnim(box);
+    }
+
+    // ===== LAYER 3: Holdings Spine & Focused P&L Studio =====
+    function renderHoldingsSpine(sum) {
+      const counts = {
+        ALL: positions.length,
+        STOCK: positions.filter(p => p.asset_type === "STOCK").length,
+        OPTION: positions.filter(p => p.asset_type === "OPTION").length,
+        FUTURE: positions.filter(p => p.asset_type === "FUTURE").length,
+      };
+      const chips = [
+        { k: "ALL", l: `全部 ${counts.ALL}` },
+        ...(counts.STOCK ? [{ k: "STOCK", l: `美股 ${counts.STOCK}` }] : []),
+        ...(counts.OPTION ? [{ k: "OPTION", l: `選擇權 ${counts.OPTION}` }] : []),
+        ...(counts.FUTURE ? [{ k: "FUTURE", l: `期貨 ${counts.FUTURE}` }] : []),
+      ];
+
+      const fBox = document.getElementById("holding-filters");
+      fBox.innerHTML = chips.map(c => `<button type="button" class="chip-btn ${activeFilter === c.k ? "is-active" : ""}" data-filter="${c.k}">${c.l}</button>`).join("");
+      fBox.querySelectorAll(".chip-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          activeFilter = b.dataset.filter;
+          renderAll();
+          replaySwapAnim(document.getElementById("holding-list"));
+        });
+      });
+
+      const filteredRows = activeFilter === "ALL" ? sum.rows : sum.rows.filter(x => x.pos.asset_type === activeFilter);
+      if (!selectedPosId || !filteredRows.some(x => x.pos.id === selectedPosId)) {
+        selectedPosId = (filteredRows[0] || sum.rows[0] || {}).pos?.id || null;
+      }
+
+      const listEl = document.getElementById("holding-list");
+      if (!filteredRows.length) {
+        listEl.innerHTML = `<div class="card" style="padding:28px;text-align:center;color:var(--ink-muted);font-size:15px;">目前無此分類持倉</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredRows.map(({ pos: p, a }) => {
+        const isSel = p.id === selectedPosId;
+        const chg = Number(p.change_pct || 0);
+        const chgCls = chg > 0 ? "text-pos" : (chg < 0 ? "text-neg" : "text-muted");
+        const footInfo = p.asset_type === "OPTION"
+          ? `${fmtQtyShort(p)} · 剩 ${p.dte} 天 · IV ${p.iv ? (p.iv * 100).toFixed(0) + "%" : "--"}`
+          : `${fmtQtyShort(p)} · 均價 ${fmtQuote(p.avg_cost)}`;
+
+        return `
+          <div class="holding-card ${isSel ? "is-selected" : ""}" data-pos-id="${p.id}" role="button" tabindex="0">
+            <div class="hc-top">
+              <div class="hc-name">
+                <span>${escHtml(shortTitleOf(p))}</span>
+                <span class="hc-lev-chip tabular">${a.effectiveLeverage.toFixed(1)}x</span>
+              </div>
+              <span style="font-size:13px;font-weight:600;color:var(--ink-muted);white-space:nowrap;flex-shrink:0;" class="tabular">曝險 ${fmtMoneyCompact(Math.abs(a.lookthroughExposure), false)}</span>
+            </div>
+            <div class="hc-mid tabular">
+              <div class="hc-price-wrap">
+                <span class="hc-price">${fmtQuote(p.last_price)}</span>
+                <span class="hc-chg ${chgCls}">${fmtPct(chg, 2)}</span>
+              </div>
+              <div class="hc-pnl-wrap">
+                <div class="hc-pnl ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.pnl, true)}</div>
+                <div class="hc-pnl-pct ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtPct(a.pnlPct, 1)}</div>
+              </div>
+            </div>
+            <div class="hc-foot tabular">
+              <span>${escHtml(footInfo)}</span>
+              <div class="hc-actions">
+                <button class="mini-act-btn" data-trade-id="${p.id}" data-trade-mode="BUY" type="button">買入</button>
+                <button class="mini-act-btn" data-trade-id="${p.id}" data-trade-mode="SELL" type="button">賣出</button>
+                <button class="mini-act-btn" data-trade-id="${p.id}" data-trade-mode="EDIT" type="button">調整</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".holding-card").forEach(card => {
+        card.addEventListener("click", e => {
+          if (e.target.closest("[data-trade-id]")) return;
+          selectedPosId = Number(card.dataset.posId);
+          const latestSum = calcPortfolioSummary();
+          renderHoldingsSpine(latestSum);
+          renderHoldingStudio(latestSum, true);
+          if (window.innerWidth <= 900) {
+            document.getElementById("holding-studio").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      listEl.querySelectorAll("[data-trade-id]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          openTradeModal(Number(btn.dataset.tradeId), btn.dataset.tradeMode);
+        });
+      });
+    }
+
+    function renderHoldingStudio(sum, animate = false) {
+      const studio = document.getElementById("holding-studio");
+      const row = sum.rows.find(x => x.pos.id === selectedPosId) || sum.rows[0];
+      if (!row) {
+        studio.innerHTML = `<div style="padding:36px;text-align:center;color:var(--ink-muted);font-size:15px;">請先新增持倉部位</div>`;
+        return;
+      }
+
+      const { pos: p, a } = row;
+      const mr = getMoveReasonForSymbol(p.symbol);
+      const isOpt = p.asset_type === "OPTION";
+      const chg = Number(p.change_pct || 0);
+
+      if (isOpt && optSimState.posId !== p.id) {
+        optSimState = {
+          posId: p.id,
+          spot: Number(p.underlying_price || p.strike),
+          ivPct: Math.round((p.iv || 0.5) * 100),
+          dte: Math.max(1, Number(p.dte || 14)),
+        };
+      }
+
+      let diagText = "";
+      if (isOpt && a.optMetrics) {
+        const distTxt = a.optMetrics.beDistPct >= 0 ? `需漲 +${a.optMetrics.beDistPct.toFixed(1)}%` : `已過回本 ${Math.abs(a.optMetrics.beDistPct).toFixed(1)}%`;
+        diagText = `穿透 ${a.underlying} 真實槓桿 ${a.effectiveLeverage.toFixed(1)} 倍，距回本價 ${fmtQuote(a.optMetrics.breakeven)} ${distTxt}，剩 ${p.dte} 天。`;
+      } else {
+        const toCost = ((p.avg_cost - p.last_price) / Math.max(p.last_price, 0.01)) * 100;
+        diagText = toCost > 0
+          ? `內建 ${Math.abs(a.etfLev).toFixed(1)}x 槓桿（底層 ${a.underlying}），距成本均價 ${fmtQuote(p.avg_cost)} 約需反彈 +${toCost.toFixed(1)}%。`
+          : `內建 ${Math.abs(a.etfLev).toFixed(1)}x 槓桿（底層 ${a.underlying}），現價高於均價 +${Math.abs(toCost).toFixed(1)}%。`;
+      }
+
+      let coreBlockHtml = "";
+      if (isOpt) {
+        const baseSpot = Number(p.underlying_price || p.strike);
+        const minSpot = Math.max(1, baseSpot * 0.65).toFixed(1);
+        const maxSpot = (baseSpot * 1.45).toFixed(1);
+        const stepSpot = Math.max(0.1, baseSpot * 0.005).toFixed(2);
+        const maxIv = Math.max(220, Math.ceil((p.iv || 0.5) * 150));
+        const maxDte = Math.max(365, Math.ceil((p.dte || 90) * 1.15));
+
+        coreBlockHtml = `
+          <div class="studio-split-2">
+            <div class="inset-panel">
+              <div class="panel-kicker">
+                <span>模型勝率與指標</span>
+                <span id="opt-dte-pill" class="pill pill-neu tabular">剩 ${optSimState.dte} 天</span>
+              </div>
+              <div id="opt-winrate-gauge"></div>
+              <div id="opt-plain-greeks" class="plain-greeks"></div>
+            </div>
+            <div class="inset-panel">
+              <div class="panel-kicker">
+                <span>到期與 T+0 收益曲線</span>
+                <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-muted);">
+                  <span><strong style="color:#000000;">—</strong> 到期</span>
+                  <span><strong style="color:#6E6E73;">--</strong> T+0</span>
+                  <button id="btn-opt-reset" class="reset-link" type="button">重置</button>
+                </div>
+              </div>
+              <div id="opt-payoff-wrap"></div>
+              <div class="slider-grid tabular">
+                <label class="slider-field">
+                  <div class="slider-label-row"><span>正股</span><strong id="sim-spot-lbl" style="font-size:14px;color:var(--ink-pure);">$${optSimState.spot.toFixed(2)}</strong></div>
+                  <input id="sim-spot" type="range" min="${minSpot}" max="${maxSpot}" step="${stepSpot}" value="${optSimState.spot}" />
+                </label>
+                <label class="slider-field">
+                  <div class="slider-label-row"><span>IV</span><strong id="sim-iv-lbl" style="font-size:14px;color:var(--ink-pure);">${optSimState.ivPct}%</strong></div>
+                  <input id="sim-iv" type="range" min="10" max="${maxIv}" step="1" value="${optSimState.ivPct}" />
+                </label>
+                <label class="slider-field">
+                  <div class="slider-label-row"><span>天數</span><strong id="sim-dte-lbl" style="font-size:14px;color:var(--ink-pure);">${optSimState.dte}天</strong></div>
+                  <input id="sim-dte" type="range" min="1" max="${maxDte}" step="1" value="${optSimState.dte}" />
+                </label>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const lowRef = Math.min(p.last_price, p.avg_cost) * 0.88;
+        const highRef = Math.max(p.last_price, p.avg_cost) * 1.12;
+        const posPct = ((p.last_price - lowRef) / (highRef - lowRef)) * 100;
+        const costPct = ((p.avg_cost - lowRef) / (highRef - lowRef)) * 100;
+        const fillLeft = Math.min(posPct, costPct);
+        const fillWidth = Math.max(2, Math.abs(posPct - costPct));
+        const fillColor = p.last_price >= p.avg_cost ? "var(--pos)" : "var(--neg)";
+
+        coreBlockHtml = `
+          <div class="studio-split-2">
+            <div class="inset-panel">
+              <div class="panel-kicker">
+                <span>現價與成本距離</span>
+                <span class="pill ${a.pnl >= 0 ? "pill-pos" : "pill-neg"} tabular">${fmtPct(a.pnlPct, 1)}</span>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:14.5px;color:var(--ink-2);" class="tabular">
+                  <span>現價 <strong style="color:var(--ink-pure);">${fmtQuote(p.last_price)}</strong></span>
+                  <span>均價 <strong style="color:var(--ink-pure);">${fmtQuote(p.avg_cost)}</strong></span>
+                </div>
+                <div class="cost-bar-bg">
+                  <div class="cost-bar-fill" style="left:${fillLeft.toFixed(1)}%;width:${fillWidth.toFixed(1)}%;background:${fillColor};"></div>
+                  <div class="cost-marker" style="left:${costPct.toFixed(1)}%;" title="成本均價"></div>
+                </div>
+                <div class="plain-greeks" style="margin-top:14px;">
+                  <div class="pg-item">
+                    <div class="pg-title">帳面市值</div>
+                    <div class="pg-val tabular">${fmtMoney(a.mv, false)}</div>
+                    <div class="pg-desc">成本 ${fmtMoney(a.costBasis, false)}</div>
+                  </div>
+                  <div class="pg-item">
+                    <div class="pg-title">今日損益</div>
+                    <div class="pg-val tabular ${a.daily >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.daily, true)}</div>
+                    <div class="pg-desc">${fmtPct(chg, 2)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="inset-panel">
+              <div class="panel-kicker">
+                <span>隱含波動率 (IV)</span>
+                <span class="pill pill-neu tabular">${p.iv ? (p.iv * 100).toFixed(1) + "%" : "--"}</span>
+              </div>
+              <div>${drawIvHistorySVG(p.iv_history, p.iv ? p.iv * 100 : null)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const ivHistBlock = isOpt ? `
+        <div class="inset-panel">
+          <div class="panel-kicker">
+            <span>歷史隱含波動率 (IV)</span>
+            <span class="pill pill-neu tabular">${p.iv ? (p.iv * 100).toFixed(1) + "%" : "--"}</span>
+          </div>
+          ${drawIvHistorySVG(p.iv_history, p.iv ? p.iv * 100 : null)}
+        </div>
+      ` : "";
+
+      studio.innerHTML = `
+        <div class="studio-header">
+          <div>
+            <h2 class="studio-title">${escHtml(fullTitleOf(p))}</h2>
+            <div class="studio-meta tabular">
+              <span>${escHtml(fmtQtyLabel(p))}</span>
+              <span>均價 ${fmtQuote(p.avg_cost)}</span>
+              <span>現價 ${fmtQuote(p.last_price)}</span>
+              ${isOpt ? `<span>正股 ${fmtQuote(p.underlying_price)}</span>` : ""}
+            </div>
+            <div class="studio-trade-bar">
+              <button class="trade-pill-btn buy" id="st-btn-buy" type="button">買入加碼</button>
+              <button class="trade-pill-btn sell" id="st-btn-sell" type="button">賣出減碼</button>
+              <button class="trade-pill-btn link-style" id="st-btn-edit" type="button">校正股數均價</button>
+              <button class="trade-pill-btn link-style" id="st-btn-news" type="button">看 ${escHtml(p.symbol)} 新聞 ↓</button>
+            </div>
+          </div>
+          <div class="studio-pnl-box tabular">
+            <div class="studio-pnl-val ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.pnl, true)}</div>
+            <div class="studio-pnl-sub">累積 ${fmtPct(a.pnlPct, 1)} ｜ 今日 <span class="${a.daily >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.daily, true)}</span></div>
+          </div>
+        </div>
+
+        <div class="lev-strip tabular">
+          <div>
+            <div class="lev-cell-k">底層證券</div>
+            <div class="lev-cell-v">${escHtml(a.underlying)}</div>
+            <div class="lev-cell-s">${escHtml(a.sector)}</div>
+          </div>
+          <div>
+            <div class="lev-cell-k">ETF 槓桿</div>
+            <div class="lev-cell-v">${a.etfLev.toFixed(1)}x</div>
+            <div class="lev-cell-s">${isOpt ? "總槓桿 " + a.effectiveLeverage.toFixed(1) + "x" : "內建倍數"}</div>
+          </div>
+          <div>
+            <div class="lev-cell-k">${isOpt ? "選擇權槓桿" : "帳面市值"}</div>
+            <div class="lev-cell-v">${isOpt ? a.optionLev.toFixed(1) + "x" : fmtMoneyCompact(a.mv, false)}</div>
+            <div class="lev-cell-s">${isOpt ? "Delta 放大" : "資金佔比 " + ((a.mv / Math.max(sum.totalMv, 1)) * 100).toFixed(1) + "%"}</div>
+          </div>
+          <div>
+            <div class="lev-cell-k">實質曝險</div>
+            <div class="lev-cell-v">${fmtMoneyCompact(Math.abs(a.lookthroughExposure), false)}</div>
+            <div class="lev-cell-s">佔組合 ${((Math.abs(a.lookthroughExposure) / Math.max(sum.grossExposure, 1)) * 100).toFixed(1)}%</div>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <div class="insight-row">
+            <span class="insight-tag">健檢</span>
+            <span>${escHtml(diagText)}</span>
+          </div>
+          <div class="insight-row">
+            <span class="insight-tag is-light">動因</span>
+            <span>${escHtml((mr && mr.text) ? mr.text : "待下次排程更新個股歸因。")}</span>
+          </div>
+        </div>
+
+        ${coreBlockHtml}
+        ${ivHistBlock}
+      `;
+
+      if (animate) replaySwapAnim(studio);
+
+      document.getElementById("st-btn-buy").addEventListener("click", () => openTradeModal(p.id, "BUY"));
+      document.getElementById("st-btn-sell").addEventListener("click", () => openTradeModal(p.id, "SELL"));
+      document.getElementById("st-btn-edit").addEventListener("click", () => openTradeModal(p.id, "EDIT"));
+      document.getElementById("st-btn-news").addEventListener("click", () => {
+        activeAssetNewsSym = p.symbol;
+        renderAssetNewsLayer(true);
+        document.getElementById("asset-news-body").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      if (isOpt) {
+        updateOptionStudioVisuals(p);
+        const spEl = document.getElementById("sim-spot");
+        const ivEl = document.getElementById("sim-iv");
+        const dtEl = document.getElementById("sim-dte");
+        const onSlide = () => {
+          optSimState.spot = Number(spEl.value);
+          optSimState.ivPct = Number(ivEl.value);
+          optSimState.dte = Number(dtEl.value);
+          updateOptionStudioVisuals(p);
+        };
+        spEl.addEventListener("input", onSlide);
+        ivEl.addEventListener("input", onSlide);
+        dtEl.addEventListener("input", onSlide);
+        document.getElementById("btn-opt-reset").addEventListener("click", () => {
+          optSimState = { posId: p.id, spot: Number(p.underlying_price || p.strike), ivPct: Math.round((p.iv || 0.5) * 100), dte: Math.max(1, Number(p.dte || 14)) };
+          spEl.value = optSimState.spot; ivEl.value = optSimState.ivPct; dtEl.value = optSimState.dte;
+          updateOptionStudioVisuals(p);
+        });
+      }
+    }
+
+    function updateOptionStudioVisuals(opt) {
+      const S = optSimState.spot, iv = optSimState.ivPct / 100, dte = optSimState.dte;
+      document.getElementById("sim-spot-lbl").textContent = `$${S.toFixed(2)}`;
+      document.getElementById("sim-iv-lbl").textContent = `${optSimState.ivPct}%`;
+      document.getElementById("sim-dte-lbl").textContent = `${dte}天`;
+      document.getElementById("opt-dte-pill").textContent = `剩 ${dte} 天`;
+
+      const m = bsMetrics(S, opt.strike, dte, iv, opt.option_right || "CALL", opt.avg_cost, opt.quantity, opt.multiplier || 100);
+      const gaugeColor = m.pop >= 50 ? "#18793A" : "#1D1D1F";
+      const tierTxt = m.pop >= 55 ? "勝率佔優" : (m.pop >= 30 ? "平衡結構" : "低勝率高賠率");
+
+      document.getElementById("opt-winrate-gauge").innerHTML = drawSemiGaugeSVG(m.pop / 100, `${m.pop.toFixed(1)}%`, `${tierTxt} · 價內 ${m.itmProb.toFixed(1)}%`, "0%", "100%", gaugeColor);
+      document.getElementById("opt-plain-greeks").innerHTML = `
+        <div class="pg-item">
+          <div class="pg-title">Delta 連動</div>
+          <div class="pg-val tabular">${fmtMoney(m.totalDeltaShares, true)}</div>
+          <div class="pg-desc">正股漲 $1</div>
+        </div>
+        <div class="pg-item">
+          <div class="pg-title">每日 Theta</div>
+          <div class="pg-val tabular ${m.totalThetaDay >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(m.totalThetaDay, true)}</div>
+          <div class="pg-desc">每日時間耗損</div>
+        </div>
+        <div class="pg-item">
+          <div class="pg-title">Vega 波動</div>
+          <div class="pg-val tabular">${fmtMoney(m.totalVega1Pct, true)}</div>
+          <div class="pg-desc">IV 每升 1%</div>
+        </div>
+        <div class="pg-item">
+          <div class="pg-title">回本價</div>
+          <div class="pg-val tabular">${fmtQuote(m.breakeven)}</div>
+          <div class="pg-desc">距現價 ${fmtPct(m.beDistPct, 1)}</div>
+        </div>
+      `;
+      document.getElementById("opt-payoff-wrap").innerHTML = drawPayoffSVG(opt, S, iv, dte);
+    }
+
+    // ===== LAYER 4: Market News & Macro Sentiment =====
+    function renderHeadlineListHtml(items) {
+      if (!items || !items.length) {
+        return `<div style="padding:18px;text-align:center;font-size:14px;color:var(--ink-muted);">暫無最新外電頭條，待下次排程同步</div>`;
+      }
+      return `
+        <div class="headline-list">
+          ${items.slice(0, 6).map(item => {
+            const href = item.url && /^https?:\/\//.test(item.url) ? item.url : "";
+            const tag = href ? "a" : "div";
+            const attrs = href ? `href="${escHtml(href)}" target="_blank" rel="noopener noreferrer"` : "";
+            return `
+              <${tag} class="headline-row" ${attrs}>
+                <div class="hl-left">
+                  <div class="hl-meta">
+                    <span class="pill pill-neu" style="padding:2px 8px;font-size:11.5px;">${escHtml(item.kind || "媒體")}</span>
+                    <span>${escHtml(item.source || "財經媒體")}</span>
+                  </div>
+                  <div class="hl-title">${escHtml(item.title)}</div>
+                </div>
+                ${href ? `<span class="hl-arrow" aria-hidden="true">↗</span>` : ""}
+              </${tag}>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderMarketNewsLayer() {
+      const snap = LIVE_PAYLOAD.snapshot || {};
+      document.getElementById("home-mkt-vix").textContent = snap.vix ? Number(snap.vix).toFixed(2) : "--";
+      document.getElementById("home-mkt-spy").innerHTML = `${fmtQuote(snap.spy)} <span class="${snap.spyChg >= 0 ? "text-pos" : "text-neg"}">${fmtPct(snap.spyChg, 2)}</span>`;
+      document.getElementById("home-mkt-qqq").innerHTML = `${fmtQuote(snap.qqq)} <span class="${snap.qqqChg >= 0 ? "text-pos" : "text-neg"}">${fmtPct(snap.qqqChg, 2)}</span>`;
+
+      const box = document.getElementById("market-news-body");
+      const mktSent = getSentimentForSymbol("MARKET");
+      const mktReason = getMoveReasonForSymbol("MARKET");
+      const mktNews = (LIVE_PAYLOAD.news && LIVE_PAYLOAD.news.market) || [];
+
+      const rCol = mktSent ? (mktSent.retail >= 0.15 ? "#18793A" : (mktSent.retail <= -0.15 ? "#D70015" : "#6E6E73")) : "#6E6E73";
+      const mCol = mktSent ? (mktSent.media >= 0.15 ? "#18793A" : (mktSent.media <= -0.15 ? "#D70015" : "#6E6E73")) : "#6E6E73";
+
+      box.innerHTML = `
+        ${mktReason && mktReason.text ? `
+          <div class="insight-box" style="margin-bottom:22px;">
+            <div class="insight-row">
+              <span class="insight-tag">大盤焦點</span>
+              <strong style="font-size:16px;color:var(--ink-pure);">${escHtml(mktReason.text)}</strong>
+            </div>
+            ${mktSent && mktSent.divergence ? `
+              <div class="insight-row">
+                <span class="insight-tag is-light">情緒解讀</span>
+                <span>${escHtml(mktSent.divergence)}</span>
+              </div>
+            ` : ""}
+          </div>
+        ` : ""}
+
+        <div class="news-grid-2">
+          <div>
+            ${mktSent ? `
+              <div class="catalyst-grid">
+                <div class="catalyst-box">
+                  <h3 class="catalyst-h text-pos">市場偏多焦點</h3>
+                  <ul class="point-list">${(mktSent.bull || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
+                </div>
+                <div class="catalyst-box">
+                  <h3 class="catalyst-h text-neg">市場偏空警訊</h3>
+                  <ul class="point-list">${(mktSent.bear || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
+                </div>
+              </div>
+            ` : ""}
+            <div style="font-size:15px;font-weight:700;color:var(--ink-pure);margin:0 0 12px;">最新市場外電新聞</div>
+            ${renderHeadlineListHtml(mktNews)}
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            ${mktSent ? `
+              <div class="sentiment-gauges-2">
+                <div class="gauge-box">
+                  <div class="gauge-title">大盤散戶情緒</div>
+                  ${drawSemiGaugeSVG((mktSent.retail + 1) / 2, (mktSent.retail >= 0 ? "+" : "") + mktSent.retail.toFixed(2), mktSent.retail >= 0 ? "偏多" : "偏空", "極空", "極多", rCol)}
+                </div>
+                <div class="gauge-box">
+                  <div class="gauge-title">財經媒體情緒</div>
+                  ${drawSemiGaugeSVG((mktSent.media + 1) / 2, (mktSent.media >= 0 ? "+" : "") + mktSent.media.toFixed(2), mktSent.media >= 0 ? "偏多" : "偏空", "極空", "極多", mCol)}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    // ===== LAYER 5: Individual Asset News & Ticker Sentiment =====
+    function renderAssetNewsLayer(animate = false) {
+      const syms = [...new Set(positions.map(p => (p.symbol || "").toUpperCase()).filter(Boolean))];
+      const tabsEl = document.getElementById("asset-news-tabs");
+      const bodyEl = document.getElementById("asset-news-body");
+
+      if (!syms.length) {
+        tabsEl.innerHTML = "";
+        bodyEl.innerHTML = `<div class="card" style="padding:28px;text-align:center;color:var(--ink-muted);">目前無持倉標的</div>`;
+        return;
+      }
+
+      if (!activeAssetNewsSym || !syms.includes(activeAssetNewsSym)) activeAssetNewsSym = syms[0];
+
+      tabsEl.innerHTML = syms.map(sym => {
+        const cat = JS_LEV_CATALOG[sym];
+        const lbl = cat ? `${sym} · ${cat.underlying}` : sym;
+        return `<button class="seg-tab ${activeAssetNewsSym === sym ? "is-active" : ""}" data-news-sym="${escHtml(sym)}" type="button">${escHtml(lbl)}</button>`;
+      }).join("");
+
+      tabsEl.querySelectorAll("[data-news-sym]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeAssetNewsSym = btn.dataset.newsSym;
+          renderAssetNewsLayer(true);
+        });
+      });
+
+      const sym = activeAssetNewsSym;
+      const samplePos = positions.find(p => p.symbol.toUpperCase() === sym);
+      const sent = getSentimentForSymbol(sym);
+      const mr = getMoveReasonForSymbol(sym);
+      const newsItems = (LIVE_PAYLOAD.news && LIVE_PAYLOAD.news.assets && LIVE_PAYLOAD.news.assets[sym]) || [];
+      const cat = JS_LEV_CATALOG[sym];
+      const chg = Number((mr && mr.chg != null) ? mr.chg : (samplePos ? samplePos.change_pct : 0));
+      const hasDiv = sent && Math.abs((sent.retail || 0) - (sent.media || 0)) >= 0.5;
+      const rCol = sent ? (sent.retail >= 0.15 ? "#18793A" : (sent.retail <= -0.15 ? "#D70015" : "#6E6E73")) : "#6E6E73";
+      const mCol = sent ? (sent.media >= 0.15 ? "#18793A" : (sent.media <= -0.15 ? "#D70015" : "#6E6E73")) : "#6E6E73";
+
+      bodyEl.innerHTML = `
+        <div class="asset-banner-card">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+              <strong style="font-family:var(--font-display);font-size:24px;color:var(--ink-pure);letter-spacing:-0.02em;">${escHtml(sym)}</strong>
+              ${cat ? `<span class="pill pill-neu">${escHtml(cat.name)}</span>` : ""}
+              ${hasDiv ? `<span class="pill pill-ink">散戶與媒體背離</span>` : ""}
+            </div>
+            <div style="font-size:15.5px;color:var(--ink);line-height:1.58;">
+              ${escHtml((mr && mr.text) ? mr.text : (sent && sent.divergence ? sent.divergence : "待下次排程更新個股新聞歸因。"))}
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;" class="tabular">
+            ${samplePos ? `<div style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--ink-pure);">${fmtQuote(samplePos.asset_type === "OPTION" ? samplePos.underlying_price : samplePos.last_price)}</div>` : ""}
+            <div style="font-size:15px;font-weight:700;" class="${chg > 0 ? "text-pos" : (chg < 0 ? "text-neg" : "text-muted")}">${fmtPct(chg, 2)}</div>
+          </div>
+        </div>
+
+        <div class="news-grid-2">
+          <div>
+            ${sent ? `
+              <div class="catalyst-grid">
+                <div class="catalyst-box">
+                  <h3 class="catalyst-h text-pos">${escHtml(sym)} 多方焦點</h3>
+                  <ul class="point-list">${(sent.bull || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
+                </div>
+                <div class="catalyst-box">
+                  <h3 class="catalyst-h text-neg">${escHtml(sym)} 空方警訊</h3>
+                  <ul class="point-list">${(sent.bear || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
+                </div>
+              </div>
+            ` : ""}
+            <div style="font-size:15px;font-weight:700;color:var(--ink-pure);margin:0 0 12px;">${escHtml(sym)} 最新相關新聞與社群</div>
+            ${renderHeadlineListHtml(newsItems)}
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            ${sent ? `
+              <div class="sentiment-gauges-2">
+                <div class="gauge-box">
+                  <div class="gauge-title">${escHtml(sym)} 社群散戶</div>
+                  ${drawSemiGaugeSVG((sent.retail + 1) / 2, (sent.retail >= 0 ? "+" : "") + sent.retail.toFixed(2), sent.retail >= 0.2 ? "偏多" : (sent.retail <= -0.2 ? "偏空" : "觀望"), "極空", "極多", rCol)}
+                </div>
+                <div class="gauge-box">
+                  <div class="gauge-title">${escHtml(sym)} 財經媒體</div>
+                  ${drawSemiGaugeSVG((sent.media + 1) / 2, (sent.media >= 0 ? "+" : "") + sent.media.toFixed(2), sent.media >= 0.2 ? "偏多" : (sent.media <= -0.2 ? "偏空" : "中性"), "極空", "極多", mCol)}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+
+      if (animate) replaySwapAnim(bodyEl);
     }
 
     // ===== Stress Test Engine =====
@@ -2899,12 +3084,12 @@
         document.getElementById("macro-gauge-retail").innerHTML = drawSemiGaugeSVG((mktSent.retail + 1) / 2, (mktSent.retail >= 0 ? "+" : "") + mktSent.retail.toFixed(2), mktSent.retail >= 0 ? "偏多" : "偏空", "極空", "極多", rCol);
         document.getElementById("macro-gauge-media").innerHTML = drawSemiGaugeSVG((mktSent.media + 1) / 2, (mktSent.media >= 0 ? "+" : "") + mktSent.media.toFixed(2), mktSent.media >= 0 ? "偏多" : "偏空", "極空", "極多", mCol);
         document.getElementById("macro-points").innerHTML = `
-          <div class="point-box">
-            <h4 class="point-box-h text-pos">多方觀點</h4>
+          <div class="catalyst-box">
+            <h4 class="catalyst-h text-pos">多方觀點</h4>
             <ul class="point-list">${(mktSent.bull || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
           </div>
-          <div class="point-box">
-            <h4 class="point-box-h text-neg">空方觀點</h4>
+          <div class="catalyst-box">
+            <h4 class="catalyst-h text-neg">空方觀點</h4>
             <ul class="point-list">${(mktSent.bear || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
           </div>
         `;
@@ -3098,12 +3283,65 @@
       renderAll();
     }
 
+    // ===== Scroll-Reveal & Reading Progress Controller =====
+    function setupScrollMotion() {
+      const bar = document.getElementById("scroll-progress-fill");
+      let ticking = false;
+      const updateBar = () => {
+        ticking = false;
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(1, window.scrollY / docH));
+        if (bar) bar.style.transform = `scaleX(${pct.toFixed(4)})`;
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateBar);
+        }
+      }, { passive: true });
+      updateBar();
+
+      if ("IntersectionObserver" in window) {
+        revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-visible");
+              revealObserver.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: "0px 0px -24px 0px" });
+      }
+      refreshScrollReveals();
+    }
+
+    function refreshScrollReveals() {
+      const nodes = document.querySelectorAll(".reveal");
+      nodes.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.96 || !revealObserver) {
+          el.classList.add("is-visible");
+        } else if (!el.classList.contains("is-visible")) {
+          revealObserver.observe(el);
+        }
+      });
+    }
+
     // ===== Navigation, Currency, Privacy & Wiring =====
     function switchNav(target) {
       activeNav = target;
-      ["portfolio", "letter", "manage"].forEach(k => document.getElementById(`view-${k}`).classList.toggle("hidden", k !== target));
+      ["portfolio", "letter", "manage"].forEach(k => {
+        const sec = document.getElementById(`view-${k}`);
+        const isShow = k === target;
+        sec.classList.toggle("hidden", !isShow);
+        if (isShow) {
+          sec.classList.remove("view-entering");
+          void sec.offsetWidth;
+          sec.classList.add("view-entering");
+        }
+      });
       document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("is-active", btn.dataset.nav === target));
       window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(refreshScrollReveals, 80);
     }
 
     function updateChromeUI() {
@@ -3124,10 +3362,12 @@
       updateChromeUI();
       const sum = calcPortfolioSummary();
       renderHeroBanner(sum);
+      renderTrackerCard(sum, false);
       renderHoldingsSpine(sum);
-      renderHoldingStudio(sum);
-      renderTrackerCard(sum);
+      renderHoldingStudio(sum, false);
       renderStressTest();
+      renderMarketNewsLayer();
+      renderAssetNewsLayer(false);
       renderLetterView();
       renderManageView(sum);
     }
@@ -3136,6 +3376,15 @@
       loadInitialState();
 
       document.querySelectorAll("[data-nav]").forEach(btn => btn.addEventListener("click", () => switchNav(btn.dataset.nav)));
+      const gotoLetterBtn = document.getElementById("btn-goto-letter");
+      if (gotoLetterBtn) gotoLetterBtn.addEventListener("click", () => switchNav("letter"));
+
+      document.querySelectorAll("#eq-tf-switch .tf-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeChartTf = btn.dataset.tf;
+          renderEquityChart(latestHeroSum || calcPortfolioSummary());
+        });
+      });
 
       document.querySelectorAll(".ccy-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -3154,7 +3403,7 @@
       document.querySelectorAll("#tracker-tabs .seg-tab").forEach(btn => {
         btn.addEventListener("click", () => {
           activeTrackerTab = btn.dataset.tracker;
-          renderTrackerCard(calcPortfolioSummary());
+          renderTrackerCard(calcPortfolioSummary(), true);
         });
       });
 
@@ -3204,13 +3453,8 @@
         const last = Number(document.getElementById("f-last").value || cost);
         const cat = JS_LEV_CATALOG[sym];
         const newPos = {
-          id: Date.now(),
-          asset_type: type,
-          symbol: sym,
-          quantity: qty,
-          avg_cost: cost,
-          last_price: last,
-          prev_close: last,
+          id: Date.now(), asset_type: type, symbol: sym, quantity: qty, avg_cost: cost,
+          last_price: last, prev_close: last,
           underlying_price: type === "OPTION" ? Number(document.getElementById("f-und").value || last) : last,
           multiplier: type === "OPTION" ? 100 : (type === "FUTURE" ? 2 : 1),
           change_pct: 0,
@@ -3264,6 +3508,7 @@
       });
 
       renderAll();
+      setupScrollMotion();
     }
 
 
