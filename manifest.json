@@ -1,0 +1,15 @@
+{
+  "name": "慢波 SlowWave",
+  "short_name": "慢波",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ECECE6",
+  "theme_color": "#4B6758",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
