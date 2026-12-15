@@ -59,21 +59,16 @@
       line-height: 1.5;
     }
 
-    button, input, select {
-      font-family: inherit;
-      color: inherit;
-    }
-
+    button, input, select { font-family: inherit; color: inherit; }
     button { cursor: pointer; }
-
     .tabular { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
     /* ===== App Shell ===== */
     .app-shell {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 20px 24px 48px;
+      padding: 20px 24px 52px;
       min-height: 100vh;
     }
 
@@ -82,16 +77,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
+      gap: 14px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
+    .brand-group { display: flex; align-items: center; gap: 13px; }
 
     .brand-mark {
       width: 42px;
@@ -105,42 +96,12 @@
       flex-shrink: 0;
     }
 
-    .brand-title-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
+    .brand-title-row { display: flex; align-items: baseline; gap: 8px; }
+    .brand-name { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+    .brand-en { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+    .brand-tagline { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-muted); font-weight: 500; }
 
-    .brand-name {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-
-    .brand-en {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--sage);
-    }
-
-    .brand-tagline {
-      margin: 2px 0 0;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      font-weight: 500;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .sync-chip {
       display: inline-flex;
@@ -149,54 +110,60 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 7px 13px;
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-2);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
-    .sync-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--pos);
-      flex-shrink: 0;
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pos); flex-shrink: 0; }
+
+    /* Currency Segmented Switch */
+    .ccy-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .ccy-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .ccy-btn.is-active {
+      background: var(--sage);
+      color: #FFFFFF;
     }
 
     .privacy-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 12.5px;
+      padding: 7px 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--ink-2);
       transition: all 0.18s ease;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
-    .privacy-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-      color: var(--ink);
-    }
-
-    .privacy-btn.is-active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
+    .privacy-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--ink); }
+    .privacy-btn.is-active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
 
     /* ===== Body Layout with Floating Left Pill Rail ===== */
-    .workspace-frame {
-      display: flex;
-      align-items: flex-start;
-      gap: 22px;
-    }
+    .workspace-frame { display: flex; align-items: flex-start; gap: 22px; }
 
     .left-rail {
       position: sticky;
@@ -231,47 +198,18 @@
       transition: all 0.18s ease;
     }
 
-    .rail-btn:hover {
-      background: var(--canvas-soft);
-      color: var(--ink);
-    }
-
-    .rail-btn.is-active {
-      background: var(--ink);
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px -4px rgba(23, 27, 24, 0.35);
-    }
-
-    .rail-divider {
-      width: 24px;
-      height: 1px;
-      background: var(--border-strong);
-      margin: 4px 0;
-    }
-
+    .rail-btn:hover { background: var(--canvas-soft); color: var(--ink); }
+    .rail-btn.is-active { background: var(--ink); color: #FFFFFF; box-shadow: 0 6px 16px -4px rgba(23, 27, 24, 0.35); }
+    .rail-divider { width: 24px; height: 1px; background: var(--border-strong); margin: 4px 0; }
     .rail-monogram {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--sage-tint);
-      color: var(--sage);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--sage-tint); color: var(--sage);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
     }
 
-    .main-stage {
-      flex: 1;
-      min-width: 0;
-    }
-
-    /* ===== Mobile Bottom Floating Nav ===== */
-    .mobile-dock {
-      display: none;
-    }
+    .main-stage { flex: 1; min-width: 0; }
+    .mobile-dock { display: none; }
 
     /* ===== Shared Surfaces & Pills ===== */
     .card {
@@ -280,6 +218,7 @@
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-card);
     }
+    .pad-card { padding: 20px 22px; }
 
     .pill {
       display: inline-flex;
@@ -305,19 +244,19 @@
     .text-sage { color: var(--sage); }
     .text-muted { color: var(--ink-muted); }
 
-    /* ===== Hero Portfolio Card (Sage Forest) ===== */
+    /* ===== Hero Portfolio Banner ===== */
     .hero-banner {
       position: relative;
       overflow: hidden;
       border-radius: var(--radius-xl);
       background: linear-gradient(135deg, #4F6C5D 0%, #3A5446 56%, #283C32 100%);
       color: #FFFFFF;
-      padding: 26px 28px;
+      padding: 24px 26px;
       margin-bottom: 20px;
       box-shadow: 0 18px 38px -18px rgba(32, 52, 42, 0.55);
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+      gap: 22px;
       align-items: center;
     }
 
@@ -334,56 +273,55 @@
     }
 
     .hero-eyebrow {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: rgba(255, 255, 255, 0.76);
       letter-spacing: 0.03em;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-fx-tag {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.9);
     }
 
     .hero-value {
-      font-size: clamp(30px, 3.6vw, 42px);
+      font-size: clamp(28px, 3.4vw, 40px);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.08;
-      margin: 0 0 14px;
+      margin: 0 0 13px;
     }
 
-    .hero-substats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-    }
+    .hero-substats { display: flex; flex-wrap: wrap; gap: 8px 12px; }
 
     .hero-stat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: rgba(255, 255, 255, 0.11);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 12px;
-      padding: 7px 12px;
-      font-size: 12.5px;
-      backdrop-filter: blur(6px);
+      padding: 6px 11px;
+      font-size: 12px;
     }
 
-    .hero-stat-label {
-      color: rgba(255, 255, 255, 0.72);
-      font-weight: 500;
-    }
-
-    .hero-stat-num {
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-
+    .hero-stat-label { color: rgba(255, 255, 255, 0.72); font-weight: 500; }
+    .hero-stat-num { font-weight: 700; color: #FFFFFF; }
     .hero-stat-num.up { color: #B9F2D0; }
     .hero-stat-num.down { color: #FFD1CF; }
 
     .hero-tiles {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
       position: relative;
       z-index: 1;
     }
@@ -391,48 +329,33 @@
     .hero-tile {
       background: rgba(255, 255, 255, 0.095);
       border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 18px;
-      padding: 14px 15px;
+      border-radius: 17px;
+      padding: 13px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .hero-tile-k {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.72);
-      font-weight: 500;
+    .hero-tile.is-highlight {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.25);
     }
 
-    .hero-tile-v {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
-      line-height: 1.15;
-    }
-
-    .hero-tile-sub {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.78);
-      line-height: 1.35;
-    }
+    .hero-tile-k { font-size: 11px; color: rgba(255, 255, 255, 0.74); font-weight: 500; }
+    .hero-tile-v { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; line-height: 1.15; }
+    .hero-tile-sub { font-size: 10.5px; color: rgba(255, 255, 255, 0.8); line-height: 1.35; }
 
     /* ===== Master-Detail Portfolio Grid ===== */
     .master-detail {
       display: grid;
-      grid-template-columns: minmax(320px, 415px) minmax(0, 1fr);
+      grid-template-columns: minmax(330px, 420px) minmax(0, 1fr);
       gap: 20px;
       align-items: start;
       margin-bottom: 20px;
     }
 
-    .spine-col {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .spine-col { display: flex; flex-direction: column; gap: 16px; }
 
     .section-head {
       display: flex;
@@ -440,53 +363,30 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-    }
-
-    .section-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    /* Filter Chips */
-    .chip-row {
-      display: flex;
-      gap: 6px;
       flex-wrap: wrap;
     }
+
+    .section-title { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .section-sub { margin: 2px 0 0; font-size: 12px; color: var(--ink-muted); }
+
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .chip-btn {
       border: 1px solid var(--border);
       background: var(--canvas-soft);
       color: var(--ink-2);
       border-radius: 999px;
-      padding: 4px 11px;
+      padding: 5px 11px;
       font-size: 11.5px;
       font-weight: 600;
       transition: all 0.15s ease;
     }
 
     .chip-btn:hover { background: #EAECE5; }
-    .chip-btn.is-active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
+    .chip-btn.is-active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
 
-    /* Selectable Holding Cards */
-    .holding-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    /* Selectable Holding Cards with Trade Buttons */
+    .holding-list { display: flex; flex-direction: column; gap: 10px; }
 
     .holding-card {
       width: 100%;
@@ -494,20 +394,16 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 15px 16px;
+      padding: 14px 15px;
       transition: all 0.18s ease;
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+      cursor: pointer;
     }
 
-    .holding-card:hover {
-      border-color: rgba(75, 103, 88, 0.35);
-      background: var(--surface-hover);
-      transform: translateY(-1px);
-    }
-
+    .holding-card:hover { border-color: rgba(75, 103, 88, 0.35); background: var(--surface-hover); }
     .holding-card.is-selected {
       border-color: var(--sage);
       background: linear-gradient(180deg, #F8FBF9 0%, #FFFFFF 100%);
@@ -517,67 +413,23 @@
     .holding-card.is-selected::before {
       content: "";
       position: absolute;
-      left: 0;
-      top: 14px;
-      bottom: 14px;
+      left: 0; top: 14px; bottom: 14px;
       width: 4px;
       border-radius: 0 4px 4px 0;
       background: var(--sage);
     }
 
-    .hc-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .hc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .hc-name { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hc-lev-chip { font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: var(--canvas-soft); color: var(--sage); border: 1px solid var(--sage-border); }
+    .hc-type { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; font-weight: 500; }
 
-    .hc-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-    }
-
-    .hc-type {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-      font-weight: 500;
-    }
-
-    .hc-mid {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .hc-price-wrap {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .hc-price {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .hc-pnl-wrap {
-      text-align: right;
-    }
-
-    .hc-pnl {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .hc-pnl-pct {
-      font-size: 11.5px;
-      font-weight: 600;
-    }
+    .hc-mid { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .hc-price-wrap { display: flex; align-items: center; gap: 7px; }
+    .hc-price { font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .hc-pnl-wrap { text-align: right; }
+    .hc-pnl { font-size: 14.5px; font-weight: 800; }
+    .hc-pnl-pct { font-size: 11.5px; font-weight: 600; }
 
     .hc-foot {
       display: flex;
@@ -591,221 +443,99 @@
       flex-wrap: wrap;
     }
 
-    /* Portfolio Health / Contribution Card */
-    .pad-card { padding: 20px 22px; }
-
-    .alloc-bar {
-      height: 10px;
+    .hc-actions { display: flex; gap: 5px; }
+    .mini-act-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
       border-radius: 999px;
-      background: var(--canvas-soft);
-      overflow: hidden;
-      display: flex;
-      gap: 2px;
-      margin: 12px 0 14px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 0.14s ease;
     }
+    .mini-act-btn:hover { background: var(--canvas-soft); color: var(--ink); }
+    .mini-act-btn.buy:hover { background: var(--pos-bg); color: var(--pos); border-color: #B7DEC8; }
+    .mini-act-btn.sell:hover { background: var(--neg-bg); color: var(--neg); border-color: #ECC1BE; }
 
-    .alloc-seg {
-      height: 100%;
-      border-radius: 4px;
-      transition: width 0.3s ease;
-    }
-
-    .contrib-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(23, 27, 24, 0.045);
-      font-size: 12.5px;
-    }
-
-    .contrib-row:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .contrib-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .color-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    /* Timeline */
-    .timeline-track {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-left: 18px;
-      margin-top: 10px;
-    }
-
-    .timeline-track::before {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 6px;
-      bottom: 6px;
-      width: 2px;
-      background: #E2E5DD;
-      border-radius: 2px;
-    }
-
-    .tl-item {
-      position: relative;
-      background: var(--canvas-soft);
-      border-radius: 14px;
-      padding: 10px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .tl-dot {
-      position: absolute;
-      left: -17px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 2px solid var(--surface);
-      background: var(--sage);
-      box-shadow: 0 0 0 1px rgba(75, 103, 88, 0.25);
-    }
-
-    .tl-dot.warn { background: var(--warn); }
-    .tl-dot.neg { background: var(--neg); }
-
-    /* ===== Right Column: Contextual Holding Studio ===== */
-    .studio-card {
-      padding: 24px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    /* ===== Right Studio ===== */
+    .studio-card { padding: 24px 26px; display: flex; flex-direction: column; gap: 18px; }
 
     .studio-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      padding-bottom: 16px;
+      padding-bottom: 15px;
       border-bottom: 1px solid var(--border);
     }
 
-    .studio-title {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .studio-title { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .studio-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 12.5px; color: var(--ink-2); }
+    .studio-pnl-box { text-align: right; }
+    .studio-pnl-val { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .studio-pnl-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+    .studio-trade-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .trade-pill-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--canvas-soft);
       color: var(--ink);
-    }
-
-    .studio-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      margin-top: 6px;
-      font-size: 12.5px;
-      color: var(--ink-2);
-    }
-
-    .studio-pnl-box {
-      text-align: right;
-    }
-
-    .studio-pnl-val {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .studio-pnl-sub {
+      border-radius: 999px;
+      padding: 5px 13px;
       font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 2px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .trade-pill-btn.buy { background: var(--pos-bg); color: var(--pos); border-color: #C4E2D0; }
+    .trade-pill-btn.sell { background: var(--neg-bg); color: var(--neg); border-color: #F0C6C3; }
+    .trade-pill-btn:hover { opacity: 0.88; }
+
+    /* Leverage & Exposure Strip inside Studio */
+    .lev-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--canvas-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
     }
 
-    /* Plain-language diagnosis callout */
+    .lev-cell-k { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+    .lev-cell-v { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .lev-cell-s { font-size: 10.5px; color: var(--ink-2); margin-top: 1px; }
+
     .diagnosis-strip {
       background: var(--sage-tint);
       border: 1px solid var(--sage-border);
       border-radius: 16px;
-      padding: 13px 16px;
+      padding: 12px 15px;
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      font-size: 13.5px;
+      gap: 10px;
+      font-size: 13px;
       color: var(--sage-deep);
       line-height: 1.6;
     }
 
-    .diagnosis-strip.is-warn {
-      background: var(--warn-bg);
-      border-color: #EED5B1;
-      color: #6E4312;
-    }
-
+    .diagnosis-strip.is-warn { background: var(--warn-bg); border-color: #EED5B1; color: #6E4312; }
     .diagnosis-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
-      flex-shrink: 0;
-      margin-top: 2px;
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78); flex-shrink: 0; margin-top: 2px;
     }
 
-    /* Move Attribution Strip */
-    .reason-box {
-      background: var(--canvas-soft);
-      border-radius: 16px;
-      padding: 14px 16px;
-    }
+    .reason-box { background: var(--canvas-soft); border-radius: 16px; padding: 13px 16px; }
+    .reason-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .reason-label { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .reason-text { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.62; }
 
-    .reason-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .reason-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .reason-text {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-2);
-      line-height: 1.65;
-    }
-
-    /* Option Analytics Grid inside Studio */
-    .studio-split-2 {
-      display: grid;
-      grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.35fr);
-      gap: 16px;
-      align-items: stretch;
-    }
+    .studio-split-2 { display: grid; grid-template-columns: minmax(220px, 0.86fr) minmax(0, 1.34fr); gap: 15px; align-items: stretch; }
 
     .inset-panel {
       background: var(--canvas-soft);
       border-radius: 18px;
-      padding: 16px 18px;
+      padding: 15px 17px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -822,492 +552,273 @@
       flex-wrap: wrap;
       gap: 6px 10px;
     }
+    .panel-kicker span, .panel-kicker button { white-space: nowrap; }
 
-    .panel-kicker span,
-    .panel-kicker button {
-      white-space: nowrap;
-    }
+    .plain-greeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .pg-item { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 10px 11px; }
+    .pg-title { font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
+    .pg-val { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+    .pg-desc { font-size: 10.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.35; }
 
-    .plain-greeks {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .pg-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-
-    .pg-title {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 3px;
-    }
-
-    .pg-val {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .pg-desc {
-      font-size: 11px;
-      color: var(--ink-2);
-      margin-top: 2px;
-      line-height: 1.35;
-    }
-
-    /* Interactive Sliders */
     .slider-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 11px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 11px 13px;
     }
 
-    .slider-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 11.5px;
-      color: var(--ink-2);
-    }
+    .slider-field { display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; color: var(--ink-2); }
+    .slider-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--sage); cursor: pointer; height: 5px; }
 
-    .slider-label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 4px;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--sage);
-      cursor: pointer;
-      height: 5px;
-    }
-
-    .reset-link {
-      border: none;
-      background: transparent;
-      color: var(--sage);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
+    .reset-link { border: none; background: transparent; color: var(--sage); font-size: 11.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
     .reset-link:hover { background: var(--sage-tint); }
 
-    /* Stock Cost Gauge (for non-option holdings) */
-    .cost-meter-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .cost-bar-bg { position: relative; height: 12px; border-radius: 999px; background: #E5E7DF; margin: 12px 0 6px; }
+    .cost-bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+    .cost-marker { position: absolute; top: -5px; width: 3px; height: 22px; border-radius: 3px; background: var(--ink); transform: translateX(-50%); }
 
-    .cost-bar-bg {
-      position: relative;
-      height: 12px;
-      border-radius: 999px;
-      background: #E5E7DF;
-      margin: 14px 0 6px;
-    }
+    .sentiment-gauges-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .gauge-box { background: var(--canvas-soft); border-radius: 18px; padding: 13px 15px 10px; text-align: center; }
+    .gauge-title { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .gauge-sub { font-size: 11px; color: var(--ink-muted); margin-bottom: 4px; }
 
-    .cost-bar-fill {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      border-radius: 999px;
-    }
+    .points-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .point-box { background: var(--canvas-soft); border-radius: 16px; padding: 13px 15px; }
+    .point-box-h { font-size: 12.5px; font-weight: 800; margin: 0 0 7px; }
+    .point-list { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
 
-    .cost-marker {
-      position: absolute;
-      top: -5px;
-      width: 3px;
-      height: 22px;
-      border-radius: 3px;
-      background: var(--ink);
-      transform: translateX(-50%);
-    }
+    /* ===== Complete Portfolio Tracker Center (Look-Through & Leverage) ===== */
+    .tracker-card { padding: 24px 26px; margin-bottom: 20px; }
 
-    /* Sentiment Block inside Holding Studio */
-    .sentiment-gauges-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .gauge-box {
+    .seg-tabs {
+      display: inline-flex;
       background: var(--canvas-soft);
-      border-radius: 18px;
-      padding: 14px 16px 10px;
-      text-align: center;
-    }
-
-    .gauge-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-
-    .gauge-sub {
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
-    .points-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .point-box {
-      background: var(--canvas-soft);
-      border-radius: 16px;
-      padding: 14px 16px;
-    }
-
-    .point-box-h {
-      font-size: 12.5px;
-      font-weight: 800;
-      margin: 0 0 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .point-list {
-      margin: 0;
-      padding-left: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 12.5px;
-      color: var(--ink-2);
-      line-height: 1.55;
-    }
-
-    /* ===== Full-Width Portfolio Stress Test Card (Wave 2 Killer Feature) ===== */
-    .stress-card {
-      padding: 24px 26px;
-    }
-
-    .stress-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .preset-row {
-      display: flex;
-      gap: 7px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 3px;
       flex-wrap: wrap;
     }
 
-    .preset-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--canvas-soft);
+    .seg-tab {
+      border: none;
+      background: transparent;
       color: var(--ink-2);
       border-radius: 999px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       font-size: 12px;
       font-weight: 700;
       transition: all 0.15s ease;
     }
 
-    .preset-btn:hover { background: #E7EAE2; color: var(--ink); }
-    .preset-btn.is-active {
-      background: var(--sage);
-      color: #FFFFFF;
-      border-color: var(--sage);
-    }
+    .seg-tab.is-active { background: var(--ink); color: #FFFFFF; }
 
-    .stress-body {
-      display: grid;
-      grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.35fr);
-      gap: 20px;
-      align-items: center;
-    }
+    .lt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
 
-    .stress-controls {
+    .lt-card {
       background: var(--canvas-soft);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 11px;
     }
 
-    .stress-result-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .dual-bar-row { display: flex; flex-direction: column; gap: 6px; }
+    .bar-line-head { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-2); }
+    .bar-track { height: 8px; border-radius: 999px; background: #E3E6DE; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
 
-    .stress-kpis {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .stress-kpi {
-      background: var(--canvas-soft);
-      border-radius: 16px;
-      padding: 14px 16px;
-    }
-
-    .stress-kpi.is-hero {
-      background: var(--sage-tint);
-      border: 1px solid var(--sage-border);
-    }
-
-    .stress-kpi-k {
-      font-size: 11.5px;
+    .lev-table-wrap { overflow-x: auto; margin-top: 14px; }
+    .lev-table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    .lev-table th {
       color: var(--ink-muted);
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      font-size: 11.5px;
+    }
+    .lev-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .lev-table tr:last-child td { border-bottom: none; }
+
+    .timeline-track { position: relative; display: flex; flex-direction: column; gap: 10px; padding-left: 18px; margin-top: 10px; }
+    .timeline-track::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: #E2E5DD; border-radius: 2px; }
+    .tl-item { position: relative; background: var(--canvas-soft); border-radius: 14px; padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tl-dot { position: absolute; left: -17px; top: 50%; transform: translateY(-50%); width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--surface); background: var(--sage); }
+    .tl-dot.warn { background: var(--warn); }
+    .tl-dot.neg { background: var(--neg); }
+
+    /* ===== Stress Test Card ===== */
+    .stress-card { padding: 24px 26px; }
+    .stress-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+    .preset-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .preset-btn {
+      border: 1px solid var(--border-strong); background: var(--canvas-soft); color: var(--ink-2);
+      border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 700; transition: all 0.15s ease;
+    }
+    .preset-btn:hover { background: #E7EAE2; color: var(--ink); }
+    .preset-btn.is-active { background: var(--sage); color: #FFFFFF; border-color: var(--sage); }
+    .stress-body { display: grid; grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.35fr); gap: 18px; align-items: center; }
+    .stress-controls { background: var(--canvas-soft); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 15px; }
+    .stress-result-grid { display: flex; flex-direction: column; gap: 13px; }
+    .stress-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+    .stress-kpi { background: var(--canvas-soft); border-radius: 16px; padding: 13px 15px; }
+    .stress-kpi.is-hero { background: var(--sage-tint); border: 1px solid var(--sage-border); }
+    .stress-kpi-k { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; margin-bottom: 3px; }
+    .stress-kpi-v { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .stress-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    .stress-mini { border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; background: var(--surface); display: flex; flex-direction: column; gap: 4px; }
+
+    /* ===== VIEW 2: 30-Second Conversational Morning Briefing (早安速報) ===== */
+    .letter-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr); gap: 20px; align-items: start; }
+    .briefing-stack { display: flex; flex-direction: column; gap: 16px; }
+
+    .tldr-card {
+      background: linear-gradient(135deg, #F5F9F6 0%, #FFFFFF 100%);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
     }
 
-    .stress-kpi-v {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .stress-breakdown {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    .tldr-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
-    .stress-mini {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 13px;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    /* ===== VIEW 2: Morning Editorial Letter (市場晨信) ===== */
-    .letter-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .editorial-card {
-      padding: 28px 32px;
-    }
-
-    .editorial-masthead {
+    .tldr-item {
       display: flex;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 22px;
-    }
-
-    .editorial-kicker {
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--sage);
-      margin-bottom: 6px;
-    }
-
-    .editorial-title {
-      margin: 0;
-      font-size: clamp(20px, 2.2vw, 25px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-      color: var(--ink);
-    }
-
-    .select-pill {
-      background: var(--canvas-soft);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-      outline: none;
-    }
-
-    .essay-section {
-      margin-bottom: 24px;
-    }
-
-    .essay-section:last-child { margin-bottom: 0; }
-
-    .essay-h {
-      margin: 0 0 10px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink);
-      border-left: 3px solid var(--sage);
-      padding-left: 11px;
-      line-height: 1.35;
-    }
-
-    .essay-list {
-      margin: 0;
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
+      gap: 11px;
+      background: #FFFFFF;
+      border: 1px solid rgba(75, 103, 88, 0.14);
+      border-radius: 15px;
+      padding: 12px 15px;
       font-size: 14.5px;
-      color: #363E39;
-      line-height: 1.82;
-    }
-
-    .essay-list.is-numbered {
-      list-style: none;
-      padding-left: 12px;
-    }
-
-    .memory-bookmark {
-      margin-top: 22px;
-      background: var(--canvas-soft);
-      border-radius: 16px;
-      padding: 15px 18px;
-      font-size: 13px;
-      color: var(--ink-2);
-      line-height: 1.65;
-    }
-
-    .macro-side {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .macro-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .macro-pill {
-      background: var(--canvas-soft);
-      border-radius: 14px;
-      padding: 11px 12px;
-    }
-
-    /* ===== VIEW 3: Portfolio Management ===== */
-    .manage-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 12px;
       font-weight: 600;
-      color: var(--ink-2);
-    }
-
-    .form-input {
-      background: var(--canvas-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13.5px;
       color: var(--ink);
-      outline: none;
-      transition: border-color 0.15s ease;
+      line-height: 1.6;
     }
 
-    .form-input:focus { border-color: var(--sage); background: var(--surface); }
-
-    .btn-primary {
-      border: none;
-      border-radius: 999px;
+    .tldr-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
       background: var(--sage);
       color: #FFFFFF;
-      padding: 11px 22px;
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: background 0.16s ease;
-    }
-
-    .btn-primary:hover { background: var(--sage-mid); }
-
-    .btn-del {
-      border: none;
-      border-radius: 999px;
-      background: var(--neg-bg);
-      color: var(--neg);
-      padding: 5px 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .btn-del:hover { opacity: 0.85; }
-
-    .manage-row {
+      font-size: 12px;
+      font-weight: 800;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
+    .brief-card { padding: 20px 24px; }
+    .brief-card-h { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--ink); border-left: 3px solid var(--sage); padding-left: 10px; }
+    .brief-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #363E39; line-height: 1.72; }
+    .brief-ul.is-numbered { list-style: none; padding-left: 10px; }
+
+    .select-pill { background: var(--canvas-soft); border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 700; color: var(--ink); outline: none; }
+    .macro-side { display: flex; flex-direction: column; gap: 16px; }
+    .macro-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+    .macro-pill { background: var(--canvas-soft); border-radius: 14px; padding: 10px 11px; }
+
+    /* ===== VIEW 3: Trade Ledger & Manage ===== */
+    .manage-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .form-input {
+      background: var(--canvas-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 13.5px; color: var(--ink); outline: none; transition: border-color 0.15s ease;
+    }
+    .form-input:focus { border-color: var(--sage); background: var(--surface); }
+    .btn-primary { border: none; border-radius: 999px; background: var(--sage); color: #FFFFFF; padding: 10px 20px; font-size: 13px; font-weight: 700; }
+    .btn-primary:hover { background: var(--sage-mid); }
+    .btn-ghost { border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--ink-2); padding: 8px 15px; font-size: 12px; font-weight: 700; }
+    .btn-ghost:hover { background: var(--canvas-soft); color: var(--ink); }
+    .btn-del { border: none; border-radius: 999px; background: var(--neg-bg); color: var(--neg); padding: 5px 11px; font-size: 11.5px; font-weight: 700; }
+    .manage-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
     .manage-row:last-child { border-bottom: none; }
 
+    /* ===== Trade Buy / Sell / Edit Modal ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 22, 0.45);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 24px 24px 22px;
+      box-shadow: 0 24px 56px -18px rgba(15, 22, 18, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .modal-close { border: none; background: var(--canvas-soft); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; color: var(--ink-2); }
+    .modal-preview { background: var(--sage-tint); border: 1px solid var(--sage-border); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; color: var(--sage-deep); line-height: 1.55; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 140;
+      box-shadow: var(--shadow-float);
+    }
+
     /* ===== Responsive Breakpoints ===== */
-    @media (max-width: 1120px) {
-      .hero-banner { grid-template-columns: 1fr; gap: 18px; }
+    @media (max-width: 1180px) {
+      .hero-banner { grid-template-columns: 1fr; gap: 16px; }
+      .hero-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .master-detail { grid-template-columns: 1fr; }
       .letter-layout { grid-template-columns: 1fr; }
       .stress-body { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 900px) {
-      .app-shell {
-        padding: 14px 14px calc(92px + env(safe-area-inset-bottom));
-      }
+      .app-shell { padding: 14px 14px calc(92px + env(safe-area-inset-bottom)); }
       .left-rail { display: none; }
       .workspace-frame { display: block; }
       .mobile-dock {
         display: flex;
         position: fixed;
-        left: 16px;
-        right: 16px;
+        left: 14px; right: 14px;
         bottom: calc(12px + env(safe-area-inset-bottom));
         background: rgba(255, 255, 255, 0.94);
         backdrop-filter: blur(14px);
@@ -1321,47 +832,21 @@
         gap: 6px;
       }
       .dock-btn {
-        flex: 1;
-        border: none;
-        background: transparent;
-        color: var(--ink-muted);
-        border-radius: 999px;
-        padding: 9px 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        font-size: 12.5px;
-        font-weight: 700;
-        min-height: 44px;
-        transition: all 0.16s ease;
+        flex: 1; border: none; background: transparent; color: var(--ink-muted);
+        border-radius: 999px; padding: 9px 6px;
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        font-size: 12.5px; font-weight: 700; min-height: 44px;
       }
-      .dock-btn.is-active {
-        background: var(--ink);
-        color: #FFFFFF;
-      }
-      .studio-split-2,
-      .sentiment-gauges-2,
-      .points-grid-2,
-      .manage-grid,
-      .slider-grid,
-      .stress-kpis {
-        grid-template-columns: 1fr;
-      }
-      .hero-tiles {
-        grid-template-columns: 1fr;
-      }
-      .studio-card, .editorial-card, .stress-card {
-        padding: 18px 16px;
-      }
-      .hero-banner {
-        padding: 20px 18px;
-      }
+      .dock-btn.is-active { background: var(--ink); color: #FFFFFF; }
+      .studio-split-2, .sentiment-gauges-2, .points-grid-2, .manage-grid, .slider-grid, .stress-kpis { grid-template-columns: 1fr; }
+      .lev-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .studio-card, .tracker-card, .stress-card, .tldr-card, .brief-card { padding: 18px 16px; }
+      .hero-banner { padding: 20px 17px; }
       .brand-tagline { display: none; }
       .sync-chip { padding: 6px 10px; font-size: 11px; }
-      .privacy-btn { padding: 6px 11px; font-size: 11.5px; }
-      .plain-greeks { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
+      .privacy-btn { padding: 6px 10px; font-size: 11.5px; }
+      .plain-greeks, .form-grid { grid-template-columns: 1fr; }
+      .lt-grid { grid-template-columns: 1fr; }
     }
 
     /* ===== AES-256 Passcode Gate ===== */
@@ -1545,7 +1030,7 @@
             <h1 class="brand-name">慢波</h1>
             <span class="brand-en">SlowWave</span>
           </div>
-          <p class="brand-tagline">在波動裡，用從容節奏看懂你的每一筆持倉與市場脈絡</p>
+          <p class="brand-tagline">把持倉、真實槓桿與市場雜訊，整理成一眼看懂的日常節奏</p>
         </div>
       </div>
 
@@ -1554,6 +1039,12 @@
           <span class="sync-dot"></span>
           <span id="sync-time-label">載入中</span>
         </div>
+
+        <div class="ccy-switch" role="group" aria-label="切換幣別">
+          <button class="ccy-btn is-active" data-ccy="USD" type="button">USD</button>
+          <button class="ccy-btn" data-ccy="TWD" type="button">台幣</button>
+        </div>
+
         <button id="btn-privacy" class="privacy-btn" type="button" aria-pressed="false">
           <svg id="privacy-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
@@ -1570,25 +1061,22 @@
       <nav class="left-rail" aria-label="主導覽">
         <button class="rail-btn is-active" data-nav="portfolio" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="9" rx="2" />
-            <rect x="14" y="3" width="7" height="5" rx="2" />
-            <rect x="14" y="12" width="7" height="9" rx="2" />
-            <rect x="3" y="16" width="7" height="5" rx="2" />
+            <rect x="3" y="3" width="7" height="9" rx="2" /><rect x="14" y="3" width="7" height="5" rx="2" />
+            <rect x="14" y="12" width="7" height="9" rx="2" /><rect x="3" y="16" width="7" height="5" rx="2" />
           </svg>
           <span>持倉</span>
         </button>
         <button class="rail-btn" data-nav="letter" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 6h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" />
-            <path d="m4 7 8 6 8-6" />
+            <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
           </svg>
-          <span>晨信</span>
+          <span>早報</span>
         </button>
         <button class="rail-btn" data-nav="manage" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 5v14M5 12h14" />
           </svg>
-          <span>部位</span>
+          <span>交易</span>
         </button>
         <div class="rail-divider"></div>
         <div class="rail-monogram" title="慢波 SlowWave">SW</div>
@@ -1601,21 +1089,33 @@
           <!-- Portfolio Hero Banner -->
           <div class="hero-banner">
             <div>
-              <div class="hero-eyebrow">我的持倉總市值（含股票與選擇權）</div>
+              <div class="hero-eyebrow">
+                <span>我的投資組合總淨值</span>
+                <span id="hero-fx-tag" class="hero-fx-tag tabular">USD 計價</span>
+              </div>
               <div id="hero-total-value" class="hero-value tabular">--</div>
               <div class="hero-substats">
                 <div class="hero-stat-pill tabular">
-                  <span class="hero-stat-label">累積未實現</span>
+                  <span class="hero-stat-label">未實現損益</span>
                   <span id="hero-total-pnl" class="hero-stat-num">--</span>
                 </div>
                 <div class="hero-stat-pill tabular">
                   <span class="hero-stat-label">今日變動</span>
                   <span id="hero-daily-pnl" class="hero-stat-num">--</span>
                 </div>
+                <div id="hero-realized-pill" class="hero-stat-pill tabular hidden">
+                  <span class="hero-stat-label">已實現損益</span>
+                  <span id="hero-realized-pnl" class="hero-stat-num">--</span>
+                </div>
               </div>
             </div>
 
             <div class="hero-tiles">
+              <div class="hero-tile is-highlight">
+                <span class="hero-tile-k">全組合真實槓桿</span>
+                <span id="hero-leverage" class="hero-tile-v tabular">--</span>
+                <span id="hero-exposure-sub" class="hero-tile-sub tabular">穿透曝險 --</span>
+              </div>
               <div class="hero-tile">
                 <span class="hero-tile-k">市場恐慌 VIX</span>
                 <span id="hero-vix" class="hero-tile-v tabular">--</span>
@@ -1624,11 +1124,11 @@
               <div class="hero-tile">
                 <span class="hero-tile-k">每日時間流逝</span>
                 <span id="hero-theta" class="hero-tile-v tabular">--</span>
-                <span class="hero-tile-sub">全選擇權每日 Theta 合計</span>
+                <span class="hero-tile-sub">全選擇權 Theta 合計</span>
               </div>
               <div class="hero-tile">
-                <span class="hero-tile-k">今日持倉健檢</span>
-                <span id="hero-health-title" class="hero-tile-v" style="font-size:16px;">--</span>
+                <span class="hero-tile-k">今日健檢</span>
+                <span id="hero-health-title" class="hero-tile-v" style="font-size:15px;">--</span>
                 <span id="hero-health-sub" class="hero-tile-sub">--</span>
               </div>
             </div>
@@ -1636,40 +1136,17 @@
 
           <!-- Master-Detail Core Workspace -->
           <div class="master-detail">
-            <!-- LEFT SPINE: Holdings List + Portfolio Health + Timeline -->
+            <!-- LEFT SPINE: Holdings List with Quick Buy/Sell/Edit -->
             <div class="spine-col">
               <div class="card pad-card">
                 <div class="section-head">
                   <div>
                     <h2 class="section-title">我的持倉清單</h2>
-                    <p class="section-sub">點選任一部位，右側立即連動該檔全部分析</p>
+                    <p class="section-sub">點選看右側深潛分析，或直接點買入／賣出彈性調整庫存</p>
                   </div>
                 </div>
                 <div id="holding-filters" class="chip-row" style="margin-bottom:12px;"></div>
                 <div id="holding-list" class="holding-list"></div>
-              </div>
-
-              <!-- Portfolio Structure & P&L Contribution -->
-              <div class="card pad-card">
-                <div class="section-head" style="margin-bottom:4px;">
-                  <div>
-                    <h2 class="section-title">資金權重與損益貢獻</h2>
-                    <p class="section-sub">一眼看出哪一筆持倉主導今日與整體績效</p>
-                  </div>
-                </div>
-                <div id="alloc-bar" class="alloc-bar"></div>
-                <div id="contrib-list"></div>
-              </div>
-
-              <!-- Key Events Horizontal/Stepped Timeline -->
-              <div class="card pad-card">
-                <div class="section-head" style="margin-bottom:4px;">
-                  <div>
-                    <h2 class="section-title">關鍵事件時間軸</h2>
-                    <p class="section-sub">自動追蹤財報日與選擇權到期節點，提前防範 IV Crush</p>
-                  </div>
-                </div>
-                <div id="events-timeline" class="timeline-track"></div>
               </div>
             </div>
 
@@ -1677,12 +1154,28 @@
             <div id="holding-studio" class="card studio-card"></div>
           </div>
 
-          <!-- Full-Width Killer Feature: Portfolio Stress Test -->
+          <!-- Complete Portfolio Tracker: Look-Through Underlying, Leverage Breakdown & Timeline -->
+          <div class="card tracker-card">
+            <div class="section-head" style="margin-bottom:10px;">
+              <div>
+                <h2 class="section-title" style="font-size:17px;">完整 Portfolio 透視：底層證券、真實槓桿與曝險比例</h2>
+                <p class="section-sub">自動穿透 2x / 3x 槓桿 ETF 內建倍數與選擇權 Delta 槓桿，看清您真正的風險集中在哪裡</p>
+              </div>
+              <div class="seg-tabs" id="tracker-tabs" role="tablist">
+                <button class="seg-tab is-active" data-tracker="lookthrough" type="button">底層證券透視</button>
+                <button class="seg-tab" data-tracker="leverage" type="button">各部位槓桿明細</button>
+                <button class="seg-tab" data-tracker="timeline" type="button">資產結構與事件</button>
+              </div>
+            </div>
+            <div id="tracker-body"></div>
+          </div>
+
+          <!-- Full-Width Portfolio Stress Test -->
           <div class="card stress-card">
             <div class="stress-top">
               <div>
                 <h2 class="section-title" style="font-size:17px;">全組合情境壓力測試</h2>
-                <p class="section-sub">拖動滑桿或點選情境，同步重算您手上股票與所有選擇權的合計損益變化</p>
+                <p class="section-sub">假設底層美股今晚大漲或急跌，同步重算您手上股票與所有選擇權合計會賺賠多少</p>
               </div>
               <div class="preset-row" id="stress-presets">
                 <button class="preset-btn" data-spot="-10" data-iv="15" type="button">急跌 -10%</button>
@@ -1710,15 +1203,15 @@
                   <input id="stress-iv" type="range" min="-30" max="30" step="5" value="0" />
                 </label>
                 <p style="margin:0;font-size:11.5px;color:var(--ink-muted);line-height:1.5;">
-                  說明：選擇權以 Black-Scholes 定價模型即時重算標的漲跌與波動率（Vega）變化，股票與期貨以線性變動計入，協助您在進出場前預先感受整體部位的抗震度。
+                  選擇權以 Black-Scholes 即時重算股價與波動率變化，股票與期貨以線性變動計入；會自動依您選擇的 USD 或台幣計價。
                 </p>
               </div>
 
               <div class="stress-result-grid">
                 <div class="stress-kpis">
                   <div class="stress-kpi is-hero">
-                    <div class="stress-kpi-k">情境下組合損益增減</div>
-                    <div id="stress-delta-val" class="stress-kpi-v tabular">$0.00</div>
+                    <div class="stress-kpi-k">情境下損益增減</div>
+                    <div id="stress-delta-val" class="stress-kpi-v tabular">$0</div>
                   </div>
                   <div class="stress-kpi">
                     <div class="stress-kpi-k">模擬後總市值</div>
@@ -1735,36 +1228,40 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 2: 慢波晨信（輔助大盤與跨日脈絡） ==================== -->
+        <!-- ==================== VIEW 2: 30 秒早安速報（口語、極簡、掃讀） ==================== -->
         <section id="view-letter" class="hidden">
           <div class="letter-layout">
-            <article class="card editorial-card">
-              <div class="editorial-masthead">
-                <div>
-                  <div id="letter-kicker" class="editorial-kicker">SLOWWAVE MORNING LETTER</div>
-                  <h2 id="letter-title" class="editorial-title">載入今日晨信中</h2>
+            <div class="briefing-stack">
+              <!-- Top 30-Second TL;DR Card -->
+              <div class="tldr-card">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                  <div>
+                    <div id="letter-kicker" style="font-size:11.5px;font-weight:800;letter-spacing:0.08em;color:var(--sage);margin-bottom:4px;">30 秒早安速報</div>
+                    <h2 id="letter-title" style="margin:0;font-size:clamp(20px,2.2vw,24px);font-weight:800;letter-spacing:-0.02em;line-height:1.3;">載入中</h2>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span id="letter-ctx-pill" class="pill pill-sage">跨日脈絡</span>
+                    <select id="letter-date-select" class="select-pill tabular" aria-label="選擇早報日期"></select>
+                  </div>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <span id="letter-ctx-pill" class="pill pill-sage">跨日脈絡</span>
-                  <select id="letter-date-select" class="select-pill tabular" aria-label="選擇歷史晨信日期"></select>
-                </div>
+                <ul id="letter-tldr" class="tldr-list"></ul>
               </div>
 
-              <div id="letter-sections"></div>
+              <!-- Remaining Scannable Cards -->
+              <div id="letter-cards" class="briefing-stack"></div>
 
-              <div class="memory-bookmark">
-                <strong style="color:var(--ink);display:block;margin-bottom:4px;">寫入跨日脈絡庫（明日 06:30 晨信自動延續追蹤）</strong>
-                <span id="letter-memory"></span>
+              <div class="card brief-card" style="background:var(--canvas-soft);box-shadow:none;">
+                <div style="font-size:12px;font-weight:800;color:var(--ink);margin-bottom:4px;">寫入跨日脈絡記憶（明早 06:30 自動延續追蹤）</div>
+                <div id="letter-memory" style="font-size:13px;color:var(--ink-2);line-height:1.65;"></div>
               </div>
-            </article>
+            </div>
 
             <aside class="macro-side">
-              <!-- Market Bridge Card -->
               <div class="card pad-card">
                 <div class="section-head">
                   <div>
-                    <h3 class="section-title">今日大盤溫度與歸因</h3>
-                    <p class="section-sub">先掌握整體環境，再回到持倉做判斷</p>
+                    <h3 class="section-title">昨晚大盤快速掃描</h3>
+                    <p class="section-sub">先看溫度，再決定今天怎麼應對</p>
                   </div>
                 </div>
                 <div class="macro-metrics tabular">
@@ -1774,36 +1271,35 @@
                   </div>
                   <div class="macro-pill">
                     <div style="font-size:11px;color:var(--ink-muted);font-weight:600;">SPY 標普</div>
-                    <div id="macro-spy" style="font-size:15px;font-weight:800;margin-top:2px;">--</div>
+                    <div id="macro-spy" style="font-size:14.5px;font-weight:800;margin-top:2px;">--</div>
                   </div>
                   <div class="macro-pill">
                     <div style="font-size:11px;color:var(--ink-muted);font-weight:600;">QQQ 那指</div>
-                    <div id="macro-qqq" style="font-size:15px;font-weight:800;margin-top:2px;">--</div>
+                    <div id="macro-qqq" style="font-size:14.5px;font-weight:800;margin-top:2px;">--</div>
                   </div>
                 </div>
                 <div class="reason-box">
-                  <div class="reason-label" style="margin-bottom:4px;">AI 大盤主因摘要</div>
+                  <div class="reason-label" style="margin-bottom:4px;">一句話看昨晚為什麼動</div>
                   <p id="macro-reason" class="reason-text">--</p>
                 </div>
               </div>
 
-              <!-- Market Sentiment Gauges -->
               <div class="card pad-card">
                 <div class="section-head">
                   <div>
-                    <h3 class="section-title">大盤散戶 vs 專業媒體</h3>
-                    <p class="section-sub">AI 語意解讀（-1 極空 至 +1 極多）</p>
+                    <h3 class="section-title">大盤散戶 vs 媒體情緒</h3>
+                    <p class="section-sub">看大家在怕什麼、在嗨什麼</p>
                   </div>
                 </div>
                 <div id="macro-divergence" class="diagnosis-strip is-warn hidden" style="margin-bottom:12px;font-size:12.5px;padding:10px 12px;"></div>
                 <div class="sentiment-gauges-2" style="margin-bottom:12px;">
                   <div class="gauge-box">
-                    <div class="gauge-title">社群散戶情緒</div>
+                    <div class="gauge-title">社群散戶</div>
                     <div class="gauge-sub">Reddit / Stocktwits</div>
                     <div id="macro-gauge-retail"></div>
                   </div>
                   <div class="gauge-box">
-                    <div class="gauge-title">專業媒體情緒</div>
+                    <div class="gauge-title">財經媒體</div>
                     <div class="gauge-sub">MarketWatch / Yahoo</div>
                     <div id="macro-gauge-media"></div>
                   </div>
@@ -1814,14 +1310,14 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 3: 部位管理與自動化 ==================== -->
+        <!-- ==================== VIEW 3: 交易紀錄與部位管理 ==================== -->
         <section id="view-manage" class="hidden">
           <div class="manage-grid">
             <div class="card pad-card">
               <div class="section-head">
                 <div>
-                  <h2 class="section-title">快速試算新增持倉</h2>
-                  <p class="section-sub">支援美股股票、選擇權（Call / Put）與美股期貨</p>
+                  <h2 class="section-title">新建一筆持倉部位</h2>
+                  <p class="section-sub">支援美股股票、槓桿 ETF（自動辨識倍數）、選擇權與期貨</p>
                 </div>
               </div>
               <form id="add-pos-form" class="form-grid">
@@ -1842,12 +1338,16 @@
                   <input id="f-qty" class="form-input" type="number" step="any" value="100" required />
                 </label>
                 <label class="form-field">
-                  <span>平均成本價</span>
+                  <span>平均成本價（美元）</span>
                   <input id="f-cost" class="form-input" type="number" step="any" value="70" required />
                 </label>
                 <label class="form-field">
-                  <span>目前試算現價</span>
+                  <span>目前試算現價（美元）</span>
                   <input id="f-last" class="form-input" type="number" step="any" value="72" required />
+                </label>
+                <label class="form-field">
+                  <span>ETF 內建槓桿倍數（一般個股填 1）</span>
+                  <input id="f-lev" class="form-input" type="number" step="0.5" value="1" />
                 </label>
                 <label class="form-field opt-only hidden">
                   <span>買權 / 賣權</span>
@@ -1865,16 +1365,15 @@
                   <input id="f-exp" class="form-input" type="date" value="2027-04-16" />
                 </label>
                 <label class="form-field opt-only hidden">
-                  <span>標的股票現價</span>
+                  <span>標的現價（美元）</span>
                   <input id="f-und" class="form-input" type="number" step="any" value="68" />
                 </label>
                 <label class="form-field opt-only hidden">
                   <span>隱含波動率 IV（%）</span>
                   <input id="f-iv" class="form-input" type="number" step="any" value="55" />
                 </label>
-                <div style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;flex-wrap:wrap;">
-                  <span style="font-size:11.5px;color:var(--ink-muted);">此處新增會暫存於本機瀏覽器試算；若要永久寫入每日排程，直接在對話傳送持倉即可。</span>
-                  <button class="btn-primary" type="submit">加入試算清單</button>
+                <div style="grid-column:1 / -1;display:flex;align-items:center;justify-content:flex-end;margin-top:4px;">
+                  <button class="btn-primary" type="submit">加入投資組合</button>
                 </div>
               </form>
             </div>
@@ -1883,30 +1382,26 @@
               <div class="card pad-card">
                 <div class="section-head">
                   <div>
-                    <h2 class="section-title">目前追蹤部位明細</h2>
-                    <p class="section-sub">同步自您的雲端資料庫，支援即時切換檢視</p>
+                    <h2 class="section-title">目前庫存管理</h2>
+                    <p class="section-sub">買賣調整後可一鍵複製文字傳給 Antigravity 同步雲端排程</p>
                   </div>
-                  <button id="btn-restore-cloud" class="reset-link" type="button">還原雲端最新持倉</button>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button id="btn-copy-sync" class="btn-ghost" type="button">複製同步指令</button>
+                    <button id="btn-restore-cloud" class="reset-link" type="button">還原雲端最新</button>
+                  </div>
                 </div>
                 <div id="manage-list"></div>
               </div>
 
               <div class="card pad-card">
-                <div class="section-head" style="margin-bottom:8px;">
+                <div class="section-head">
                   <div>
-                    <h2 class="section-title">雲端自動排程運作狀態</h2>
-                    <p class="section-sub">免開電腦，全部由雲端依照台灣時間準時自動更新</p>
+                    <h2 class="section-title">買賣交易紀錄與已實現損益</h2>
+                    <p class="section-sub">紀錄您在手機上每次加碼、減碼與平倉的歷史明細</p>
                   </div>
-                  <span class="pill pill-pos">運作中</span>
+                  <button id="btn-clear-trades" class="reset-link" type="button">清空本機紀錄</button>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-2);">
-                  <div style="background:var(--canvas-soft);border-radius:12px;padding:10px 13px;">
-                    <strong style="color:var(--ink);">每日慢波晨信</strong>：每週二至週六 06:30（美股收盤後自動更新報價、IV、輿情與跨日 AI 晨信）
-                  </div>
-                  <div style="background:var(--canvas-soft);border-radius:12px;padding:10px 13px;">
-                    <strong style="color:var(--ink);">美股盤中即時同步</strong>：週一至週五 21:00～23:45、週二至週六 00:00～05:45 每 15 分鐘輕量更新股價與 IV
-                  </div>
-                </div>
+                <div id="trade-ledger"></div>
               </div>
             </div>
           </div>
@@ -1919,94 +1414,227 @@
   <nav class="mobile-dock" aria-label="手機底部導覽">
     <button class="dock-btn is-active" data-nav="portfolio" type="button">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="7" height="9" rx="2" />
-        <rect x="14" y="3" width="7" height="5" rx="2" />
-        <rect x="14" y="12" width="7" height="9" rx="2" />
-        <rect x="3" y="16" width="7" height="5" rx="2" />
+        <rect x="3" y="3" width="7" height="9" rx="2" /><rect x="14" y="3" width="7" height="5" rx="2" />
+        <rect x="14" y="12" width="7" height="9" rx="2" /><rect x="3" y="16" width="7" height="5" rx="2" />
       </svg>
       <span>我的持倉</span>
     </button>
     <button class="dock-btn" data-nav="letter" type="button">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 6h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" />
-        <path d="m4 7 8 6 8-6" />
+        <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
       </svg>
-      <span>市場晨信</span>
+      <span>早安速報</span>
     </button>
     <button class="dock-btn" data-nav="manage" type="button">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 5v14M5 12h14" />
       </svg>
-      <span>部位管理</span>
+      <span>交易管理</span>
     </button>
   </nav>
+
+  <!-- Buy / Sell / Edit Transaction Modal -->
+  <div id="sw-trade-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="調整持倉交易">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="tm-title" style="margin:0;font-size:18px;font-weight:800;">調整庫存</h3>
+          <div id="tm-sub" style="font-size:12px;color:var(--ink-muted);margin-top:2px;" class="tabular"></div>
+        </div>
+        <button id="tm-close" class="modal-close" type="button" aria-label="關閉">×</button>
+      </div>
+
+      <div class="seg-tabs" id="tm-mode-tabs" style="width:100%;justify-content:space-between;">
+        <button class="seg-tab is-active" data-tmode="BUY" type="button" style="flex:1;">買入加碼</button>
+        <button class="seg-tab" data-tmode="SELL" type="button" style="flex:1;">賣出減碼</button>
+        <button class="seg-tab" data-tmode="EDIT" type="button" style="flex:1;">直接校正</button>
+      </div>
+
+      <form id="tm-form" style="display:flex;flex-direction:column;gap:12px;">
+        <label class="form-field">
+          <span id="tm-qty-lbl">買入股數 / 口數</span>
+          <input id="tm-qty" class="form-input tabular" type="number" step="any" min="0" required />
+        </label>
+        <label class="form-field">
+          <span id="tm-price-lbl">本次成交均價（美元）</span>
+          <input id="tm-price" class="form-input tabular" type="number" step="any" min="0" required />
+        </label>
+        <label id="tm-lev-wrap" class="form-field hidden">
+          <span>內建槓桿倍數（例如 QLD=2, SOXL=3, 一般個股=1）</span>
+          <input id="tm-lev" class="form-input tabular" type="number" step="0.5" />
+        </label>
+
+        <div id="tm-preview" class="modal-preview tabular">請輸入數量與成交價以預覽結果</div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+          <button id="tm-cancel" class="btn-ghost" type="button">取消</button>
+          <button id="tm-submit" class="btn-primary" type="submit">確認套用</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="sw-toast" class="toast hidden"></div>
 
   <script>
     /*__LIVE_PAYLOAD_START__*/
     let LIVE_PAYLOAD = { version: '', snapshot: {}, positions: [], sentiments: [], move_reasons: {}, reports: [] };
-    const ENCRYPTED_BLOB = {"v": 1, "iter": 200000, "salt": "rRPBrH08mkKKNHjBBwYqSw==", "iv": "sczuyD4s7kgYzGnQ", "ct": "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", "updated": "2026-12-15 12:19:30"};
+    const ENCRYPTED_BLOB = {"v": 1, "iter": 200000, "salt": "l3X0spU8FtHGqemswkq7xA==", "iv": "6pSr7GjrNXNRHzXZ", "ct": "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", "updated": "2026-12-15 12:36:49"};
     /*__LIVE_PAYLOAD_END__*/
 
-    const STORAGE_POS_KEY = "slowwave_positions_v2";
-    const STORAGE_VER_KEY = "slowwave_version_v2";
+    const STORAGE_POS_KEY = "slowwave_positions_v3";
+    const STORAGE_VER_KEY = "slowwave_version_v3";
+    const STORAGE_DIRTY_KEY = "slowwave_dirty_v3";
+    const STORAGE_TRADES_KEY = "slowwave_trades_v3";
     const STORAGE_PRIV_KEY = "slowwave_privacy_v1";
+    const STORAGE_CCY_KEY = "slowwave_ccy_v1";
 
-    const ALLOC_COLORS = ["#4B6758", "#84A491", "#C18A46", "#647B8C", "#A06C6C", "#7C8A62"];
+    const JS_LEV_CATALOG = {
+      QLD: { leverage: 2, underlying: "QQQ", name: "那斯達克 100 (QQQ)", sector: "科技指數" },
+      TQQQ: { leverage: 3, underlying: "QQQ", name: "那斯達克 100 (QQQ)", sector: "科技指數" },
+      QID: { leverage: -2, underlying: "QQQ", name: "那斯達克 100 (QQQ)", sector: "科技指數" },
+      SQQQ: { leverage: -3, underlying: "QQQ", name: "那斯達克 100 (QQQ)", sector: "科技指數" },
+      QQQ: { leverage: 1, underlying: "QQQ", name: "那斯達克 100 (QQQ)", sector: "科技指數" },
+      SOXL: { leverage: 3, underlying: "SOXX", name: "費城半導體 (SOXX)", sector: "半導體" },
+      SOXS: { leverage: -3, underlying: "SOXX", name: "費城半導體 (SOXX)", sector: "半導體" },
+      USD: { leverage: 2, underlying: "SOXX", name: "費城半導體 (SOXX)", sector: "半導體" },
+      SOXX: { leverage: 1, underlying: "SOXX", name: "費城半導體 (SOXX)", sector: "半導體" },
+      SMH: { leverage: 1, underlying: "SOXX", name: "費城半導體 (SOXX)", sector: "半導體" },
+      SSO: { leverage: 2, underlying: "SPY", name: "標普 500 (SPY)", sector: "美股大盤" },
+      UPRO: { leverage: 3, underlying: "SPY", name: "標普 500 (SPY)", sector: "美股大盤" },
+      SPXL: { leverage: 3, underlying: "SPY", name: "標普 500 (SPY)", sector: "美股大盤" },
+      SPY: { leverage: 1, underlying: "SPY", name: "標普 500 (SPY)", sector: "美股大盤" },
+      VOO: { leverage: 1, underlying: "SPY", name: "標普 500 (SPY)", sector: "美股大盤" },
+      TNA: { leverage: 3, underlying: "IWM", name: "羅素 2000 (IWM)", sector: "中小型股" },
+      TMF: { leverage: 3, underlying: "TLT", name: "20年期美債 (TLT)", sector: "長天期美債" },
+      NVDL: { leverage: 2, underlying: "NVDA", name: "輝達 (NVDA)", sector: "半導體個股" },
+      TSLL: { leverage: 2, underlying: "TSLA", name: "特斯拉 (TSLA)", sector: "電動車與AI" },
+      CONL: { leverage: 2, underlying: "COIN", name: "Coinbase (COIN)", sector: "加密概念" },
+      MSTU: { leverage: 2, underlying: "MSTR", name: "MicroStrategy (MSTR)", sector: "加密概念" },
+      MNQ: { leverage: 1, underlying: "QQQ", name: "那斯達克 100 (QQQ)", sector: "科技指數" },
+      NQ: { leverage: 1, underlying: "QQQ", name: "那斯達克 100 (QQQ)", sector: "科技指數" },
+      MES: { leverage: 1, underlying: "SPY", name: "標普 500 (SPY)", sector: "美股大盤" },
+      ES: { leverage: 1, underlying: "SPY", name: "標普 500 (SPY)", sector: "美股大盤" }
+    };
+
+    const ALLOC_COLORS = ["#4B6758", "#C18A46", "#647B8C", "#84A491", "#A06C6C", "#7C8A62"];
 
     let positions = [];
+    let trades = [];
     let activeNav = "portfolio";
     let activeFilter = "ALL";
+    let activeTrackerTab = "lookthrough";
     let selectedPosId = null;
     let selectedReportDate = (LIVE_PAYLOAD.reports[0] || {}).date || "";
     let privacyMode = localStorage.getItem(STORAGE_PRIV_KEY) === "1";
+    let currency = localStorage.getItem(STORAGE_CCY_KEY) === "TWD" ? "TWD" : "USD";
 
-    // Option simulator state per selected option
     let optSimState = { posId: null, spot: 0, ivPct: 50, dte: 30 };
+    let tradeModalState = { posId: null, mode: "BUY" };
 
-    function loadInitialPositions() {
+    function getFxRate() {
+      const fx = Number(LIVE_PAYLOAD.fx_usd_twd || 32.5);
+      return fx >= 25 && fx <= 40 ? fx : 32.5;
+    }
+
+    function getLevMeta(p) {
+      const sym = (p.symbol || "").toUpperCase();
+      const cat = JS_LEV_CATALOG[sym];
+      const leverage = p.etf_leverage != null ? Number(p.etf_leverage) : (cat ? cat.leverage : 1);
+      const underlying = p.lookthrough_underlying || (cat ? cat.underlying : sym);
+      const name = p.lookthrough_name || (cat ? cat.name : `${sym} 個股`);
+      const sector = p.sector || (cat ? cat.sector : "美股個股");
+      return { leverage, underlying, name, sector };
+    }
+
+    function loadInitialState() {
+      try {
+        const t = JSON.parse(localStorage.getItem(STORAGE_TRADES_KEY) || "[]");
+        if (Array.isArray(t)) trades = t;
+      } catch (_) { trades = []; }
+
       const savedVer = localStorage.getItem(STORAGE_VER_KEY);
-      if (savedVer === LIVE_PAYLOAD.version) {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(STORAGE_POS_KEY) || "null");
-          if (Array.isArray(parsed) && parsed.length) {
-            positions = parsed;
-            return;
-          }
-        } catch (_) {}
+      const isDirty = localStorage.getItem(STORAGE_DIRTY_KEY) === "1";
+      let savedPos = null;
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_POS_KEY) || "null");
+        if (Array.isArray(parsed) && parsed.length) savedPos = parsed;
+      } catch (_) {}
+
+      const cloudPos = JSON.parse(JSON.stringify(LIVE_PAYLOAD.positions || []));
+      if (savedPos && isDirty) {
+        // Smart merge: keep user's local buy/sell adjusted quantities & costs while refreshing live cloud prices/IV!
+        const cloudById = new Map(cloudPos.map(c => [c.id, c]));
+        positions = savedPos.map(sp => {
+          const cp = cloudById.get(sp.id);
+          if (!cp) return sp;
+          return {
+            ...sp,
+            last_price: cp.last_price,
+            prev_close: cp.prev_close,
+            underlying_price: cp.underlying_price,
+            change_pct: cp.change_pct,
+            iv: cp.iv,
+            dte: cp.dte,
+            iv_history: cp.iv_history,
+            earnings_date: cp.earnings_date,
+            days_to_earnings: cp.days_to_earnings,
+          };
+        });
+      } else if (savedPos && savedVer === LIVE_PAYLOAD.version) {
+        positions = savedPos;
+      } else {
+        positions = cloudPos;
+        localStorage.setItem(STORAGE_VER_KEY, LIVE_PAYLOAD.version);
+        localStorage.setItem(STORAGE_POS_KEY, JSON.stringify(positions));
       }
-      positions = JSON.parse(JSON.stringify(LIVE_PAYLOAD.positions || []));
-      localStorage.setItem(STORAGE_VER_KEY, LIVE_PAYLOAD.version);
-      localStorage.setItem(STORAGE_POS_KEY, JSON.stringify(positions));
     }
 
-    function savePositions() {
+    function persistLocalEdit() {
       localStorage.setItem(STORAGE_POS_KEY, JSON.stringify(positions));
+      localStorage.setItem(STORAGE_DIRTY_KEY, "1");
+      localStorage.setItem(STORAGE_TRADES_KEY, JSON.stringify(trades));
     }
 
-    // ===== Formatting & Privacy Helpers =====
+    function showToast(msg) {
+      const el = document.getElementById("sw-toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__swToastTimer);
+      window.__swToastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    // ===== Formatting & Currency Helpers =====
     function escHtml(s) {
       return String(s == null ? "" : s)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function fmtUsd(val, showPlus = true) {
-      const n = Number(val || 0);
-      const sign = n < 0 ? "-" : (showPlus && n > 0 ? "+" : "");
+    function fmtMoney(usdVal, showPlus = true) {
+      const raw = Number(usdVal || 0);
+      const sign = raw < 0 ? "-" : (showPlus && raw > 0 ? "+" : "");
       if (privacyMode) return `${sign}•••••`;
-      return `${sign}$${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (currency === "TWD") {
+        const twd = Math.abs(raw) * getFxRate();
+        return `${sign}NT$${Math.round(twd).toLocaleString("en-US")}`;
+      }
+      return `${sign}$${Math.abs(raw).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
-    function fmtUsdCompact(val, showPlus = false) {
-      const n = Number(val || 0);
-      const sign = n < 0 ? "-" : (showPlus && n > 0 ? "+" : "");
+    function fmtMoneyCompact(usdVal, showPlus = false) {
+      const raw = Number(usdVal || 0);
+      const sign = raw < 0 ? "-" : (showPlus && raw > 0 ? "+" : "");
       if (privacyMode) return `${sign}••••`;
-      return `${sign}$${Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+      if (currency === "TWD") {
+        const twd = Math.abs(raw) * getFxRate();
+        if (twd >= 10000) return `${sign}NT$${(twd / 10000).toFixed(1)}萬`;
+        return `${sign}NT$${Math.round(twd).toLocaleString("en-US")}`;
+      }
+      return `${sign}$${Math.abs(raw).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
     }
 
-    function fmtPrice(val) {
+    // Stock/option market prices always display in native USD so quotes are unambiguous
+    function fmtQuote(val) {
       return `$${Number(val || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
@@ -2028,22 +1656,19 @@
     function shortTitleOf(p) {
       if (p.asset_type === "OPTION") {
         const expShort = (p.expiration || "").slice(2, 7).replace("-", "/");
-        const r = (p.option_right || "CALL")[0];
-        return `${p.symbol} ${expShort} ${p.strike}${r}`;
+        return `${p.symbol} ${expShort} ${p.strike}${(p.option_right || "CALL")[0]}`;
       }
       if (p.asset_type === "FUTURE") return `${p.symbol} 期貨`;
       return `${p.symbol} 美股現貨`;
     }
 
     function fullTitleOf(p) {
-      if (p.asset_type === "OPTION") {
-        return `${p.symbol} ${p.expiration || ""} ${p.strike} ${p.option_right || "CALL"}`;
-      }
+      if (p.asset_type === "OPTION") return `${p.symbol} ${p.expiration || ""} ${p.strike} ${p.option_right || "CALL"}`;
       if (p.asset_type === "FUTURE") return `${p.symbol} 美股期貨`;
       return `${p.symbol} 美股現貨`;
     }
 
-    // ===== Portfolio & Black-Scholes Quant Math =====
+    // ===== Quant Math: Black-Scholes & Look-Through Leverage =====
     function normCdf(x) {
       const t = 1 / (1 + 0.2316419 * Math.abs(x));
       const d = 0.3989422804 * Math.exp(-0.5 * x * x);
@@ -2051,9 +1676,7 @@
       return x >= 0 ? 1 - p : p;
     }
 
-    function normPdf(x) {
-      return 0.3989422804 * Math.exp(-0.5 * x * x);
-    }
+    function normPdf(x) { return 0.3989422804 * Math.exp(-0.5 * x * x); }
 
     function bsPrice(S, K, T, r, sigma, right) {
       const t = Math.max(T, 1e-5);
@@ -2078,7 +1701,6 @@
       const isLong = qty >= 0;
       const itmProb = isCall ? normCdf(d2) : normCdf(-d2);
       const breakeven = isCall ? K + avgCost : K - avgCost;
-
       const d2Be = (Math.log(Math.max(S, 0.01) / Math.max(breakeven, 0.01)) + (r - 0.5 * sig * sig) * T) / (sig * sqT);
       let pop = isCall ? normCdf(d2Be) : normCdf(-d2Be);
       if (!isLong) pop = 1 - pop;
@@ -2089,29 +1711,19 @@
       const thetaDaySingle = thetaAnnual / 365;
       const vega1PctSingle = (S * nd1 * sqT) / 100;
 
-      const sign = isLong ? 1 : -1;
-      const absContracts = Math.abs(qty);
-      const totalDeltaShares = deltaSingle * qty * mult;
-      const totalThetaDay = thetaDaySingle * qty * mult;
-      const totalVega1Pct = vega1PctSingle * qty * mult;
-      const beDistPct = ((breakeven - S) / Math.max(S, 0.01)) * 100;
-
       return {
         pop: Math.max(0.5, Math.min(99.5, pop * 100)),
         itmProb: Math.max(0.5, Math.min(99.5, itmProb * 100)),
         breakeven,
-        beDistPct,
-        totalDeltaShares,
-        totalThetaDay,
-        totalVega1Pct,
-        isLong,
-        isCall,
-        absContracts,
-        sign,
+        beDistPct: ((breakeven - S) / Math.max(S, 0.01)) * 100,
+        deltaSingle,
+        totalDeltaShares: deltaSingle * qty * mult,
+        totalThetaDay: thetaDaySingle * qty * mult,
+        totalVega1Pct: vega1PctSingle * qty * mult,
       };
     }
 
-    function calcPnl(p) {
+    function calcPositionAnalytics(p) {
       const mult = Number(p.multiplier || 1);
       const qty = Number(p.quantity || 0);
       const last = Number(p.last_price || 0);
@@ -2128,53 +1740,143 @@
         const prev = last / (1 + Number(p.change_pct) / 100);
         daily = (last - prev) * qty * mult;
       }
-      return { mv, costBasis, pnl, pnlPct, daily };
+
+      const meta = getLevMeta(p);
+      let directExposure = qty * last * mult;
+      let optionLev = 1.0;
+      let optMetrics = null;
+
+      if (p.asset_type === "OPTION") {
+        const S = Number(p.underlying_price || p.strike || last);
+        optMetrics = bsMetrics(S, Number(p.strike || S), Number(p.dte || 14), Number(p.iv || 0.5), p.option_right || "CALL", cost, qty, mult);
+        directExposure = optMetrics.deltaSingle * qty * mult * S;
+        optionLev = mv > 0 ? Math.abs(directExposure) / mv : 0;
+      }
+
+      const lookthroughExposure = p.asset_type === "FUTURE" ? directExposure : directExposure * meta.leverage;
+      const effectiveLeverage = mv > 0 ? Math.abs(lookthroughExposure) / mv : 0;
+
+      return {
+        mv,
+        costBasis,
+        pnl,
+        pnlPct,
+        daily,
+        etfLev: meta.leverage,
+        optionLev,
+        directExposure,
+        lookthroughExposure,
+        effectiveLeverage,
+        underlying: meta.underlying,
+        underlyingName: meta.name,
+        sector: meta.sector,
+        optMetrics,
+      };
+    }
+
+    function calcPortfolioSummary() {
+      let totalMv = 0, totalCost = 0, totalPnl = 0, totalDaily = 0, totalTheta = 0;
+      let grossExposure = 0, netExposure = 0;
+      let urgentCount = 0, divergenceCount = 0;
+      const seenSym = new Set();
+      const byUnderlying = {};
+      const rows = [];
+
+      positions.forEach(p => {
+        const a = calcPositionAnalytics(p);
+        rows.push({ pos: p, a });
+        totalMv += a.mv;
+        totalCost += a.costBasis;
+        totalPnl += a.pnl;
+        totalDaily += a.daily;
+        grossExposure += Math.abs(a.lookthroughExposure);
+        netExposure += a.lookthroughExposure;
+        if (a.optMetrics) totalTheta += a.optMetrics.totalThetaDay;
+
+        if (p.asset_type === "OPTION" && p.dte != null && p.dte < 14) urgentCount++;
+        if (p.days_to_earnings != null && p.days_to_earnings <= 7) urgentCount++;
+        if (!seenSym.has(p.symbol)) {
+          seenSym.add(p.symbol);
+          const s = getSentimentForSymbol(p.symbol);
+          if (s && Math.abs((s.retail || 0) - (s.media || 0)) >= 0.5) divergenceCount++;
+        }
+
+        if (!byUnderlying[a.underlying]) {
+          byUnderlying[a.underlying] = {
+            ticker: a.underlying,
+            name: a.underlyingName,
+            sector: a.sector,
+            mv: 0,
+            netExp: 0,
+            grossExp: 0,
+            pnl: 0,
+            members: [],
+          };
+        }
+        const g = byUnderlying[a.underlying];
+        g.mv += a.mv;
+        g.netExp += a.lookthroughExposure;
+        g.grossExp += Math.abs(a.lookthroughExposure);
+        g.pnl += a.pnl;
+        g.members.push({ pos: p, a });
+      });
+
+      const totalRealized = trades.reduce((acc, t) => acc + Number(t.realizedUsd || 0), 0);
+      const effLev = totalMv > 0 ? grossExposure / totalMv : 0;
+      const netLev = totalMv > 0 ? netExposure / totalMv : 0;
+
+      return {
+        rows,
+        totalMv,
+        totalCost,
+        totalPnl,
+        totalPnlPct: totalCost > 0 ? (totalPnl / totalCost) * 100 : 0,
+        totalDaily,
+        dailyPct: (totalMv - totalDaily) > 0 ? (totalDaily / (totalMv - totalDaily)) * 100 : 0,
+        totalRealized,
+        totalTheta,
+        grossExposure,
+        netExposure,
+        effLev,
+        netLev,
+        urgentCount,
+        divergenceCount,
+        underlyings: Object.values(byUnderlying).sort((x, y) => y.grossExp - x.grossExp),
+      };
     }
 
     function getSentimentForSymbol(sym) {
-      const u = (sym || "").toUpperCase();
-      return (LIVE_PAYLOAD.sentiments || []).find(s => s.symbol === u) || null;
+      return (LIVE_PAYLOAD.sentiments || []).find(s => s.symbol === (sym || "").toUpperCase()) || null;
     }
 
     function getMoveReasonForSymbol(sym) {
-      const u = (sym || "").toUpperCase();
-      return (LIVE_PAYLOAD.move_reasons || {})[u] || null;
+      return (LIVE_PAYLOAD.move_reasons || {})[(sym || "").toUpperCase()] || null;
     }
 
-    function getHoldingStatusBadge(p) {
-      if (p.days_to_earnings != null && p.days_to_earnings <= 7) {
-        return { text: `${p.days_to_earnings} 日後財報`, cls: "pill-neg" };
-      }
-      if (p.asset_type === "OPTION" && p.dte != null && p.dte < 14) {
-        return { text: `僅剩 ${p.dte} 天到期`, cls: "pill-neg" };
-      }
+    function getHoldingStatusBadge(p, a) {
+      if (p.days_to_earnings != null && p.days_to_earnings <= 7) return { text: `${p.days_to_earnings}日後財報`, cls: "pill-neg" };
+      if (p.asset_type === "OPTION" && p.dte != null && p.dte < 14) return { text: `剩${p.dte}天到期`, cls: "pill-neg" };
       const s = getSentimentForSymbol(p.symbol);
-      if (s && Math.abs((s.retail || 0) - (s.media || 0)) >= 0.5) {
-        return { text: "輿情強烈背離", cls: "pill-warn" };
-      }
-      const r = calcPnl(p);
-      if (r.pnl > 0) return { text: "帳面獲利中", cls: "pill-pos" };
+      if (s && Math.abs((s.retail || 0) - (s.media || 0)) >= 0.5) return { text: "輿情背離", cls: "pill-warn" };
+      if (a.pnl > 0) return { text: "獲利中", cls: "pill-pos" };
       if ((p.change_pct || 0) <= -2) return { text: "隨大盤回檔", cls: "pill-neg" };
-      return { text: "安全觀察區間", cls: "pill-sage" };
+      return { text: "安全持有", cls: "pill-sage" };
     }
 
     // ===== Zero-Overlap Crisp SVG Visuals =====
     function drawSemiGaugeSVG(valueNorm, displayText, subText, leftLbl, rightLbl, accentColor) {
-      // valueNorm in [0, 1]
       const v = Math.max(0, Math.min(1, valueNorm));
       const cx = 110, cy = 96, r = 70;
-      const angleRad = Math.PI * (1 - v); // pi (left) to 0 (right)
+      const angleRad = Math.PI * (1 - v);
       const tipX = cx + (r - 11) * Math.cos(angleRad);
       const tipY = cy - (r - 11) * Math.sin(angleRad);
       const arcEndX = cx + r * Math.cos(angleRad);
       const arcEndY = cy - r * Math.sin(angleRad);
-      const largeArc = 0;
 
-      // Subtle color gradient track
       return `
-        <svg viewBox="0 0 220 156" style="width:100%;max-width:228px;height:auto;display:block;margin:0 auto;">
+        <svg viewBox="0 0 220 156" style="width:100%;max-width:224px;height:auto;display:block;margin:0 auto;">
           <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="#E2E6DE" stroke-width="13" stroke-linecap="round" />
-          <path d="M ${cx - r} ${cy} A ${r} ${r} 0 ${largeArc} 1 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}" fill="none" stroke="${accentColor}" stroke-width="13" stroke-linecap="round" />
+          <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}" fill="none" stroke="${accentColor}" stroke-width="13" stroke-linecap="round" />
           <line x1="${cx}" y1="${cy}" x2="${tipX.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="#171B18" stroke-width="3" stroke-linecap="round" />
           <circle cx="${cx}" cy="${cy}" r="5.5" fill="#171B18" />
           <circle cx="${cx}" cy="${cy}" r="2.2" fill="#FFFFFF" />
@@ -2200,10 +1902,7 @@
       const sMin = Math.max(1, minRef - span * 0.42);
       const sMax = maxRef + span * 0.48;
 
-      const N = 64;
-      const pts = [];
-      const r = 0.045;
-      const T = Math.max(simDte, 1) / 365;
+      const N = 64, pts = [], r = 0.045, T = Math.max(simDte, 1) / 365;
       for (let i = 0; i <= N; i++) {
         const s = sMin + ((sMax - sMin) * i) / N;
         const intr = right === "CALL" ? Math.max(s - K, 0) : Math.max(K - s, 0);
@@ -2216,32 +1915,25 @@
       let yMin = Math.min(0, ...pts.map(p => Math.min(p.expPnl, p.t0Pnl)));
       let yMax = Math.max(0, ...pts.map(p => Math.max(p.expPnl, p.t0Pnl)));
       const yPad = Math.max((yMax - yMin) * 0.14, 100);
-      yMin -= yPad * 0.6;
-      yMax += yPad;
+      yMin -= yPad * 0.6; yMax += yPad;
 
-      const W = 580, H = 258;
-      const padL = 68, padR = 22, padT = 36, padB = 38;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
+      const W = 580, H = 256, padL = 74, padR = 22, padT = 36, padB = 38;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
       const xOf = s => padL + ((s - sMin) / (sMax - sMin)) * plotW;
       const yOf = y => padT + ((yMax - y) / (yMax - yMin)) * plotH;
       const y0 = yOf(0);
 
       const expPath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(p.s).toFixed(1)},${yOf(p.expPnl).toFixed(1)}`).join(" ");
       const t0Path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(p.s).toFixed(1)},${yOf(p.t0Pnl).toFixed(1)}`).join(" ");
-
-      // Separate profit / loss area polygons around y0
       const posArea = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(p.s).toFixed(1)},${Math.min(y0, yOf(p.expPnl)).toFixed(1)}`).join(" ")
         + ` L${xOf(sMax).toFixed(1)},${y0.toFixed(1)} L${xOf(sMin).toFixed(1)},${y0.toFixed(1)} Z`;
       const negArea = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(p.s).toFixed(1)},${Math.max(y0, yOf(p.expPnl)).toFixed(1)}`).join(" ")
         + ` L${xOf(sMax).toFixed(1)},${y0.toFixed(1)} L${xOf(sMin).toFixed(1)},${y0.toFixed(1)} Z`;
 
-      // Smart non-colliding Y labels (>= 24px vertical gap)
       const rawYTicks = [
-        { v: yMax - yPad * 0.5, label: fmtUsdCompact(yMax - yPad * 0.5, true) },
-        { v: 0, label: "$0" },
-        { v: Math.min(...pts.map(p => p.expPnl)), label: fmtUsdCompact(Math.min(...pts.map(p => p.expPnl)), false) },
+        { v: yMax - yPad * 0.5, label: fmtMoneyCompact(yMax - yPad * 0.5, true) },
+        { v: 0, label: currency === "TWD" ? "NT$0" : "$0" },
+        { v: Math.min(...pts.map(p => p.expPnl)), label: fmtMoneyCompact(Math.min(...pts.map(p => p.expPnl)), false) },
       ];
       const placedY = [];
       const yLabelsSvg = rawYTicks.map(tk => {
@@ -2256,11 +1948,9 @@
         return `<text x="${xOf(s).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#7F8983" class="tabular">$${s.toFixed(0)}</text>`;
       }).join("");
 
-      const xSpot = xOf(simSpot);
-      const xBe = xOf(be);
+      const xSpot = xOf(simSpot), xBe = xOf(be);
       const spotAnchor = xSpot < padL + 58 ? "start" : (xSpot > W - padR - 58 ? "end" : "middle");
       const beAnchor = xBe < padL + 58 ? "start" : (xBe > W - padR - 58 ? "end" : "middle");
-      // Prevent top label collision between Spot and Breakeven
       const beLabelY = Math.abs(xBe - xSpot) < 92 ? H - 27 : 20;
 
       return `
@@ -2270,15 +1960,12 @@
           <path d="${negArea}" fill="rgba(189, 71, 71, 0.11)" />
           <path d="${t0Path}" fill="none" stroke="#C18A46" stroke-width="2" stroke-dasharray="5 4" />
           <path d="${expPath}" fill="none" stroke="#3A5446" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-
           <line x1="${xSpot.toFixed(1)}" y1="${padT}" x2="${xSpot.toFixed(1)}" y2="${H - padB}" stroke="#4A534D" stroke-width="1.3" stroke-dasharray="3 3" />
           <text x="${xSpot.toFixed(1)}" y="20" text-anchor="${spotAnchor}" font-size="11.5" font-weight="700" fill="#171B18" class="tabular">現價 $${simSpot.toFixed(1)}</text>
-
           ${be >= sMin && be <= sMax ? `
             <line x1="${xBe.toFixed(1)}" y1="${padT}" x2="${xBe.toFixed(1)}" y2="${H - padB}" stroke="#2B6D4D" stroke-width="1.3" stroke-dasharray="4 3" />
             <text x="${xBe.toFixed(1)}" y="${beLabelY}" text-anchor="${beAnchor}" font-size="11.5" font-weight="700" fill="#2B6D4D" class="tabular">回本 $${be.toFixed(1)}</text>
           ` : ""}
-
           ${yLabelsSvg}
           ${xTicks}
         </svg>
@@ -2286,44 +1973,33 @@
     }
 
     function drawIvHistorySVG(ivHist, currentIvPct) {
-      const W = 540, H = 148;
-      const padL = 46, padR = 18, padT = 18, padB = 28;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const pts = (ivHist && ivHist.length) ? ivHist : (currentIvPct ? [{ d: LIVE_PAYLOAD.snapshot.date.slice(5).replace("-", "/"), v: currentIvPct }] : []);
-      if (!pts.length) {
-        return `<div style="padding:22px;text-align:center;font-size:12.5px;color:var(--ink-muted);">暫無歷史隱含波動率紀錄</div>`;
-      }
-
+      const pts = (ivHist && ivHist.length) ? ivHist : (currentIvPct ? [{ d: (LIVE_PAYLOAD.snapshot.date || "").slice(5).replace("-", "/"), v: currentIvPct }] : []);
+      if (!pts.length) return `<div style="padding:18px;text-align:center;font-size:12.5px;color:var(--ink-muted);">暫無歷史隱含波動率紀錄</div>`;
       if (pts.length === 1) {
-        const v = pts[0].v;
         return `
-          <div style="text-align:center;padding:10px 6px 4px;">
-            <div style="font-size:14px;font-weight:800;color:var(--ink);margin-bottom:8px;" class="tabular">基準日 ${escHtml(pts[0].d)} ｜ 隱含波動率 ${v.toFixed(1)}%</div>
-            <svg viewBox="0 0 360 28" style="width:100%;max-width:360px;height:28px;display:block;margin:0 auto 8px;">
-              <line x1="16" y1="14" x2="344" y2="14" stroke="#DCE3DB" stroke-width="2" stroke-dasharray="4 4" />
-              <circle cx="180" cy="14" r="11" fill="rgba(75,103,88,0.14)" />
-              <circle cx="180" cy="14" r="5" fill="#4B6758" />
+          <div style="text-align:center;padding:8px 6px 4px;">
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:7px;" class="tabular">基準日 ${escHtml(pts[0].d)} ｜ 隱含波動率 ${pts[0].v.toFixed(1)}%</div>
+            <svg viewBox="0 0 360 26" style="width:100%;max-width:360px;height:26px;display:block;margin:0 auto 6px;">
+              <line x1="16" y1="13" x2="344" y2="13" stroke="#DCE3DB" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="180" cy="13" r="10" fill="rgba(75,103,88,0.14)" />
+              <circle cx="180" cy="13" r="4.8" fill="#4B6758" />
             </svg>
-            <div style="font-size:12px;color:var(--ink-muted);line-height:1.5;">每日排程自動累積歷史 IV 曲線，滿 20 天將自動解鎖 IV Rank 歷史百分位</div>
+            <div style="font-size:11.5px;color:var(--ink-muted);line-height:1.5;">每日排程自動累積 IV 曲線，滿 20 天將自動解鎖 IV Rank 歷史百分位</div>
           </div>
         `;
       }
-
+      const W = 540, H = 142, padL = 46, padR = 18, padT = 16, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
       const vals = pts.map(p => p.v);
-      const vMin = Math.max(0, Math.min(...vals) - 8);
-      const vMax = Math.max(...vals) + 8;
+      const vMin = Math.max(0, Math.min(...vals) - 8), vMax = Math.max(...vals) + 8;
       const xOf = i => padL + (i / (pts.length - 1)) * plotW;
       const yOf = v => padT + ((vMax - v) / Math.max(vMax - vMin, 1)) * plotH;
-
       const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(p.v).toFixed(1)}`).join(" ");
       const areaPath = `${linePath} L${xOf(pts.length - 1).toFixed(1)},${H - padB} L${padL},${H - padB} Z`;
       const dots = pts.map((p, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(p.v).toFixed(1)}" r="3.5" fill="#4B6758" />`).join("");
       const xLbls = [0, Math.floor((pts.length - 1) / 2), pts.length - 1]
         .filter((v, idx, a) => a.indexOf(v) === idx)
-        .map(i => `<text x="${xOf(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="#7F8983" class="tabular">${pts[i].d}</text>`).join("");
-
+        .map(i => `<text x="${xOf(i).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#7F8983" class="tabular">${pts[i].d}</text>`).join("");
       return `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
           <path d="${areaPath}" fill="rgba(75,103,88,0.12)" />
@@ -2336,66 +2012,56 @@
       `;
     }
 
-    // ===== Render Portfolio View (Main Stage) =====
-    function renderHeroBanner() {
+    // ===== Render Hero Banner =====
+    function renderHeroBanner(sum) {
       const snap = LIVE_PAYLOAD.snapshot || {};
-      let totalMv = 0, totalCost = 0, totalPnl = 0, totalDaily = 0, totalTheta = 0;
-      let divergenceCount = 0, urgentCount = 0;
-      const checkedSyms = new Set();
-
-      positions.forEach(p => {
-        const r = calcPnl(p);
-        totalMv += r.mv;
-        totalCost += r.costBasis;
-        totalPnl += r.pnl;
-        totalDaily += r.daily;
-
-        if (p.asset_type === "OPTION") {
-          const m = bsMetrics(p.underlying_price || p.strike, p.strike, p.dte || 14, p.iv || 0.5, p.option_right || "CALL", p.avg_cost, p.quantity, p.multiplier || 100);
-          totalTheta += m.totalThetaDay;
-          if (p.dte != null && p.dte < 14) urgentCount++;
-        }
-        if (p.days_to_earnings != null && p.days_to_earnings <= 7) urgentCount++;
-
-        if (!checkedSyms.has(p.symbol)) {
-          checkedSyms.add(p.symbol);
-          const s = getSentimentForSymbol(p.symbol);
-          if (s && Math.abs((s.retail || 0) - (s.media || 0)) >= 0.5) divergenceCount++;
-        }
-      });
-
-      const totalPnlPct = totalCost > 0 ? (totalPnl / totalCost) * 100 : 0;
-      const dailyPct = (totalMv - totalDaily) > 0 ? (totalDaily / (totalMv - totalDaily)) * 100 : 0;
-
-      document.getElementById("hero-total-value").textContent = fmtUsd(totalMv, false);
+      document.getElementById("hero-fx-tag").textContent = currency === "TWD"
+        ? `台幣計價｜匯率 ${getFxRate().toFixed(2)}`
+        : `美元計價｜參考匯率 ${getFxRate().toFixed(2)}`;
+      document.getElementById("hero-total-value").textContent = fmtMoney(sum.totalMv, false);
 
       const pnlEl = document.getElementById("hero-total-pnl");
-      pnlEl.textContent = `${fmtUsd(totalPnl, true)}（${fmtPct(totalPnlPct, 2)}）`;
-      pnlEl.className = `hero-stat-num ${totalPnl >= 0 ? "up" : "down"}`;
+      pnlEl.textContent = `${fmtMoney(sum.totalPnl, true)}（${fmtPct(sum.totalPnlPct, 2)}）`;
+      pnlEl.className = `hero-stat-num ${sum.totalPnl >= 0 ? "up" : "down"}`;
 
       const dailyEl = document.getElementById("hero-daily-pnl");
-      dailyEl.textContent = `${fmtUsd(totalDaily, true)}（${fmtPct(dailyPct, 2)}）`;
-      dailyEl.className = `hero-stat-num ${totalDaily >= 0 ? "up" : "down"}`;
+      dailyEl.textContent = `${fmtMoney(sum.totalDaily, true)}（${fmtPct(sum.dailyPct, 2)}）`;
+      dailyEl.className = `hero-stat-num ${sum.totalDaily >= 0 ? "up" : "down"}`;
+
+      const realPill = document.getElementById("hero-realized-pill");
+      if (Math.abs(sum.totalRealized) > 0.001) {
+        realPill.classList.remove("hidden");
+        const rEl = document.getElementById("hero-realized-pnl");
+        rEl.textContent = fmtMoney(sum.totalRealized, true);
+        rEl.className = `hero-stat-num ${sum.totalRealized >= 0 ? "up" : "down"}`;
+      } else {
+        realPill.classList.add("hidden");
+      }
+
+      const levTag = sum.effLev > 3.5 ? "高槓桿警戒" : (sum.effLev > 2.2 ? "積極槓桿" : (sum.effLev > 1.2 ? "溫和槓桿" : "穩健倍數"));
+      document.getElementById("hero-leverage").textContent = `${sum.effLev.toFixed(2)}x`;
+      document.getElementById("hero-exposure-sub").textContent = `${levTag}｜曝險 ${fmtMoneyCompact(sum.grossExposure, false)}`;
 
       const vix = Number(snap.vix || 0);
       document.getElementById("hero-vix").textContent = vix ? vix.toFixed(2) : "--";
-      document.getElementById("hero-vix-sub").textContent = vix >= 25 ? "高度恐慌｜波動劇烈" : (vix >= 20 ? "防禦警戒｜SPY " + fmtPct(snap.spyChg || 0, 2) : "平穩區間｜SPY " + fmtPct(snap.spyChg || 0, 2));
+      document.getElementById("hero-vix-sub").textContent = vix >= 25 ? "高度警戒｜波動偏大" : (vix >= 20 ? "防禦警戒｜SPY " + fmtPct(snap.spyChg || 0, 2) : "平穩區間｜SPY " + fmtPct(snap.spyChg || 0, 2));
 
-      document.getElementById("hero-theta").textContent = totalTheta ? `${fmtUsd(totalTheta, true)} / 日` : "$0 / 日";
+      document.getElementById("hero-theta").textContent = sum.totalTheta ? `${fmtMoney(sum.totalTheta, true)} / 日` : (currency === "TWD" ? "NT$0 / 日" : "$0 / 日");
 
-      if (urgentCount > 0) {
-        document.getElementById("hero-health-title").textContent = `留意 ${urgentCount} 項近期事件`;
-        document.getElementById("hero-health-sub").textContent = "含 7 日內財報或 14 日內到期選擇權";
-      } else if (divergenceCount > 0) {
-        document.getElementById("hero-health-title").textContent = `${divergenceCount} 檔輿情強烈背離`;
-        document.getElementById("hero-health-sub").textContent = "無 14 日內急迫到期｜請看右側詳情";
+      if (sum.urgentCount > 0) {
+        document.getElementById("hero-health-title").textContent = `${sum.urgentCount} 項急迫事件`;
+        document.getElementById("hero-health-sub").textContent = "含 7 日內財報或 14 日內到期";
+      } else if (sum.divergenceCount > 0) {
+        document.getElementById("hero-health-title").textContent = `${sum.divergenceCount} 檔輿情背離`;
+        document.getElementById("hero-health-sub").textContent = "無近期到期｜留意波動放大";
       } else {
-        document.getElementById("hero-health-title").textContent = "節奏平穩無急迫風險";
-        document.getElementById("hero-health-sub").textContent = "所有合約到期與財報均在安全區間";
+        document.getElementById("hero-health-title").textContent = "節奏平穩正常";
+        document.getElementById("hero-health-sub").textContent = "無近期急迫到期或異常";
       }
     }
 
-    function renderHoldingsSpine() {
+    // ===== Render Holdings Spine =====
+    function renderHoldingsSpine(sum) {
       const counts = {
         ALL: positions.length,
         STOCK: positions.filter(p => p.asset_type === "STOCK").length,
@@ -2414,150 +2080,98 @@
       fBox.querySelectorAll(".chip-btn").forEach(b => {
         b.addEventListener("click", () => {
           activeFilter = b.dataset.filter;
-          renderHoldingsSpine();
-          renderHoldingStudio();
+          renderAll();
         });
       });
 
-      const filtered = activeFilter === "ALL" ? positions : positions.filter(p => p.asset_type === activeFilter);
-      if (!selectedPosId || !filtered.some(p => p.id === selectedPosId)) {
-        selectedPosId = (filtered[0] || positions[0] || {}).id || null;
+      const filteredRows = activeFilter === "ALL" ? sum.rows : sum.rows.filter(x => x.pos.asset_type === activeFilter);
+      if (!selectedPosId || !filteredRows.some(x => x.pos.id === selectedPosId)) {
+        selectedPosId = (filteredRows[0] || sum.rows[0] || {}).pos?.id || null;
       }
 
       const listEl = document.getElementById("holding-list");
-      if (!filtered.length) {
+      if (!filteredRows.length) {
         listEl.innerHTML = `<div style="padding:24px;text-align:center;color:var(--ink-muted);font-size:13px;">此分類目前沒有持倉部位</div>`;
-      } else {
-        listEl.innerHTML = filtered.map(p => {
-          const r = calcPnl(p);
-          const badge = getHoldingStatusBadge(p);
-          const isSel = p.id === selectedPosId;
-          const chg = Number(p.change_pct || 0);
-          const ivStr = p.iv ? `IV ${(p.iv * 100).toFixed(1)}%` : "暫無 IV";
-          const extraFoot = p.asset_type === "OPTION"
-            ? `剩餘 ${p.dte} 天 · ${((p.option_right === "CALL" && p.underlying_price > p.strike) || (p.option_right === "PUT" && p.underlying_price < p.strike)) ? "價內 ITM" : "價外 OTM"}`
-            : `均價 ${fmtPrice(p.avg_cost)}`;
-
-          return `
-            <button type="button" class="holding-card ${isSel ? "is-selected" : ""}" data-pos-id="${p.id}" aria-pressed="${isSel}">
-              <div class="hc-top">
-                <div>
-                  <div class="hc-name">${escHtml(shortTitleOf(p))}</div>
-                  <div class="hc-type tabular">${escHtml(fmtQtyLabel(p))}</div>
-                </div>
-                <span class="pill ${badge.cls}">${escHtml(badge.text)}</span>
-              </div>
-              <div class="hc-mid tabular">
-                <div class="hc-price-wrap">
-                  <span class="hc-price">${fmtPrice(p.last_price)}</span>
-                  <span class="pill ${chg > 0 ? "pill-pos" : (chg < 0 ? "pill-neg" : "pill-neu")}">${fmtPct(chg, 2)}</span>
-                </div>
-                <div class="hc-pnl-wrap">
-                  <div class="hc-pnl ${r.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtUsd(r.pnl, true)}</div>
-                  <div class="hc-pnl-pct ${r.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtPct(r.pnlPct, 1)}</div>
-                </div>
-              </div>
-              <div class="hc-foot tabular">
-                <span>${escHtml(extraFoot)}</span>
-                <span style="font-weight:700;color:var(--sage);">${escHtml(ivStr)}</span>
-              </div>
-            </button>
-          `;
-        }).join("");
-
-        listEl.querySelectorAll(".holding-card").forEach(btn => {
-          btn.addEventListener("click", () => {
-            selectedPosId = Number(btn.dataset.posId);
-            renderHoldingsSpine();
-            renderHoldingStudio();
-            if (window.innerWidth <= 900) {
-              document.getElementById("holding-studio").scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-          });
-        });
+        return;
       }
 
-      // Allocation & P&L Contribution
-      const totalMv = positions.reduce((acc, p) => acc + calcPnl(p).mv, 0) || 1;
-      document.getElementById("alloc-bar").innerHTML = positions.map((p, idx) => {
-        const w = Math.max(4, (calcPnl(p).mv / totalMv) * 100);
-        return `<div class="alloc-seg" style="width:${w.toFixed(1)}%;background:${ALLOC_COLORS[idx % ALLOC_COLORS.length]};" title="${escHtml(shortTitleOf(p))}"></div>`;
-      }).join("");
+      listEl.innerHTML = filteredRows.map(({ pos: p, a }) => {
+        const badge = getHoldingStatusBadge(p, a);
+        const isSel = p.id === selectedPosId;
+        const chg = Number(p.change_pct || 0);
+        const extraFoot = p.asset_type === "OPTION"
+          ? `剩 ${p.dte} 天 · IV ${p.iv ? (p.iv * 100).toFixed(0) + "%" : "--"}`
+          : `均價 ${fmtQuote(p.avg_cost)} · 底層 ${a.underlying}`;
 
-      document.getElementById("contrib-list").innerHTML = positions.map((p, idx) => {
-        const r = calcPnl(p);
-        const w = (r.mv / totalMv) * 100;
         return `
-          <div class="contrib-row tabular">
-            <div class="contrib-left">
-              <span class="color-dot" style="background:${ALLOC_COLORS[idx % ALLOC_COLORS.length]};"></span>
-              <strong style="color:var(--ink);">${escHtml(shortTitleOf(p))}</strong>
-              <span style="color:var(--ink-muted);font-size:11.5px;">${w.toFixed(1)}%</span>
+          <div class="holding-card ${isSel ? "is-selected" : ""}" data-pos-id="${p.id}" role="button" tabindex="0">
+            <div class="hc-top">
+              <div>
+                <div class="hc-name">
+                  <span>${escHtml(shortTitleOf(p))}</span>
+                  <span class="hc-lev-chip tabular">${a.effectiveLeverage.toFixed(1)}x 槓桿</span>
+                </div>
+                <div class="hc-type tabular">${escHtml(fmtQtyLabel(p))} · 曝險 ${fmtMoneyCompact(Math.abs(a.lookthroughExposure), false)}</div>
+              </div>
+              <span class="pill ${badge.cls}">${escHtml(badge.text)}</span>
             </div>
-            <div style="font-weight:700;" class="${r.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtUsd(r.pnl, true)}</div>
+            <div class="hc-mid tabular">
+              <div class="hc-price-wrap">
+                <span class="hc-price">${fmtQuote(p.last_price)}</span>
+                <span class="pill ${chg > 0 ? "pill-pos" : (chg < 0 ? "pill-neg" : "pill-neu")}">${fmtPct(chg, 2)}</span>
+              </div>
+              <div class="hc-pnl-wrap">
+                <div class="hc-pnl ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.pnl, true)}</div>
+                <div class="hc-pnl-pct ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtPct(a.pnlPct, 1)}</div>
+              </div>
+            </div>
+            <div class="hc-foot tabular">
+              <span>${escHtml(extraFoot)}</span>
+              <div class="hc-actions">
+                <button class="mini-act-btn buy" data-trade-id="${p.id}" data-trade-mode="BUY" type="button">買入</button>
+                <button class="mini-act-btn sell" data-trade-id="${p.id}" data-trade-mode="SELL" type="button">賣出</button>
+                <button class="mini-act-btn" data-trade-id="${p.id}" data-trade-mode="EDIT" type="button">調整</button>
+              </div>
+            </div>
           </div>
         `;
       }).join("");
 
-      // Key Events Timeline
-      const events = [];
-      positions.forEach(p => {
-        if (p.earnings_date) {
-          events.push({
-            date: p.earnings_date,
-            days: p.days_to_earnings != null ? p.days_to_earnings : 99,
-            title: `${p.symbol} 預計財報日`,
-            sub: "留意財報前後 IV Crush 波動收斂",
-            sev: (p.days_to_earnings != null && p.days_to_earnings <= 7) ? "neg" : "warn",
-          });
-        }
-        if (p.asset_type === "OPTION" && p.expiration) {
-          events.push({
-            date: p.expiration,
-            days: p.dte != null ? p.dte : 99,
-            title: `${shortTitleOf(p)} 到期日`,
-            sub: p.dte < 14 ? "進入最後兩週，Theta 加速耗損" : "長天期合約，時間價值充裕",
-            sev: p.dte < 14 ? "neg" : (p.dte < 45 ? "warn" : "ok"),
-          });
-        }
+      listEl.querySelectorAll(".holding-card").forEach(card => {
+        card.addEventListener("click", e => {
+          if (e.target.closest("[data-trade-id]")) return;
+          selectedPosId = Number(card.dataset.posId);
+          renderAll();
+          if (window.innerWidth <= 900) {
+            document.getElementById("holding-studio").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
       });
-      events.sort((a, b) => a.days - b.days);
 
-      const tlBox = document.getElementById("events-timeline");
-      if (!events.length) {
-        tlBox.innerHTML = `<div class="tl-item"><span class="tl-dot"></span><div><strong style="font-size:12.5px;">目前無近期財報或合約到期日</strong><div style="font-size:11.5px;color:var(--ink-muted);">系統將於每日自動更新事件節點</div></div></div>`;
-      } else {
-        tlBox.innerHTML = events.map(ev => `
-          <div class="tl-item">
-            <span class="tl-dot ${ev.sev === "neg" ? "neg" : (ev.sev === "warn" ? "warn" : "")}"></span>
-            <div style="min-width:0;">
-              <div style="font-size:12.5px;font-weight:700;color:var(--ink);">${escHtml(ev.title)}</div>
-              <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${escHtml(ev.sub)}</div>
-            </div>
-            <div style="text-align:right;flex-shrink:0;" class="tabular">
-              <div style="font-size:12px;font-weight:800;color:var(--ink);">${escHtml(ev.date)}</div>
-              <span class="pill ${ev.sev === "neg" ? "pill-neg" : (ev.sev === "warn" ? "pill-warn" : "pill-sage")}" style="margin-top:3px;">${ev.days} 天後</span>
-            </div>
-          </div>
-        `).join("");
-      }
+      listEl.querySelectorAll("[data-trade-id]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          openTradeModal(Number(btn.dataset.tradeId), btn.dataset.tradeMode);
+        });
+      });
     }
 
-    function renderHoldingStudio() {
+    // ===== Render Right Contextual Holding Studio =====
+    function renderHoldingStudio(sum) {
       const studio = document.getElementById("holding-studio");
-      const p = positions.find(x => x.id === selectedPosId) || positions[0];
-      if (!p) {
+      const row = sum.rows.find(x => x.pos.id === selectedPosId) || sum.rows[0];
+      if (!row) {
         studio.innerHTML = `<div style="padding:36px;text-align:center;color:var(--ink-muted);">請先新增持倉部位，即可在此查看專屬分析。</div>`;
         return;
       }
 
-      const r = calcPnl(p);
+      const { pos: p, a } = row;
       const sent = getSentimentForSymbol(p.symbol);
       const mr = getMoveReasonForSymbol(p.symbol);
       const isOpt = p.asset_type === "OPTION";
       const chg = Number(p.change_pct || 0);
+      const hasDiv = sent && Math.abs((sent.retail || 0) - (sent.media || 0)) >= 0.5;
 
-      // Sync simulator defaults when switching option
       if (isOpt && optSimState.posId !== p.id) {
         optSimState = {
           posId: p.id,
@@ -2567,25 +2181,20 @@
         };
       }
 
-      // Build plain-language diagnosis sentence
       let diagText = "";
-      let diagWarn = false;
-      const hasDiv = sent && Math.abs((sent.retail || 0) - (sent.media || 0)) >= 0.5;
-      if (isOpt) {
-        const m = bsMetrics(p.underlying_price || p.strike, p.strike, p.dte || 14, p.iv || 0.5, p.option_right || "CALL", p.avg_cost, p.quantity, p.multiplier || 100);
-        const distTxt = m.beDistPct >= 0 ? `需上漲 +${m.beDistPct.toFixed(1)}%` : `已超越回本價 ${Math.abs(m.beDistPct).toFixed(1)}%`;
-        diagText = `目前標的現價 ${fmtPrice(p.underlying_price)}，距離損益兩平價 ${fmtPrice(m.breakeven)} ${distTxt}；剩餘 ${p.dte} 天到期，目前隱含波動率 ${((p.iv || 0) * 100).toFixed(1)}%`
-          + (hasDiv ? "，且社群散戶與專業媒體出現明顯多空背離，建議密切留意波動放大。" : "，時間價值緩衝充裕。");
+      let diagWarn = hasDiv;
+      if (isOpt && a.optMetrics) {
+        const distTxt = a.optMetrics.beDistPct >= 0 ? `還要漲 +${a.optMetrics.beDistPct.toFixed(1)}%` : `已超越回本價 ${Math.abs(a.optMetrics.beDistPct).toFixed(1)}%`;
+        diagText = `這筆選擇權穿透底層（${a.underlyingName}）的真實槓桿約 ${a.effectiveLeverage.toFixed(1)} 倍；目前距回本價 ${fmtQuote(a.optMetrics.breakeven)} ${distTxt}，還剩 ${p.dte} 天到期。`
+          + (hasDiv ? " 社群與新聞意見相反，這幾天波動容易放大。" : " 時間緩衝充足，按節奏觀察即可。");
         diagWarn = hasDiv || (p.dte != null && p.dte < 14);
       } else {
-        const toCostPct = ((p.avg_cost - p.last_price) / Math.max(p.last_price, 0.01)) * 100;
-        diagText = toCostPct > 0
-          ? `目前現價 ${fmtPrice(p.last_price)}，距離您的平均成本 ${fmtPrice(p.avg_cost)} 約需反彈 +${toCostPct.toFixed(1)}% 回到成本線；參考隱含波動率 ${p.iv ? (p.iv * 100).toFixed(1) + "%" : "--"}，無近期急迫財報風險。`
-          : `目前現價 ${fmtPrice(p.last_price)} 高於平均成本 ${fmtPrice(p.avg_cost)}（領先 +${Math.abs(toCostPct).toFixed(1)}%），部位處於獲利緩衝區間。`;
-        diagWarn = hasDiv;
+        const toCost = ((p.avg_cost - p.last_price) / Math.max(p.last_price, 0.01)) * 100;
+        diagText = toCost > 0
+          ? `內建 ${Math.abs(a.etfLev).toFixed(1)}x 槓桿（對應底層 ${a.underlyingName}），現價距成本均價 ${fmtQuote(p.avg_cost)} 約需反彈 +${toCost.toFixed(1)}% 回本。`
+          : `內建 ${Math.abs(a.etfLev).toFixed(1)}x 槓桿（對應底層 ${a.underlyingName}），目前高於均價 +${Math.abs(toCost).toFixed(1)}%，處於獲利緩衝區。`;
       }
 
-      // Build Block B: Option Analytics OR Stock Cost & IV Overview
       let coreBlockHtml = "";
       if (isOpt) {
         const baseSpot = Number(p.underlying_price || p.strike);
@@ -2605,7 +2214,6 @@
               <div id="opt-winrate-gauge"></div>
               <div id="opt-plain-greeks" class="plain-greeks"></div>
             </div>
-
             <div class="inset-panel">
               <div class="panel-kicker">
                 <span>到期與 T+0 理論收益曲線</span>
@@ -2634,7 +2242,6 @@
           </div>
         `;
       } else {
-        // Stock / Future visual card: Cost Basis Bar + IV History side by side
         const lowRef = Math.min(p.last_price, p.avg_cost) * 0.88;
         const highRef = Math.max(p.last_price, p.avg_cost) * 1.12;
         const posPct = ((p.last_price - lowRef) / (highRef - lowRef)) * 100;
@@ -2648,32 +2255,31 @@
             <div class="inset-panel">
               <div class="panel-kicker">
                 <span>現價與成本距離尺</span>
-                <span class="pill ${r.pnl >= 0 ? "pill-pos" : "pill-neg"} tabular">${fmtPct(r.pnlPct, 1)}</span>
+                <span class="pill ${a.pnl >= 0 ? "pill-pos" : "pill-neg"} tabular">${fmtPct(a.pnlPct, 1)}</span>
               </div>
-              <div class="cost-meter-wrap">
+              <div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);" class="tabular">
-                  <span>現價 <strong>${fmtPrice(p.last_price)}</strong></span>
-                  <span>均價 <strong>${fmtPrice(p.avg_cost)}</strong></span>
+                  <span>現價 <strong>${fmtQuote(p.last_price)}</strong></span>
+                  <span>均價 <strong>${fmtQuote(p.avg_cost)}</strong></span>
                 </div>
                 <div class="cost-bar-bg">
                   <div class="cost-bar-fill" style="left:${fillLeft.toFixed(1)}%;width:${fillWidth.toFixed(1)}%;background:${fillColor};"></div>
-                  <div class="cost-marker" style="left:${costPct.toFixed(1)}%;" title="成本線"></div>
+                  <div class="cost-marker" style="left:${costPct.toFixed(1)}%;" title="成本均價"></div>
                 </div>
-                <div class="plain-greeks" style="margin-top:4px;">
+                <div class="plain-greeks" style="margin-top:10px;">
                   <div class="pg-item">
-                    <div class="pg-title">部位市值</div>
-                    <div class="pg-val tabular">${fmtUsd(r.mv, false)}</div>
-                    <div class="pg-desc">總投入成本 ${fmtUsd(r.costBasis, false)}</div>
+                    <div class="pg-title">帳面市值</div>
+                    <div class="pg-val tabular">${fmtMoney(a.mv, false)}</div>
+                    <div class="pg-desc">總投入成本 ${fmtMoney(a.costBasis, false)}</div>
                   </div>
                   <div class="pg-item">
                     <div class="pg-title">今日損益變動</div>
-                    <div class="pg-val tabular ${r.daily >= 0 ? "text-pos" : "text-neg"}">${fmtUsd(r.daily, true)}</div>
-                    <div class="pg-desc">單日收盤變動 ${fmtPct(chg, 2)}</div>
+                    <div class="pg-val tabular ${a.daily >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.daily, true)}</div>
+                    <div class="pg-desc">單日漲跌 ${fmtPct(chg, 2)}</div>
                   </div>
                 </div>
               </div>
             </div>
-
             <div class="inset-panel">
               <div class="panel-kicker">
                 <span>參考隱含波動率 (IV) 追蹤</span>
@@ -2685,22 +2291,16 @@
         `;
       }
 
-      // Build Block C: Holding-Specific Sentiment Radar (Retail vs Media)
       let sentHtml = "";
       if (sent) {
-        const retNorm = (Number(sent.retail || 0) + 1) / 2;
-        const medNorm = (Number(sent.media || 0) + 1) / 2;
         const retColor = sent.retail >= 0.15 ? "#2B6D4D" : (sent.retail <= -0.15 ? "#BD4747" : "#64746B");
         const medColor = sent.media >= 0.15 ? "#2B6D4D" : (sent.media <= -0.15 ? "#BD4747" : "#64746B");
-        const retDesc = sent.retail >= 0.25 ? "偏多積極" : (sent.retail <= -0.25 ? "偏空保守" : "觀望拉鋸");
-        const medDesc = sent.media >= 0.25 ? "偏向樂觀" : (sent.media <= -0.25 ? "偏向謹慎" : "中性整理");
-
         sentHtml = `
           <div>
             <div class="section-head" style="margin-bottom:10px;">
               <div>
                 <h3 class="section-title">${escHtml(p.symbol)} 專屬輿情多空雷達</h3>
-                <p class="section-sub">今日追蹤 ${sent.mentions || 0} 則社群與財經新聞，AI 區分散戶與專業媒體語意</p>
+                <p class="section-sub">今日掃描 ${sent.mentions || 0} 則社群與新聞，一眼看散戶與媒體誰偏多誰偏空</p>
               </div>
               ${hasDiv ? `<span class="pill pill-warn">散戶與媒體背離</span>` : `<span class="pill pill-neu">情緒一致</span>`}
             </div>
@@ -2709,21 +2309,21 @@
               <div class="gauge-box">
                 <div class="gauge-title">社群散戶情緒</div>
                 <div class="gauge-sub">Reddit / Stocktwits</div>
-                ${drawSemiGaugeSVG(retNorm, (sent.retail >= 0 ? "+" : "") + sent.retail.toFixed(2), retDesc, "極空 -1", "極多 +1", retColor)}
+                ${drawSemiGaugeSVG((sent.retail + 1) / 2, (sent.retail >= 0 ? "+" : "") + sent.retail.toFixed(2), sent.retail >= 0.2 ? "偏多積極" : (sent.retail <= -0.2 ? "偏空保守" : "觀望拉鋸"), "極空", "極多", retColor)}
               </div>
               <div class="gauge-box">
-                <div class="gauge-title">專業媒體情緒</div>
+                <div class="gauge-title">財經媒體情緒</div>
                 <div class="gauge-sub">Yahoo / MarketWatch</div>
-                ${drawSemiGaugeSVG(medNorm, (sent.media >= 0 ? "+" : "") + sent.media.toFixed(2), medDesc, "極空 -1", "極多 +1", medColor)}
+                ${drawSemiGaugeSVG((sent.media + 1) / 2, (sent.media >= 0 ? "+" : "") + sent.media.toFixed(2), sent.media >= 0.2 ? "偏向樂觀" : (sent.media <= -0.2 ? "偏向謹慎" : "中性整理"), "極空", "極多", medColor)}
               </div>
             </div>
             <div class="points-grid-2">
               <div class="point-box">
-                <h4 class="point-box-h text-pos">多方核心論點</h4>
+                <h4 class="point-box-h text-pos">多方在看什麼</h4>
                 <ul class="point-list">${(sent.bull || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
               </div>
               <div class="point-box">
-                <h4 class="point-box-h text-neg">空方核心論點</h4>
+                <h4 class="point-box-h text-neg">空方在擔心什麼</h4>
                 <ul class="point-list">${(sent.bear || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
               </div>
             </div>
@@ -2731,11 +2331,10 @@
         `;
       }
 
-      // Build Block D (for Options): IV History Line Chart
       const ivHistBlock = isOpt ? `
         <div class="inset-panel">
           <div class="panel-kicker">
-            <span>歷史隱含波動率 (IV) 變化曲線</span>
+            <span>歷史隱含波動率 (IV) 變化</span>
             <span class="pill pill-sage tabular">目前 IV ${p.iv ? (p.iv * 100).toFixed(1) + "%" : "--"}</span>
           </div>
           ${drawIvHistorySVG(p.iv_history, p.iv ? p.iv * 100 : null)}
@@ -2748,14 +2347,42 @@
             <h2 class="studio-title">${escHtml(fullTitleOf(p))}</h2>
             <div class="studio-meta tabular">
               <span>${escHtml(fmtQtyLabel(p))}</span>
-              <span>成本均價 ${fmtPrice(p.avg_cost)}</span>
-              <span>最新現價 ${fmtPrice(p.last_price)}</span>
-              ${isOpt ? `<span>正股現價 ${fmtPrice(p.underlying_price)}</span>` : ""}
+              <span>均價 ${fmtQuote(p.avg_cost)}</span>
+              <span>現價 ${fmtQuote(p.last_price)}</span>
+              ${isOpt ? `<span>正股 ${fmtQuote(p.underlying_price)}</span>` : ""}
+            </div>
+            <div class="studio-trade-bar">
+              <button class="trade-pill-btn buy" id="st-btn-buy" type="button">買入加碼</button>
+              <button class="trade-pill-btn sell" id="st-btn-sell" type="button">賣出減碼</button>
+              <button class="trade-pill-btn" id="st-btn-edit" type="button">校正股數與均價</button>
             </div>
           </div>
           <div class="studio-pnl-box tabular">
-            <div class="studio-pnl-val ${r.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtUsd(r.pnl, true)}</div>
-            <div class="studio-pnl-sub">累積 ${fmtPct(r.pnlPct, 1)} ｜ 今日 ${fmtUsd(r.daily, true)}（${fmtPct(chg, 2)}）</div>
+            <div class="studio-pnl-val ${a.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(a.pnl, true)}</div>
+            <div class="studio-pnl-sub">累積 ${fmtPct(a.pnlPct, 1)} ｜ 今日 ${fmtMoney(a.daily, true)}（${fmtPct(chg, 2)}）</div>
+          </div>
+        </div>
+
+        <div class="lev-strip tabular">
+          <div>
+            <div class="lev-cell-k">穿透底層證券</div>
+            <div class="lev-cell-v">${escHtml(a.underlying)}</div>
+            <div class="lev-cell-s">${escHtml(a.underlyingName)}</div>
+          </div>
+          <div>
+            <div class="lev-cell-k">ETF 內建槓桿</div>
+            <div class="lev-cell-v">${a.etfLev.toFixed(1)}x</div>
+            <div class="lev-cell-s">${Math.abs(a.etfLev) > 1 ? "槓桿型 ETF" : "原生倍數"}</div>
+          </div>
+          <div>
+            <div class="lev-cell-k">${isOpt ? "選擇權 Delta 槓桿" : "帳面市值"}</div>
+            <div class="lev-cell-v">${isOpt ? a.optionLev.toFixed(1) + "x" : fmtMoneyCompact(a.mv, false)}</div>
+            <div class="lev-cell-s">${isOpt ? "總穿透 " + a.effectiveLeverage.toFixed(1) + "x" : "資金佔比 " + ((a.mv / Math.max(sum.totalMv, 1)) * 100).toFixed(1) + "%"}</div>
+          </div>
+          <div>
+            <div class="lev-cell-k">實質穿透曝險</div>
+            <div class="lev-cell-v text-sage">${fmtMoneyCompact(Math.abs(a.lookthroughExposure), false)}</div>
+            <div class="lev-cell-s">佔全組合曝險 ${((Math.abs(a.lookthroughExposure) / Math.max(sum.grossExposure, 1)) * 100).toFixed(1)}%</div>
           </div>
         </div>
 
@@ -2766,7 +2393,7 @@
 
         <div class="reason-box">
           <div class="reason-head">
-            <span class="reason-label">今日為何這樣走（AI 漲跌歸因）</span>
+            <span class="reason-label">今日為何這樣走（AI 一句話歸因）</span>
             <span class="pill ${chg > 0 ? "pill-pos" : (chg < 0 ? "pill-neg" : "pill-neu")} tabular">${escHtml(p.symbol)} ${fmtPct(chg, 2)}</span>
           </div>
           <p class="reason-text">${escHtml((mr && mr.text) ? mr.text : "尚無最新個股歸因，將於下次排程自動更新。")}</p>
@@ -2776,6 +2403,10 @@
         ${sentHtml}
         ${ivHistBlock}
       `;
+
+      document.getElementById("st-btn-buy").addEventListener("click", () => openTradeModal(p.id, "BUY"));
+      document.getElementById("st-btn-sell").addEventListener("click", () => openTradeModal(p.id, "SELL"));
+      document.getElementById("st-btn-edit").addEventListener("click", () => openTradeModal(p.id, "EDIT"));
 
       if (isOpt) {
         updateOptionStudioVisuals(p);
@@ -2792,25 +2423,15 @@
         ivEl.addEventListener("input", onSlide);
         dtEl.addEventListener("input", onSlide);
         document.getElementById("btn-opt-reset").addEventListener("click", () => {
-          optSimState = {
-            posId: p.id,
-            spot: Number(p.underlying_price || p.strike),
-            ivPct: Math.round((p.iv || 0.5) * 100),
-            dte: Math.max(1, Number(p.dte || 14)),
-          };
-          spEl.value = optSimState.spot;
-          ivEl.value = optSimState.ivPct;
-          dtEl.value = optSimState.dte;
+          optSimState = { posId: p.id, spot: Number(p.underlying_price || p.strike), ivPct: Math.round((p.iv || 0.5) * 100), dte: Math.max(1, Number(p.dte || 14)) };
+          spEl.value = optSimState.spot; ivEl.value = optSimState.ivPct; dtEl.value = optSimState.dte;
           updateOptionStudioVisuals(p);
         });
       }
     }
 
     function updateOptionStudioVisuals(opt) {
-      const S = optSimState.spot;
-      const iv = optSimState.ivPct / 100;
-      const dte = optSimState.dte;
-
+      const S = optSimState.spot, iv = optSimState.ivPct / 100, dte = optSimState.dte;
       document.getElementById("sim-spot-lbl").textContent = `$${S.toFixed(2)}`;
       document.getElementById("sim-iv-lbl").textContent = `${optSimState.ivPct}%`;
       document.getElementById("sim-dte-lbl").textContent = `${dte} 天`;
@@ -2820,57 +2441,188 @@
       const gaugeColor = m.pop >= 50 ? "#2B6D4D" : (m.pop >= 25 ? "#A5661E" : "#4B6758");
       const tierTxt = m.pop >= 55 ? "勝率佔優" : (m.pop >= 30 ? "平衡結構" : "低勝率高賠率");
 
-      document.getElementById("opt-winrate-gauge").innerHTML = drawSemiGaugeSVG(
-        m.pop / 100,
-        `${m.pop.toFixed(1)}%`,
-        `${tierTxt}｜到期價內 ${m.itmProb.toFixed(1)}%`,
-        "0%",
-        "100%",
-        gaugeColor
-      );
-
+      document.getElementById("opt-winrate-gauge").innerHTML = drawSemiGaugeSVG(m.pop / 100, `${m.pop.toFixed(1)}%`, `${tierTxt}｜價內率 ${m.itmProb.toFixed(1)}%`, "0%", "100%", gaugeColor);
       document.getElementById("opt-plain-greeks").innerHTML = `
         <div class="pg-item">
           <div class="pg-title">方向敏感度（Delta）</div>
-          <div class="pg-val tabular">${fmtUsd(m.totalDeltaShares, true)}</div>
-          <div class="pg-desc">標的每漲 $1，此部位約連動此金額</div>
+          <div class="pg-val tabular">${fmtMoney(m.totalDeltaShares, true)}</div>
+          <div class="pg-desc">正股每漲 $1 的部位連動</div>
         </div>
         <div class="pg-item">
           <div class="pg-title">每日時間流逝（Theta）</div>
-          <div class="pg-val tabular ${m.totalThetaDay >= 0 ? "text-pos" : "text-neg"}">${fmtUsd(m.totalThetaDay, true)} / 日</div>
-          <div class="pg-desc">若股價不動，時間每天的自然損益</div>
+          <div class="pg-val tabular ${m.totalThetaDay >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(m.totalThetaDay, true)} / 日</div>
+          <div class="pg-desc">股價不動時每天的自然損益</div>
         </div>
         <div class="pg-item">
           <div class="pg-title">波動敏感度（Vega）</div>
-          <div class="pg-val tabular">${fmtUsd(m.totalVega1Pct, true)}</div>
-          <div class="pg-desc">IV 每上升 1 個百分點的理論增減</div>
+          <div class="pg-val tabular">${fmtMoney(m.totalVega1Pct, true)}</div>
+          <div class="pg-desc">IV 每升 1 個百分點的變動</div>
         </div>
         <div class="pg-item">
           <div class="pg-title">到期回本門檻</div>
-          <div class="pg-val tabular">${fmtPrice(m.breakeven)}</div>
+          <div class="pg-val tabular">${fmtQuote(m.breakeven)}</div>
           <div class="pg-desc">距模擬現價 ${fmtPct(m.beDistPct, 1)}</div>
         </div>
       `;
-
       document.getElementById("opt-payoff-wrap").innerHTML = drawPayoffSVG(opt, S, iv, dte);
     }
 
-    // ===== Portfolio-Wide Stress Test Engine =====
+    // ===== Complete Portfolio Tracker Card =====
+    function renderTrackerCard(sum) {
+      const box = document.getElementById("tracker-body");
+      document.querySelectorAll("#tracker-tabs .seg-tab").forEach(b => {
+        b.classList.toggle("is-active", b.dataset.tracker === activeTrackerTab);
+      });
+
+      if (activeTrackerTab === "lookthrough") {
+        box.innerHTML = `
+          <div class="lt-grid">
+            ${sum.underlyings.map((u, idx) => {
+              const cashPct = sum.totalMv > 0 ? (u.mv / sum.totalMv) * 100 : 0;
+              const expPct = sum.grossExposure > 0 ? (u.grossExp / sum.grossExposure) * 100 : 0;
+              const blendedLev = u.mv > 0 ? u.grossExp / u.mv : 0;
+              const col = ALLOC_COLORS[idx % ALLOC_COLORS.length];
+              return `
+                <div class="lt-card tabular">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                    <div>
+                      <div style="font-size:15px;font-weight:800;color:var(--ink);">${escHtml(u.name)}</div>
+                      <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">板塊：${escHtml(u.sector)} ｜ 包含 ${u.members.map(m => escHtml(shortTitleOf(m.pos))).join(" + ")}</div>
+                    </div>
+                    <span class="pill pill-sage">實質 ${blendedLev.toFixed(1)}x</span>
+                  </div>
+
+                  <div class="dual-bar-row">
+                    <div>
+                      <div class="bar-line-head"><span>帳面投入資金佔比（${fmtMoneyCompact(u.mv, false)}）</span><strong>${cashPct.toFixed(1)}%</strong></div>
+                      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, cashPct).toFixed(1)}%;background:#9FB0A6;"></div></div>
+                    </div>
+                    <div>
+                      <div class="bar-line-head"><span>穿透槓桿後真實曝險佔比（${fmtMoneyCompact(u.grossExp, false)}）</span><strong style="color:${col};">${expPct.toFixed(1)}%</strong></div>
+                      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, expPct).toFixed(1)}%;background:${col};"></div></div>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);font-size:12px;">
+                    <span style="color:var(--ink-muted);">此底層合計未實現損益</span>
+                    <strong class="${u.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(u.pnl, true)}</strong>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (activeTrackerTab === "leverage") {
+        box.innerHTML = `
+          <div class="lev-table-wrap">
+            <table class="lev-table tabular">
+              <thead>
+                <tr>
+                  <th>持倉部位</th>
+                  <th>穿透底層</th>
+                  <th>帳面市值（佔比）</th>
+                  <th>ETF 槓桿</th>
+                  <th>選擇權 Delta 槓桿</th>
+                  <th>總真實槓桿</th>
+                  <th>穿透實質曝險（佔比）</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sum.rows.map(({ pos: p, a }) => {
+                  const mvPct = sum.totalMv > 0 ? (a.mv / sum.totalMv) * 100 : 0;
+                  const expPct = sum.grossExposure > 0 ? (Math.abs(a.lookthroughExposure) / sum.grossExposure) * 100 : 0;
+                  return `
+                    <tr>
+                      <td><strong>${escHtml(shortTitleOf(p))}</strong></td>
+                      <td><span class="pill pill-neu">${escHtml(a.underlying)}</span></td>
+                      <td>${fmtMoney(a.mv, false)} <span class="text-muted">(${mvPct.toFixed(1)}%)</span></td>
+                      <td>${a.etfLev.toFixed(1)}x</td>
+                      <td>${p.asset_type === "OPTION" ? a.optionLev.toFixed(1) + "x" : "—"}</td>
+                      <td><strong class="${a.effectiveLeverage >= 5 ? "text-warn" : "text-sage"}">${a.effectiveLeverage.toFixed(2)}x</strong></td>
+                      <td><strong>${fmtMoney(Math.abs(a.lookthroughExposure), false)}</strong> <span class="text-muted">(${expPct.toFixed(1)}%)</span></td>
+                    </tr>
+                  `;
+                }).join("")}
+                <tr style="background:var(--canvas-soft);font-weight:800;">
+                  <td colspan="2">全投資組合合計（淨曝險 ${fmtMoneyCompact(sum.netExposure, false)}）</td>
+                  <td>${fmtMoney(sum.totalMv, false)} (100%)</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td class="text-sage">${sum.effLev.toFixed(2)}x</td>
+                  <td>${fmtMoney(sum.grossExposure, false)} (100%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        // Asset Type Breakdown + Chronological Events Timeline
+        const typeBuckets = [
+          { k: "STOCK", l: "美股現貨 / ETF" },
+          { k: "OPTION", l: "美股選擇權" },
+          { k: "FUTURE", l: "美股期貨" },
+        ].map(b => {
+          const mv = sum.rows.filter(x => x.pos.asset_type === b.k).reduce((acc, x) => acc + x.a.mv, 0);
+          const exp = sum.rows.filter(x => x.pos.asset_type === b.k).reduce((acc, x) => acc + Math.abs(x.a.lookthroughExposure), 0);
+          return { ...b, mv, exp };
+        }).filter(b => b.mv > 0);
+
+        const events = [];
+        positions.forEach(p => {
+          if (p.earnings_date) events.push({ date: p.earnings_date, days: p.days_to_earnings ?? 99, title: `${p.symbol} 預計財報日`, sub: "留意財報前後 IV Crush 波動收斂", sev: (p.days_to_earnings != null && p.days_to_earnings <= 7) ? "neg" : "warn" });
+          if (p.asset_type === "OPTION" && p.expiration) events.push({ date: p.expiration, days: p.dte ?? 99, title: `${shortTitleOf(p)} 到期日`, sub: p.dte < 14 ? "最後兩週時間耗損加速" : "遠期合約時間充裕", sev: p.dte < 14 ? "neg" : (p.dte < 45 ? "warn" : "ok") });
+        });
+        events.sort((a, b) => a.days - b.days);
+
+        box.innerHTML = `
+          <div class="lt-grid">
+            <div class="lt-card tabular">
+              <div style="font-size:14.5px;font-weight:800;">資產類別分佈（市值 vs 實質曝險）</div>
+              ${typeBuckets.map((b, i) => {
+                const mvPct = sum.totalMv > 0 ? (b.mv / sum.totalMv) * 100 : 0;
+                const expPct = sum.grossExposure > 0 ? (b.exp / sum.grossExposure) * 100 : 0;
+                return `
+                  <div class="dual-bar-row">
+                    <div class="bar-line-head"><strong>${b.l}</strong><span>市值 ${mvPct.toFixed(1)}% ｜ 曝險 ${expPct.toFixed(1)}%</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, expPct).toFixed(1)}%;background:${ALLOC_COLORS[i % ALLOC_COLORS.length]};"></div></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <div class="lt-card">
+              <div style="font-size:14.5px;font-weight:800;">關鍵事件時間軸（財報與合約到期）</div>
+              <div class="timeline-track">
+                ${events.length ? events.map(ev => `
+                  <div class="tl-item" style="background:var(--surface);">
+                    <span class="tl-dot ${ev.sev === "neg" ? "neg" : (ev.sev === "warn" ? "warn" : "")}"></span>
+                    <div>
+                      <div style="font-size:12.5px;font-weight:700;">${escHtml(ev.title)}</div>
+                      <div style="font-size:11px;color:var(--ink-muted);">${escHtml(ev.sub)}</div>
+                    </div>
+                    <div style="text-align:right;flex-shrink:0;" class="tabular">
+                      <div style="font-size:12px;font-weight:800;">${escHtml(ev.date)}</div>
+                      <span class="pill ${ev.sev === "neg" ? "pill-neg" : (ev.sev === "warn" ? "pill-warn" : "pill-sage")}" style="margin-top:2px;">${ev.days} 天後</span>
+                    </div>
+                  </div>
+                `).join("") : `<div style="font-size:12.5px;color:var(--ink-muted);">目前無近期財報或選擇權到期日</div>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // ===== Stress Test Engine =====
     function renderStressTest() {
       const spotPct = Number(document.getElementById("stress-spot").value || 0);
       const ivShiftPts = Number(document.getElementById("stress-iv").value || 0);
-
       document.getElementById("stress-spot-lbl").textContent = `${spotPct > 0 ? "+" : ""}${spotPct}%`;
       document.getElementById("stress-iv-lbl").textContent = `${ivShiftPts > 0 ? "+" : ""}${ivShiftPts} 個百分點`;
 
-      let totalDelta = 0;
-      let totalNewMv = 0;
-      let totalNewPnl = 0;
+      let totalDelta = 0, totalNewMv = 0, totalNewPnl = 0;
       const cardsHtml = positions.map(p => {
-        const mult = Number(p.multiplier || 1);
-        const qty = Number(p.quantity || 0);
-        const last = Number(p.last_price || 0);
-        const cost = Number(p.avg_cost || 0);
+        const mult = Number(p.multiplier || 1), qty = Number(p.quantity || 0);
+        const last = Number(p.last_price || 0), cost = Number(p.avg_cost || 0);
         let simPrice = last;
 
         if (p.asset_type === "OPTION") {
@@ -2879,9 +2631,8 @@
           const iv0 = Math.max(0.05, Number(p.iv || 0.5));
           const iv1 = Math.max(0.05, iv0 + ivShiftPts / 100);
           const T = Math.max(Number(p.dte || 14), 1) / 365;
-          const r = 0.045;
-          const bs0 = bsPrice(S0, p.strike, T, r, iv0, p.option_right || "CALL");
-          const bs1 = bsPrice(S1, p.strike, T, r, iv1, p.option_right || "CALL");
+          const bs0 = bsPrice(S0, p.strike, T, 0.045, iv0, p.option_right || "CALL");
+          const bs1 = bsPrice(S1, p.strike, T, 0.045, iv1, p.option_right || "CALL");
           simPrice = Math.max(0, last + (bs1 - bs0));
         } else {
           simPrice = Math.max(0, last * (1 + spotPct / 100));
@@ -2890,76 +2641,77 @@
         const deltaUsd = (simPrice - last) * qty * mult;
         const newMv = Math.abs(qty) * simPrice * mult;
         const newPnl = (simPrice - cost) * qty * mult;
-
-        totalDelta += deltaUsd;
-        totalNewMv += newMv;
-        totalNewPnl += newPnl;
+        totalDelta += deltaUsd; totalNewMv += newMv; totalNewPnl += newPnl;
 
         return `
           <div class="stress-mini tabular">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
               <strong style="font-size:12.5px;color:var(--ink);">${escHtml(shortTitleOf(p))}</strong>
-              <span style="font-size:11px;color:var(--ink-muted);">模擬價 ${fmtPrice(simPrice)}</span>
+              <span style="font-size:11px;color:var(--ink-muted);">模擬價 ${fmtQuote(simPrice)}</span>
             </div>
             <div style="font-size:15px;font-weight:800;" class="${deltaUsd > 0 ? "text-pos" : (deltaUsd < 0 ? "text-neg" : "text-muted")}">
-              ${fmtUsd(deltaUsd, true)}
+              ${fmtMoney(deltaUsd, true)}
             </div>
           </div>
         `;
       }).join("");
 
       const dEl = document.getElementById("stress-delta-val");
-      dEl.textContent = fmtUsd(totalDelta, true);
+      dEl.textContent = fmtMoney(totalDelta, true);
       dEl.className = `stress-kpi-v tabular ${totalDelta > 0 ? "text-pos" : (totalDelta < 0 ? "text-neg" : "")}`;
-
-      document.getElementById("stress-new-mv").textContent = fmtUsd(totalNewMv, false);
+      document.getElementById("stress-new-mv").textContent = fmtMoney(totalNewMv, false);
       const pEl = document.getElementById("stress-new-pnl");
-      pEl.textContent = fmtUsd(totalNewPnl, true);
+      pEl.textContent = fmtMoney(totalNewPnl, true);
       pEl.className = `stress-kpi-v tabular ${totalNewPnl >= 0 ? "text-pos" : "text-neg"}`;
-
       document.getElementById("stress-breakdown").innerHTML = cardsHtml;
     }
 
-    // ===== Render View 2: Morning Letter (市場晨信) =====
+    // ===== View 2: 30-Second Morning Briefing =====
     function renderLetterView() {
       const reports = LIVE_PAYLOAD.reports || [];
       const sel = document.getElementById("letter-date-select");
       if (!reports.length) {
-        document.getElementById("letter-title").textContent = "尚無已產出的晨間脈絡信";
-        document.getElementById("letter-sections").innerHTML = `<p style="color:var(--ink-muted);">系統將於下一個交易日早上 06:30 自動為您撰寫。</p>`;
+        document.getElementById("letter-title").textContent = "尚無已產出的早安速報";
         return;
       }
-      if (!selectedReportDate || !reports.some(r => r.date === selectedReportDate)) {
-        selectedReportDate = reports[0].date;
-      }
+      if (!selectedReportDate || !reports.some(r => r.date === selectedReportDate)) selectedReportDate = reports[0].date;
       sel.innerHTML = reports.map(r => `<option value="${r.date}" ${r.date === selectedReportDate ? "selected" : ""}>${r.date}</option>`).join("");
       const rep = reports.find(r => r.date === selectedReportDate) || reports[0];
 
-      document.getElementById("letter-kicker").textContent = `${rep.date} · SLOWWAVE MORNING LETTER`;
-      document.getElementById("letter-title").textContent = rep.title || "每日美股與持倉脈絡晨信";
+      document.getElementById("letter-kicker").textContent = `${rep.date} · 30 秒早安速報`;
+      document.getElementById("letter-title").textContent = rep.title || "慢波早安速報";
       document.getElementById("letter-ctx-pill").textContent = rep.used_context_dates ? `延續脈絡：${rep.used_context_dates}` : "跨日脈絡基準日";
 
-      document.getElementById("letter-sections").innerHTML = (rep.sections || []).map(s => {
+      const secs = rep.sections || [];
+      const firstSec = secs[0] || { h: "30 秒重點", items: [] };
+      const tldrItems = (firstSec.items || []).slice(0, 3);
+      document.getElementById("letter-tldr").innerHTML = tldrItems.map((it, idx) => `
+        <li class="tldr-item">
+          <span class="tldr-num">${idx + 1}</span>
+          <span>${escHtml(it.replace(/^\d+\.\s*/, "").replace(/\$\+/g, "+$"))}</span>
+        </li>
+      `).join("");
+
+      const restSecs = secs.slice(1);
+      document.getElementById("letter-cards").innerHTML = restSecs.map(s => {
         const items = s.items || [];
         const isNum = items.length > 0 && items.every(it => /^\d+\.\s/.test(it.trim()));
         return `
-          <div class="essay-section">
-            <h3 class="essay-h">${escHtml(s.h)}</h3>
-            <ul class="essay-list ${isNum ? "is-numbered" : ""}">
+          <div class="card brief-card">
+            <h3 class="brief-card-h">${escHtml(s.h)}</h3>
+            <ul class="brief-ul ${isNum ? "is-numbered" : ""}">
               ${items.map(it => `<li>${escHtml(it.replace(/\$\+/g, "+$"))}</li>`).join("")}
             </ul>
           </div>
         `;
       }).join("");
 
-      document.getElementById("letter-memory").textContent = rep.memory || "已寫入今日脈絡摘要。";
+      document.getElementById("letter-memory").textContent = rep.memory || "已寫入跨日脈絡。";
 
-      // Macro Sidebar
       const snap = LIVE_PAYLOAD.snapshot || {};
       document.getElementById("macro-vix").textContent = snap.vix ? Number(snap.vix).toFixed(2) : "--";
-      document.getElementById("macro-spy").innerHTML = `${fmtPrice(snap.spy)} <span style="font-size:11px;" class="${snap.spyChg >= 0 ? "text-pos" : "text-neg"}">${fmtPct(snap.spyChg, 2)}</span>`;
-      document.getElementById("macro-qqq").innerHTML = `${fmtPrice(snap.qqq)} <span style="font-size:11px;" class="${snap.qqqChg >= 0 ? "text-pos" : "text-neg"}">${fmtPct(snap.qqqChg, 2)}</span>`;
-
+      document.getElementById("macro-spy").innerHTML = `${fmtQuote(snap.spy)} <span style="font-size:11px;" class="${snap.spyChg >= 0 ? "text-pos" : "text-neg"}">${fmtPct(snap.spyChg, 2)}</span>`;
+      document.getElementById("macro-qqq").innerHTML = `${fmtQuote(snap.qqq)} <span style="font-size:11px;" class="${snap.qqqChg >= 0 ? "text-pos" : "text-neg"}">${fmtPct(snap.qqqChg, 2)}</span>`;
       const mktReason = getMoveReasonForSymbol("MARKET");
       document.getElementById("macro-reason").textContent = (mktReason && mktReason.text) ? mktReason.text : "尚無大盤歸因資料";
 
@@ -2968,7 +2720,7 @@
         const divEl = document.getElementById("macro-divergence");
         if (mktSent.divergence) {
           divEl.classList.remove("hidden");
-          divEl.innerHTML = `<span class="diagnosis-tag">分歧提醒</span><span>${escHtml(mktSent.divergence)}</span>`;
+          divEl.innerHTML = `<span class="diagnosis-tag">留意</span><span>${escHtml(mktSent.divergence)}</span>`;
         } else {
           divEl.classList.add("hidden");
         }
@@ -2978,65 +2730,213 @@
         document.getElementById("macro-gauge-media").innerHTML = drawSemiGaugeSVG((mktSent.media + 1) / 2, (mktSent.media >= 0 ? "+" : "") + mktSent.media.toFixed(2), mktSent.media >= 0 ? "偏向樂觀" : "偏向謹慎", "極空", "極多", mCol);
         document.getElementById("macro-points").innerHTML = `
           <div class="point-box">
-            <h4 class="point-box-h text-pos">大盤多方觀點</h4>
+            <h4 class="point-box-h text-pos">大盤多方看什麼</h4>
             <ul class="point-list">${(mktSent.bull || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
           </div>
           <div class="point-box">
-            <h4 class="point-box-h text-neg">大盤空方觀點</h4>
+            <h4 class="point-box-h text-neg">大盤空方怕什麼</h4>
             <ul class="point-list">${(mktSent.bear || []).slice(0, 3).map(t => `<li>${escHtml(t)}</li>`).join("")}</ul>
           </div>
         `;
       }
     }
 
-    // ===== Render View 3: Manage Positions =====
-    function renderManageView() {
+    // ===== View 3: Manage & Transaction Ledger =====
+    function renderManageView(sum) {
       const box = document.getElementById("manage-list");
-      if (!positions.length) {
-        box.innerHTML = `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:13px;">目前沒有追蹤中的部位。</div>`;
-        return;
-      }
-      box.innerHTML = positions.map(p => {
-        const r = calcPnl(p);
-        return `
-          <div class="manage-row tabular">
-            <div>
-              <strong style="font-size:13.5px;color:var(--ink);">${escHtml(fullTitleOf(p))}</strong>
-              <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">
-                ${escHtml(fmtQtyLabel(p))} ｜ 均價 ${fmtPrice(p.avg_cost)} ｜ 現價 ${fmtPrice(p.last_price)}
-              </div>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <strong style="font-size:13px;" class="${r.pnl >= 0 ? "text-pos" : "text-neg"}">${fmtUsd(r.pnl, true)}</strong>
-              <button class="btn-del" data-del-id="${p.id}" type="button">移除</button>
+      box.innerHTML = sum.rows.length ? sum.rows.map(({ pos: p, a }) => `
+        <div class="manage-row tabular">
+          <div>
+            <strong style="font-size:13.5px;color:var(--ink);">${escHtml(fullTitleOf(p))}</strong>
+            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">
+              ${escHtml(fmtQtyLabel(p))} ｜ 均價 ${fmtQuote(p.avg_cost)} ｜ 槓桿 ${a.effectiveLeverage.toFixed(1)}x
             </div>
           </div>
-        `;
-      }).join("");
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button class="mini-act-btn buy" data-m-trade="${p.id}" data-m-mode="BUY" type="button">買入</button>
+            <button class="mini-act-btn sell" data-m-trade="${p.id}" data-m-mode="SELL" type="button">賣出</button>
+            <button class="btn-del" data-del-id="${p.id}" type="button">移除</button>
+          </div>
+        </div>
+      `).join("") : `<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:13px;">目前沒有持倉。</div>`;
 
+      box.querySelectorAll("[data-m-trade]").forEach(btn => {
+        btn.addEventListener("click", () => openTradeModal(Number(btn.dataset.mTrade), btn.dataset.mMode));
+      });
       box.querySelectorAll(".btn-del").forEach(btn => {
         btn.addEventListener("click", () => {
           const id = Number(btn.dataset.delId);
           positions = positions.filter(x => x.id !== id);
-          savePositions();
+          persistLocalEdit();
           renderAll();
+          showToast("已移除該筆持倉");
         });
       });
+
+      const ledger = document.getElementById("trade-ledger");
+      if (!trades.length) {
+        ledger.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-muted);font-size:12.5px;">尚無本機買賣紀錄。在任一持倉點選「買入」或「賣出」，系統會自動重算均價並記錄已實現損益。</div>`;
+      } else {
+        ledger.innerHTML = trades.slice(0, 20).map(tr => `
+          <div class="manage-row tabular">
+            <div>
+              <span class="pill ${tr.action === "買入" ? "pill-pos" : (tr.action === "賣出" ? "pill-neg" : "pill-neu")}" style="margin-right:6px;">${escHtml(tr.action)}</span>
+              <strong style="font-size:13px;">${escHtml(tr.label)}</strong>
+              <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${escHtml(tr.time)} ｜ 數量 ${tr.qty} ｜ 成交價 ${fmtQuote(tr.price)}</div>
+            </div>
+            <div style="text-align:right;font-size:12.5px;font-weight:700;" class="${tr.realizedUsd > 0 ? "text-pos" : (tr.realizedUsd < 0 ? "text-neg" : "text-muted")}">
+              ${tr.action === "賣出" ? "已實現 " + fmtMoney(tr.realizedUsd, true) : "新均價 " + fmtQuote(tr.newAvg)}
+            </div>
+          </div>
+        `).join("");
+      }
     }
 
-    // ===== Navigation, Privacy & Wiring =====
+    // ===== Buy / Sell / Edit Modal Logic =====
+    function openTradeModal(posId, mode) {
+      const p = positions.find(x => x.id === posId);
+      if (!p) return;
+      tradeModalState = { posId, mode };
+      document.getElementById("sw-trade-modal").classList.remove("hidden");
+      syncTradeModalUI();
+    }
+
+    function closeTradeModal() {
+      document.getElementById("sw-trade-modal").classList.add("hidden");
+    }
+
+    function syncTradeModalUI() {
+      const p = positions.find(x => x.id === tradeModalState.posId);
+      if (!p) return;
+      const mode = tradeModalState.mode;
+      const unit = p.asset_type === "STOCK" ? "股" : "口";
+      document.getElementById("tm-title").textContent = fullTitleOf(p);
+      document.getElementById("tm-sub").textContent = `目前庫存：${fmtQtyLabel(p)} ｜ 均價 ${fmtQuote(p.avg_cost)} ｜ 現價 ${fmtQuote(p.last_price)}`;
+
+      document.querySelectorAll("#tm-mode-tabs .seg-tab").forEach(b => {
+        b.classList.toggle("is-active", b.dataset.tmode === mode);
+      });
+
+      const qtyIn = document.getElementById("tm-qty");
+      const priceIn = document.getElementById("tm-price");
+      const levWrap = document.getElementById("tm-lev-wrap");
+      const levIn = document.getElementById("tm-lev");
+
+      if (mode === "BUY") {
+        document.getElementById("tm-qty-lbl").textContent = `買入加碼數量（${unit}）`;
+        document.getElementById("tm-price-lbl").textContent = "本次買入成交價（美元）";
+        qtyIn.value = p.asset_type === "OPTION" ? "1" : "10";
+        priceIn.value = p.last_price;
+        levWrap.classList.add("hidden");
+        document.getElementById("tm-submit").textContent = "確認買入加碼";
+      } else if (mode === "SELL") {
+        document.getElementById("tm-qty-lbl").textContent = `賣出減碼數量（${unit}，最多 ${Math.abs(p.quantity)}）`;
+        document.getElementById("tm-price-lbl").textContent = "本次賣出成交價（美元）";
+        qtyIn.value = p.asset_type === "OPTION" ? String(Math.min(1, Math.abs(p.quantity))) : String(Math.min(50, Math.abs(p.quantity)));
+        priceIn.value = p.last_price;
+        levWrap.classList.add("hidden");
+        document.getElementById("tm-submit").textContent = "確認賣出減碼";
+      } else {
+        document.getElementById("tm-qty-lbl").textContent = `校正後總庫存（${unit}，負數為空方）`;
+        document.getElementById("tm-price-lbl").textContent = "校正後平均成本價（美元）";
+        qtyIn.value = p.quantity;
+        priceIn.value = p.avg_cost;
+        levWrap.classList.remove("hidden");
+        levIn.value = getLevMeta(p).leverage;
+        document.getElementById("tm-submit").textContent = "儲存校正結果";
+      }
+      updateTradePreview();
+    }
+
+    function updateTradePreview() {
+      const p = positions.find(x => x.id === tradeModalState.posId);
+      if (!p) return;
+      const mode = tradeModalState.mode;
+      const q = Number(document.getElementById("tm-qty").value || 0);
+      const pr = Number(document.getElementById("tm-price").value || 0);
+      const mult = Number(p.multiplier || 1);
+      const pv = document.getElementById("tm-preview");
+
+      if (mode === "BUY") {
+        const oldQ = Math.abs(p.quantity);
+        const newQ = oldQ + Math.max(0, q);
+        const newAvg = newQ > 0 ? ((oldQ * p.avg_cost) + (Math.max(0, q) * pr)) / newQ : pr;
+        const spend = Math.max(0, q) * pr * mult;
+        pv.innerHTML = `加碼投入：<strong>${fmtMoney(spend, false)}</strong><br/>新總庫存：<strong>${newQ.toLocaleString("en-US", { maximumFractionDigits: 4 })}</strong> ｜ 加權新均價：<strong>${fmtQuote(newAvg)}</strong>`;
+      } else if (mode === "SELL") {
+        const oldQ = Math.abs(p.quantity);
+        const sellQ = Math.min(oldQ, Math.max(0, q));
+        const remQ = Math.max(0, oldQ - sellQ);
+        const sign = p.quantity >= 0 ? 1 : -1;
+        const realized = (pr - p.avg_cost) * sellQ * mult * sign;
+        pv.innerHTML = `賣出後剩餘庫存：<strong>${remQ === 0 ? "全數平倉" : remQ.toLocaleString("en-US", { maximumFractionDigits: 4 })}</strong><br/>本次預估已實現損益：<strong class="${realized >= 0 ? "text-pos" : "text-neg"}">${fmtMoney(realized, true)}</strong>`;
+      } else {
+        pv.innerHTML = `將直接更新此部位之總數量為 <strong>${q}</strong>、成本均價為 <strong>${fmtQuote(pr)}</strong>，並立即重算全組合槓桿與曝險。`;
+      }
+    }
+
+    function applyTradeSubmit(e) {
+      e.preventDefault();
+      const p = positions.find(x => x.id === tradeModalState.posId);
+      if (!p) return;
+      const mode = tradeModalState.mode;
+      const q = Number(document.getElementById("tm-qty").value || 0);
+      const pr = Number(document.getElementById("tm-price").value || 0);
+      const mult = Number(p.multiplier || 1);
+      const nowStr = new Date().toLocaleString("zh-TW", { hour12: false }).slice(0, 16);
+
+      if (mode === "BUY") {
+        if (q <= 0) return;
+        const sign = p.quantity >= 0 ? 1 : -1;
+        const oldQ = Math.abs(p.quantity);
+        const newQ = oldQ + q;
+        const newAvg = ((oldQ * p.avg_cost) + (q * pr)) / newQ;
+        p.quantity = Number((newQ * sign).toFixed(4));
+        p.avg_cost = Number(newAvg.toFixed(4));
+        trades.unshift({ time: nowStr, action: "買入", label: shortTitleOf(p), qty: q, price: pr, newAvg: p.avg_cost, realizedUsd: 0 });
+        showToast(`已買入加碼 ${shortTitleOf(p)}，新均價 ${fmtQuote(p.avg_cost)}`);
+      } else if (mode === "SELL") {
+        if (q <= 0) return;
+        const sign = p.quantity >= 0 ? 1 : -1;
+        const oldQ = Math.abs(p.quantity);
+        const sellQ = Math.min(oldQ, q);
+        const remQ = Math.max(0, Number((oldQ - sellQ).toFixed(4)));
+        const realized = (pr - p.avg_cost) * sellQ * mult * sign;
+        trades.unshift({ time: nowStr, action: "賣出", label: shortTitleOf(p), qty: sellQ, price: pr, newAvg: p.avg_cost, realizedUsd: realized });
+        if (remQ <= 0.00001) {
+          positions = positions.filter(x => x.id !== p.id);
+          showToast(`已全數平倉 ${shortTitleOf(p)}，已實現 ${fmtMoney(realized, true)}`);
+        } else {
+          p.quantity = Number((remQ * sign).toFixed(4));
+          showToast(`已賣出減碼 ${shortTitleOf(p)}，已實現 ${fmtMoney(realized, true)}`);
+        }
+      } else {
+        if (q === 0) {
+          positions = positions.filter(x => x.id !== p.id);
+        } else {
+          p.quantity = q;
+          p.avg_cost = pr;
+          const levVal = Number(document.getElementById("tm-lev").value || 1);
+          if (levVal) p.etf_leverage = levVal;
+        }
+        trades.unshift({ time: nowStr, action: "校正", label: shortTitleOf(p), qty: q, price: pr, newAvg: pr, realizedUsd: 0 });
+        showToast(`已更新 ${shortTitleOf(p)} 庫存設定`);
+      }
+
+      persistLocalEdit();
+      closeTradeModal();
+      renderAll();
+    }
+
+    // ===== Navigation, Currency, Privacy & Wiring =====
     function switchNav(target) {
       activeNav = target;
-      ["portfolio", "letter", "manage"].forEach(k => {
-        document.getElementById(`view-${k}`).classList.toggle("hidden", k !== target);
-      });
-      document.querySelectorAll("[data-nav]").forEach(btn => {
-        btn.classList.toggle("is-active", btn.dataset.nav === target);
-      });
+      ["portfolio", "letter", "manage"].forEach(k => document.getElementById(`view-${k}`).classList.toggle("hidden", k !== target));
+      document.querySelectorAll("[data-nav]").forEach(btn => btn.classList.toggle("is-active", btn.dataset.nav === target));
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function updatePrivacyUI() {
+    function updateChromeUI() {
       const btn = document.getElementById("btn-privacy");
       btn.classList.toggle("is-active", privacyMode);
       btn.setAttribute("aria-pressed", String(privacyMode));
@@ -3044,25 +2944,35 @@
       document.getElementById("privacy-icon").innerHTML = privacyMode
         ? `<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>`
         : `<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>`;
+
+      document.querySelectorAll(".ccy-btn").forEach(b => b.classList.toggle("is-active", b.dataset.ccy === currency));
     }
 
     function renderAll() {
       const verShort = (LIVE_PAYLOAD.version || "").slice(5, 16).replace("-", "/");
       document.getElementById("sync-time-label").textContent = verShort ? `${verShort} 已同步` : "即時同步";
-      updatePrivacyUI();
-      renderHeroBanner();
-      renderHoldingsSpine();
-      renderHoldingStudio();
+      updateChromeUI();
+      const sum = calcPortfolioSummary();
+      renderHeroBanner(sum);
+      renderHoldingsSpine(sum);
+      renderHoldingStudio(sum);
+      renderTrackerCard(sum);
       renderStressTest();
       renderLetterView();
-      renderManageView();
+      renderManageView(sum);
     }
 
     function initApp() {
-      loadInitialPositions();
+      loadInitialState();
 
-      document.querySelectorAll("[data-nav]").forEach(btn => {
-        btn.addEventListener("click", () => switchNav(btn.dataset.nav));
+      document.querySelectorAll("[data-nav]").forEach(btn => btn.addEventListener("click", () => switchNav(btn.dataset.nav)));
+
+      document.querySelectorAll(".ccy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currency = btn.dataset.ccy;
+          localStorage.setItem(STORAGE_CCY_KEY, currency);
+          renderAll();
+        });
       });
 
       document.getElementById("btn-privacy").addEventListener("click", () => {
@@ -3071,44 +2981,61 @@
         renderAll();
       });
 
+      document.querySelectorAll("#tracker-tabs .seg-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTrackerTab = btn.dataset.tracker;
+          renderTrackerCard(calcPortfolioSummary());
+        });
+      });
+
       document.getElementById("letter-date-select").addEventListener("change", e => {
         selectedReportDate = e.target.value;
         renderLetterView();
       });
 
-      // Stress Test Sliders & Presets
-      const stSpot = document.getElementById("stress-spot");
-      const stIv = document.getElementById("stress-iv");
+      // Stress Test
+      const stSpot = document.getElementById("stress-spot"), stIv = document.getElementById("stress-iv");
       const clearPresets = () => document.querySelectorAll("#stress-presets .preset-btn").forEach(b => b.classList.remove("is-active"));
       stSpot.addEventListener("input", () => { clearPresets(); renderStressTest(); });
       stIv.addEventListener("input", () => { clearPresets(); renderStressTest(); });
       document.querySelectorAll("#stress-presets .preset-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          clearPresets();
-          btn.classList.add("is-active");
-          stSpot.value = btn.dataset.spot;
-          stIv.value = btn.dataset.iv;
+          clearPresets(); btn.classList.add("is-active");
+          stSpot.value = btn.dataset.spot; stIv.value = btn.dataset.iv;
           renderStressTest();
         });
       });
 
-      // Add Position Form
-      const fType = document.getElementById("f-type");
-      const toggleOptFields = () => {
-        const isOpt = fType.value === "OPTION";
-        document.querySelectorAll(".opt-only").forEach(el => el.classList.toggle("hidden", !isOpt));
-      };
+      // Trade Modal wiring
+      document.getElementById("tm-close").addEventListener("click", closeTradeModal);
+      document.getElementById("tm-cancel").addEventListener("click", closeTradeModal);
+      document.getElementById("sw-trade-modal").addEventListener("click", e => { if (e.target.id === "sw-trade-modal") closeTradeModal(); });
+      document.querySelectorAll("#tm-mode-tabs .seg-tab").forEach(b => {
+        b.addEventListener("click", () => { tradeModalState.mode = b.dataset.tmode; syncTradeModalUI(); });
+      });
+      document.getElementById("tm-qty").addEventListener("input", updateTradePreview);
+      document.getElementById("tm-price").addEventListener("input", updateTradePreview);
+      document.getElementById("tm-form").addEventListener("submit", applyTradeSubmit);
+
+      // Add Position Form + Auto-fill ETF Leverage
+      const fType = document.getElementById("f-type"), fSym = document.getElementById("f-sym"), fLev = document.getElementById("f-lev");
+      const toggleOptFields = () => document.querySelectorAll(".opt-only").forEach(el => el.classList.toggle("hidden", fType.value !== "OPTION"));
       fType.addEventListener("change", toggleOptFields);
       toggleOptFields();
+      fSym.addEventListener("input", () => {
+        const cat = JS_LEV_CATALOG[fSym.value.trim().toUpperCase()];
+        if (cat) fLev.value = cat.leverage;
+      });
 
       document.getElementById("add-pos-form").addEventListener("submit", e => {
         e.preventDefault();
         const type = fType.value;
-        const sym = document.getElementById("f-sym").value.trim().toUpperCase();
+        const sym = fSym.value.trim().toUpperCase();
         if (!sym) return;
         const qty = Number(document.getElementById("f-qty").value || 0);
         const cost = Number(document.getElementById("f-cost").value || 0);
         const last = Number(document.getElementById("f-last").value || cost);
+        const cat = JS_LEV_CATALOG[sym];
         const newPos = {
           id: Date.now(),
           asset_type: type,
@@ -3121,27 +3048,52 @@
           multiplier: type === "OPTION" ? 100 : (type === "FUTURE" ? 2 : 1),
           change_pct: 0,
           iv: type === "OPTION" ? Number(document.getElementById("f-iv").value || 50) / 100 : null,
+          etf_leverage: Number(fLev.value || (cat ? cat.leverage : 1)),
+          lookthrough_underlying: cat ? cat.underlying : sym,
+          lookthrough_name: cat ? cat.name : `${sym} 個股`,
+          sector: cat ? cat.sector : "美股個股",
         };
         if (type === "OPTION") {
           newPos.option_right = document.getElementById("f-right").value;
           newPos.strike = Number(document.getElementById("f-strike").value || 100);
           newPos.expiration = document.getElementById("f-exp").value || "2027-04-16";
-          const diff = Math.max(1, Math.round((new Date(newPos.expiration) - new Date()) / 86400000));
-          newPos.dte = diff;
+          newPos.dte = Math.max(1, Math.round((new Date(newPos.expiration) - new Date()) / 86400000));
         }
         positions.push(newPos);
         selectedPosId = newPos.id;
-        savePositions();
-        document.getElementById("f-sym").value = "";
+        trades.unshift({ time: new Date().toLocaleString("zh-TW", { hour12: false }).slice(0, 16), action: "買入", label: shortTitleOf(newPos), qty: Math.abs(qty), price: cost, newAvg: cost, realizedUsd: 0 });
+        persistLocalEdit();
+        fSym.value = "";
         renderAll();
         switchNav("portfolio");
+        showToast(`已新增 ${shortTitleOf(newPos)}`);
       });
 
       document.getElementById("btn-restore-cloud").addEventListener("click", () => {
         positions = JSON.parse(JSON.stringify(LIVE_PAYLOAD.positions || []));
+        localStorage.removeItem(STORAGE_DIRTY_KEY);
+        localStorage.setItem(STORAGE_POS_KEY, JSON.stringify(positions));
         selectedPosId = (positions[0] || {}).id || null;
-        savePositions();
         renderAll();
+        showToast("已還原為雲端最新同步持倉");
+      });
+
+      document.getElementById("btn-clear-trades").addEventListener("click", () => {
+        trades = [];
+        localStorage.setItem(STORAGE_TRADES_KEY, "[]");
+        renderAll();
+        showToast("已清空本機交易紀錄");
+      });
+
+      document.getElementById("btn-copy-sync").addEventListener("click", async () => {
+        const lines = positions.map(p => `${fullTitleOf(p)}：數量 ${p.quantity}，均價 $${p.avg_cost}`);
+        const txt = `請幫我將慢波 SlowWave 的雲端持倉同步更新為：\n${lines.join("\n")}`;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast("已複製最新持倉指令，直接貼到對話即可同步雲端");
+        } catch (_) {
+          showToast("複製失敗，請手動截圖傳送至對話");
+        }
       });
 
       renderAll();
